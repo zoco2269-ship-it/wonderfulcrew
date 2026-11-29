@@ -139,7 +139,7 @@ export default {
 
     // vercel.json redirects
     if (url.pathname === "/") {
-      return Response.redirect(url.origin + "/practice-foreign", 302);
+      return Response.redirect(url.origin + "/practice-foreign.html", 302);
     }
     if (url.pathname === "/live") {
       return Response.redirect(url.origin + "/landing.html", 302);

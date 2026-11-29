@@ -131,6 +131,23 @@ export default {
 
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // www 리다이렉트 (wonderfulcrew.com → www.wonderfulcrew.com)
+    if (url.hostname === "wonderfulcrew.com") {
+      return Response.redirect("https://www.wonderfulcrew.com" + url.pathname + url.search, 301);
+    }
+
+    // vercel.json redirects
+    if (url.pathname === "/") {
+      return Response.redirect(url.origin + "/practice-foreign", 302);
+    }
+    if (url.pathname === "/live") {
+      return Response.redirect(url.origin + "/landing.html", 302);
+    }
+    if (url.pathname === "/en") {
+      return Response.redirect(url.origin + "/practice-foreign-en.html", 302);
+    }
+
     if (url.pathname === "/api/_cfhealth") {
       return json({ ok: true, runtime: "cloudflare-workers", routes: Object.keys(ROUTES).length, hasAnthropic: !!env.ANTHROPIC_API_KEY, hasGemini: !!env.GEMINI_API_KEY });
     }

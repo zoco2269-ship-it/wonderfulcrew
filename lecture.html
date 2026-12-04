@@ -267,7 +267,7 @@ LECTURES.forEach(function(ch){
 (function(){
   var overlay=document.createElement('div');
   overlay.id='wc-video-modal';
-  overlay.style.cssText='display:none;position:fixed;inset:0;background:rgba(10,15,30,0.92);z-index:9999;align-items:center;justify-content:center;padding:8px;';
+  overlay.style.cssText='display:none;position:fixed;inset:0;background:rgba(10,15,30,0.92);z-index:9999;align-items:center;justify-content:center;padding:52px 8px 8px;';
   overlay.innerHTML='<div style="position:relative;width:min(95vw,calc(90vh * 16/9));aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.6);">'
     +'<button id="wc-vmclose" aria-label="닫기" style="position:absolute;top:-44px;right:0;background:transparent;border:none;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1;padding:6px 10px;">✕</button>'
     +'<div id="wc-vmtitle" style="position:absolute;top:-40px;left:0;color:rgba(255,255,255,0.75);font-family:\'Noto Serif KR\',serif;font-size:0.96rem;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>'
@@ -291,7 +291,7 @@ LECTURES.forEach(function(ch){
     var ytMatch=videoUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([A-Za-z0-9_-]{11})/);
     if(ytMatch){
       var ytIframe=document.createElement('iframe');
-      ytIframe.src='https://www.youtube.com/embed/'+ytMatch[1]+'?autoplay=1&rel=0&enablejsapi=1';
+      ytIframe.src='https://www.youtube.com/embed/'+ytMatch[1]+'?autoplay=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
       ytIframe.width='100%';ytIframe.height='100%';ytIframe.frameBorder='0';
       ytIframe.allow='autoplay; fullscreen; picture-in-picture';ytIframe.allowFullscreen=true;
       ytIframe.style.display='block';

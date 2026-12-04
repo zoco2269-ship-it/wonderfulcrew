@@ -254,7 +254,7 @@ LECTURES.forEach(function(ch){
       '<div class="lec-thumb"><div class="num">'+s.num+'</div><div class="play">▶</div></div>';
     card.innerHTML=thumbHtml+
       '<div class="lec-body">'+
-        '<h4>'+s.title+'</h4>'+
+        '<h4>'+s.num+'. '+s.title+'</h4>'+
         '<p>'+s.desc+'</p>'+
       '</div>';
     card.setAttribute('data-title',s.title);

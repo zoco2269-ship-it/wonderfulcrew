@@ -5,6 +5,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": ".",
-    "binding": "ASSETS"
-  }
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "www.wonderfulcrew.com/*", "zone_name": "wonderfulcrew.com" },
+    { "pattern": "wonderfulcrew.com/*", "zone_name": "wonderfulcrew.com" }
+  ]
 }

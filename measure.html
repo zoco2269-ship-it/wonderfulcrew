@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
+<body>
+<canvas id="c" style="display:none"></canvas>
+<img id="img" src="ad-img-01.webp" crossorigin="anonymous" onload="measure()">
+<div id="out"></div>
+<script>
+function measure() {
+  const img = document.getElementById("img");
+  const c = document.getElementById("c");
+  c.width = 1; c.height = img.naturalHeight;
+  const ctx = c.getContext("2d");
+  ctx.drawImage(img, 0, 0, 1, img.naturalHeight);
+  const d = ctx.getImageData(0, 0, 1, img.naturalHeight).data;
+  let ws=-1, we=-1;
+  for(let y=0; y<img.naturalHeight; y++){
+    const isW = d[y*4]>210 && d[y*4+1]>210 && d[y*4+2]>210;
+    if(isW && ws===-1) ws=y;
+    if(isW) we=y;
+  }
+  document.getElementById("out").innerHTML =
+    img.naturalWidth+"x"+img.naturalHeight+
+    " | white: "+ws+" ~ "+we+
+    " ("+Math.round(ws/img.naturalHeight*100)+"% ~ "+Math.round(we/img.naturalHeight*100)+"%)";
+}
+</script></body></html>

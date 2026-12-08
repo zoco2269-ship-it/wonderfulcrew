@@ -138,14 +138,14 @@ export default {
     }
 
     // vercel.json redirects
-    if (url.pathname === "/") {
+    if (url.pathname === "/" || url.pathname === "/index.html" || url.pathname === "/index") {
       return Response.redirect(url.origin + "/practice-foreign.html", 302);
     }
     if (url.pathname === "/live") {
       return Response.redirect(url.origin + "/landing.html", 302);
     }
     if (url.pathname === "/en") {
-      return Response.redirect(url.origin + "/practice-foreign-en.html", 302);
+      return Response.redirect(url.origin + "/index-en.html", 302);
     }
 
     if (url.pathname === "/api/_cfhealth") {

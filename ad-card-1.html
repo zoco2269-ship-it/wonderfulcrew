@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>광고 카드 1</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #333; display: flex; justify-content: center; padding: 20px; font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+  .preview-wrap { width: 540px; height: 540px; flex-shrink: 0; }
+  .card {
+    width: 1080px; height: 1080px;
+    background: linear-gradient(145deg, #FDF8EE 0%, #FFF9F0 60%, #F5EFE0 100%);
+    display: flex; flex-direction: column; overflow: hidden; transform: scale(0.5); transform-origin: top left;
+  }
+  .header { padding: 36px 56px 20px; text-align: center; flex-shrink: 0; }
+  .brand { font-size: 12px; letter-spacing: 5px; color: #C9A84C; font-weight: 700; margin-bottom: 10px; }
+  .main-title { font-size: 44px; font-weight: 900; color: #1A2340; letter-spacing: -1px; line-height: 1.1; }
+  .main-title em { color: #C9A84C; font-style: normal; }
+
+  .images {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    padding: 8px 30px 24px;
+    align-items: flex-start;
+    min-height: 0;
+  }
+  /* 2000x2000 이미지에서 흰 영역(28%~90%)만 표시
+     aspect-ratio = 100/62 → 너비 대비 62% 높이
+     margin-top: -28% → 28%만큼 위로 올려 헤더 숨김 */
+  .img-wrap {
+    flex: 1;
+    aspect-ratio: 100 / 62;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(26,35,64,0.15);
+  }
+  .img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: -28%;
+  }
+
+  .footer { padding: 0 56px 28px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+  .footer-url { font-size: 14px; color: #C9A84C; letter-spacing: 1px; font-weight: 600; }
+  .footer-cta { font-size: 17px; font-weight: 800; color: #1A2340; background: #C9A84C; padding: 12px 28px; border-radius: 30px; }
+</style>
+</head>
+<body>
+<div class="preview-wrap">
+  <div class="card">
+    <div class="header">
+      <div class="brand">W O N D E R F U L C R E W</div>
+      <div class="main-title">면접사진 · <em>메이크업 컬러</em> 한번에 완성</div>
+    </div>
+    <div class="images">
+      <div class="img-wrap"><img src="ad-img-01.webp"></div>
+      <div class="img-wrap"><img src="ad-img-02.webp"></div>
+    </div>
+    <div class="footer">
+      <div class="footer-url">wonderfulcrew.com</div>
+      <div class="footer-cta">무료 체험하기 →</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

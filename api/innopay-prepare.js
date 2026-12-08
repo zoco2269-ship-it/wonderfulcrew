@@ -22,13 +22,13 @@ module.exports = async function handler(req, res) {
 
     // 플랜별 가격 + 영문/한글 goodsName 분기 (영문 사용자 결제창에 한국어 노출 차단)
     const plans = isEn ? {
-      basic:   { name: 'WonderfulCrew Basic (Monthly, 30 days)', amount: 199000 },
-      elite:   { name: 'WonderfulCrew Elite (Monthly, 30 days)', amount: 299000 },
+      basic:   { name: 'WonderfulCrew Basic (Monthly, 30 days)', amount: 99000 },
+      elite:   { name: 'WonderfulCrew Elite (Monthly, 30 days)', amount: 199000 },
       premium: { name: 'WonderfulCrew Premium (1 year)',          amount: 2500000 },
       premium_live: { name: 'WonderfulCrew Premium (1 year, Live Special 20% OFF)', amount: 1990000 },
     } : {
-      basic:   { name: 'WonderfulCrew Basic (월정액 30일)',  amount: 199000 },
-      elite:   { name: 'WonderfulCrew Elite (월정액 30일)',  amount: 299000 },
+      basic:   { name: 'WonderfulCrew Basic (월정액 30일)',  amount: 99000 },
+      elite:   { name: 'WonderfulCrew Elite (월정액 30일)',  amount: 199000 },
       premium: { name: 'WonderfulCrew Premium (1년)',         amount: 2500000 },
       premium_live: { name: 'WonderfulCrew Premium (1년) 라이브 특별가 20% 할인', amount: 1990000 },
     };

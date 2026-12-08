@@ -23,7 +23,7 @@ function apiBase() {
 }
 
 async function getAccessToken() {
-  const id = process.env.PAYPAL_CLIENT_ID, secret = process.env.PAYPAL_SECRET;
+  const id = (process.env.PAYPAL_CLIENT_ID || '').trim(), secret = (process.env.PAYPAL_SECRET || '').trim();
   if (!id || !secret) throw new Error('PayPal credentials not configured (PAYPAL_CLIENT_ID / PAYPAL_SECRET)');
   const r = await fetch(apiBase() + '/v1/oauth2/token', {
     method: 'POST',

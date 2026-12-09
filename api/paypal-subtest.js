@@ -4,6 +4,17 @@
 const { apiBase, getAccessToken } = require('./_paypal.js');
 
 module.exports = async function handler(req, res) {
+  // Diagnostic: show what credentials are actually loaded
+  const id = (process.env.PAYPAL_CLIENT_ID || '').trim();
+  const secret = (process.env.PAYPAL_SECRET || '').trim();
+  const mode = process.env.PAYPAL_MODE || '';
+  if (req.url && req.url.includes('diag')) {
+    return res.status(200).json({
+      mode,
+      clientIdLen: id.length,
+      secretLen: secret.length,
+    });
+  }
   try {
     const token = await getAccessToken();
     const planId = process.env.PAYPAL_PLAN_BASIC;

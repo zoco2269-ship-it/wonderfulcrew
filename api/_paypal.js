@@ -17,9 +17,9 @@ const PLANS = {
 };
 
 function apiBase() {
-  return (process.env.PAYPAL_MODE === 'live')
-    ? 'https://api-m.paypal.com'
-    : 'https://api-m.sandbox.paypal.com';
+  return (process.env.PAYPAL_MODE === 'sandbox')
+    ? 'https://api-m.sandbox.paypal.com'
+    : 'https://api-m.paypal.com'; // default to live
 }
 
 async function getAccessToken() {

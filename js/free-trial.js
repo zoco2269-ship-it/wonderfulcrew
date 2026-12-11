@@ -623,8 +623,8 @@ function renderTrialBadge(containerId) {
             var sess = await sb.auth.getSession();
             var authId = sess && sess.data && sess.data.session && sess.data.session.user && sess.data.session.user.id;
             if (authId) {
-              var pres = await sb.from('users').select('phone').eq('auth_id', authId).maybeSingle();
-              if (pres && pres.data && pres.data.phone) {
+              var pres = await sb.from('users').select('phone, name').eq('auth_id', authId).maybeSingle();
+              if (pres && pres.data && (pres.data.phone || pres.data.name)) {
                 localStorage.setItem('wc_profile_done', '1');
                 return; // 다른 기기에서 이미 입력한 사용자 — 통과
               }

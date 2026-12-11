@@ -108,6 +108,7 @@ var ADMIN_EMAILS = ['zoco2269@gmail.com', 'guswn5164@gmail.com'];
           localStorage.removeItem('wc_level_result');
           localStorage.removeItem('wc_paid');
           localStorage.removeItem('wc_test_mode');
+          if (typeof updateNavLoginBtn === 'function') updateNavLoginBtn();
         }
       });
 
@@ -124,6 +125,10 @@ var ADMIN_EMAILS = ['zoco2269@gmail.com', 'guswn5164@gmail.com'];
         }));
         // server 진실원 동기화 (모든 페이지에서 잔재 자동 청소 — 새 로그인 없이 새로고침 1회로 정상화)
         _wcSyncFromServer(data.session.user);
+        if (typeof updateNavLoginBtn === 'function') updateNavLoginBtn();
+      } else if (data && !data.session && localStorage.getItem('wc_user')) {
+        // 실제 세션 없는데 wc_user 잔재만 남은 경우 → 로그인 버튼이 'MY'로 남는 문제 차단
+        localStorage.removeItem('wc_user');
         if (typeof updateNavLoginBtn === 'function') updateNavLoginBtn();
       }
       console.log('Supabase connected:', cfg.url);

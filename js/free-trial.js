@@ -603,6 +603,8 @@ function renderTrialBadge(containerId) {
   //   유료·구독·어드민은 영향 없음. 로컬 플래그 없으면 서버 phone 컬럼까지 확인 후 판정.
   function _requireProfileForFree(){
     try {
+      var _pg = location.pathname.split('/').pop() || '';
+      if (['','index.html','index-en.html','practice-foreign','practice-foreign.html','practice-foreign-en','practice-foreign-en.html','plans','plans.html','plans-en','plans-en.html','pricing','pricing.html'].indexOf(_pg) !== -1) return;
       if (typeof isAdmin === 'function' && isAdmin()) return;
       if (localStorage.getItem('wc_paid') === 'true') return;
       var _td = getTrialData();

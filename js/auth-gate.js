@@ -46,7 +46,7 @@
   if (cacheValid) return;
 
   // 캐시 없으면 + 공개 페이지면 그대로 노출 (미로그인 사용자)
-  if (!cached && publicPages.indexOf(page) !== -1) {
+  if (publicPages.indexOf(page) !== -1) {
     // 백그라운드로 phone 검증 (만약 로그인 상태면)
     runBackgroundCheck();
     return;
@@ -109,8 +109,7 @@
       if (ADMIN_EMAILS_GATE.indexOf(user.email) !== -1) return;
       var res = await sb.from('users').select('phone, eng_level').eq('auth_id', user.id).maybeSingle();
       var hasPhone = !!(res && res.data && ((res.data.phone && String(res.data.phone).replace(/\D/g,'').length >= 10) || (res.data.eng_level && String(res.data.eng_level).trim())));
-      if (!hasPhone) location.replace('profile-setup.html');
-      else { localStorage.setItem('wc_profile_done','1'); localStorage.setItem('wc_profile_check_at', String(Date.now())); }
+      if (hasPhone) { localStorage.setItem('wc_profile_done','1'); localStorage.setItem('wc_profile_check_at', String(Date.now())); }
     }catch(e){}
   }
 

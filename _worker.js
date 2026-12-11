@@ -87,13 +87,22 @@ async function runVercel(handler, request, env) {
   } catch (e) {}
 
   const bodyText = request.method === "GET" || request.method === "HEAD" ? "" : await request.text();
+  // Vercel 런타임처럼 JSON·폼 본문을 객체로 파싱 — 문자열 그대로 넘기면 req.body.name 등이 전부 undefined 가 됨
+  let bodyParsed = bodyText;
+  if (bodyText) {
+    const ct = (request.headers.get("content-type") || "").toLowerCase();
+    try {
+      if (ct.includes("application/json")) bodyParsed = JSON.parse(bodyText);
+      else if (ct.includes("application/x-www-form-urlencoded")) bodyParsed = Object.fromEntries(new URLSearchParams(bodyText));
+    } catch (e) { bodyParsed = bodyText; }
+  }
   const urlObj = new URL(request.url);
   const req = {
     method: request.method,
     url: urlObj.pathname + urlObj.search,
     query: Object.fromEntries(urlObj.searchParams),
     headers: Object.fromEntries(request.headers),
-    body: bodyText,
+    body: bodyParsed,
   };
 
   return await new Promise((resolve) => {

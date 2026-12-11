@@ -72,6 +72,33 @@ module.exports = async function(req, res) {
   const handler = ROUTES[key];
   if (!handler) return res.status(404).json({ error: 'not found', path: key });
 
+  // 요청 본문 파싱 보강 — 런타임이 req.body 를 채워주지 않는 경우(프로필 저장 name_required 등) 직접 읽어 파싱
+  if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'OPTIONS') {
+    let cur;
+    try { cur = req.body; } catch (e) { cur = undefined; }
+    if (cur === undefined || cur === null || typeof cur === 'string' || Buffer.isBuffer(cur)) {
+      let raw = '';
+      if (typeof cur === 'string') raw = cur;
+      else if (Buffer.isBuffer(cur)) raw = cur.toString('utf8');
+      else if (!req.readableEnded) {
+        try {
+          const chunks = [];
+          for await (const c of req) chunks.push(typeof c === 'string' ? Buffer.from(c) : c);
+          raw = Buffer.concat(chunks).toString('utf8');
+        } catch (e) { raw = ''; }
+      }
+      let parsed = {};
+      if (raw) {
+        const ct = String(req.headers['content-type'] || '');
+        try {
+          if (ct.indexOf('application/x-www-form-urlencoded') !== -1) parsed = Object.fromEntries(new URLSearchParams(raw));
+          else parsed = JSON.parse(raw);
+        } catch (e) { parsed = raw; }
+      }
+      try { Object.defineProperty(req, 'body', { value: parsed, writable: true, configurable: true }); } catch (e) { try { req.body = parsed; } catch (e2) {} }
+    }
+  }
+
   const fn = typeof handler === 'function' ? handler : (handler.default || handler);
   return fn(req, res);
 };

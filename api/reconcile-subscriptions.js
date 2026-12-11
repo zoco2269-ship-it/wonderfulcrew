@@ -17,7 +17,7 @@ module.exports = async function(req, res) {
   );
   if (!isAuthed) return res.status(403).json({ error: 'unauthorized' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
   const fixes = [];
   const errors = [];
 

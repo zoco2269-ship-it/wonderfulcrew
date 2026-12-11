@@ -75,7 +75,7 @@ module.exports = async function(req, res) {
     process.env.VAPID_PRIVATE_KEY
   );
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
   const summary = [];
 
   // 중복 발송 방지를 위해 marketing_push_log 테이블 활용 (24시간 이내 같은 캠페인 X)

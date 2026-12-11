@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
     // prepare 시점에 supabase 에 pending payment 미리 기록 (moid 를 key 로)
     // confirm.js 가 moid 로 조회해 user 정보 복원 → server-side 자동 INSERT 가능
     try {
-      const sbUrl = process.env.SUPABASE_URL;
+      const sbUrl = (process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co');
       const sbKey = process.env.SUPABASE_SERVICE_KEY;
       if (sbUrl && sbKey) {
         const { createClient } = require('@supabase/supabase-js');

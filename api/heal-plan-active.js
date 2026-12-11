@@ -12,7 +12,7 @@ module.exports = async function(req, res) {
   const { userId, email } = req.body || {};
   if (!userId) return res.status(400).json({ error: 'userId required' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   try {
     // ★ 환불·취소 우선 보호 — 가장 최근 payment row 의 status 가 refunded/cancelled 면 plan_active=false 강제

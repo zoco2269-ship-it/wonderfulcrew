@@ -17,7 +17,7 @@ module.exports = async function(req, res) {
   }
   if (!targetEmail) return res.status(400).json({ error: 'targetEmail required' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   try {
     // 1) auth.users 에서 email → auth_id 찾기

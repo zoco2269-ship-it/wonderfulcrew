@@ -23,7 +23,7 @@ module.exports = async function(req, res) {
     process.env.VAPID_PRIVATE_KEY
   );
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
   const { data: subs, error } = await sb.from('push_subscriptions').select('*').eq('active', true);
 
   if (error) return res.status(500).json({ error: error.message });

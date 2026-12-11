@@ -17,7 +17,7 @@ module.exports = async function(req, res) {
     return res.status(400).json({ error: 'targetEmail, plan, amount required' });
   }
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   try {
     // 대상 사용자 찾기 — public.users 에 없으면 auth.users 에서 찾아 자동 생성

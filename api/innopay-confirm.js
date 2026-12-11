@@ -49,7 +49,7 @@ module.exports = async function handler(req, res) {
     if (approveData.resultCode === '0000') {
       // ★ server-side 자동 저장 — prepare 시 미리 박은 pending payment 를 completed 로 update + users 활성화
       try {
-        const sbUrl = process.env.SUPABASE_URL;
+        const sbUrl = (process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co');
         const sbKey = process.env.SUPABASE_SERVICE_KEY;
         if (sbUrl && sbKey) {
           const sb = createClient(sbUrl, sbKey);

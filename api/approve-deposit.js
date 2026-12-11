@@ -16,7 +16,7 @@ module.exports = async function(req, res) {
   }
   if (!depositId || !action) return res.status(400).json({ error: 'depositId and action required' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   try {
     const { data: deposit, error: fetchErr } = await sb.from('pending_deposits').select('*').eq('id', depositId).single();

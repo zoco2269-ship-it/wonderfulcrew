@@ -38,7 +38,7 @@ module.exports = async function (req, res) {
 
   // 다운로드 로그 — 기존 feedback 테이블에 남긴다 (새 테이블 불필요, 실패해도 발급은 진행)
   try {
-    const url = process.env.SUPABASE_URL;
+    const url = (process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co');
     const serviceKey = process.env.SUPABASE_SERVICE_KEY;
     if (url && serviceKey) {
       const db = createClient(url, serviceKey);

@@ -12,7 +12,7 @@ module.exports = async function(req, res) {
     return res.status(400).json({ error: 'subscription required' });
   }
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   const { error } = await sb.from('push_subscriptions').upsert({
     endpoint: subscription.endpoint,

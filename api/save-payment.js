@@ -12,7 +12,7 @@ module.exports = async function(req, res) {
   const { userId, email, name, plan, tid, moid, amount } = req.body || {};
   if (!moid || !amount) return res.status(400).json({ error: 'moid and amount required' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   try {
     // 중복 저장 방지: 같은 moid 이미 있으면 skip — 다만 users.plan_active 동기화는 한 번 더

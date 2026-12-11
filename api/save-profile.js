@@ -10,7 +10,7 @@ module.exports = async function(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ ok:false, error:'POST only' });
 
-  const url = process.env.SUPABASE_URL;
+  const url = (process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co');
   const serviceKey = process.env.SUPABASE_SERVICE_KEY;
   const anonKey = process.env.SUPABASE_ANON_KEY;
   if (!url || !serviceKey || !anonKey) {

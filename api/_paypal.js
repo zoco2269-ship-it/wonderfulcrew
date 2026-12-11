@@ -39,7 +39,7 @@ async function getAccessToken() {
 }
 
 function sb() {
-  return createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  return createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 }
 
 // Records a completed payment + activates subscription — mirrors api/save-payment.js exactly,

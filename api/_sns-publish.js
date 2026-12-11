@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
     ADMIN_EMAILS.indexOf(adminEmail) !== -1;
   if (!isAuthed) return res.status(403).json({ error: 'unauthorized' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   // 큐에서 가장 오래된 pending 여러 개 fetch
   const { data: queue, error: qerr } = await sb.from('sns_content_queue')

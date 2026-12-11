@@ -20,7 +20,7 @@ module.exports = async function(req, res) {
   if (!depositorName || !depositorName.trim()) return res.status(400).json({ error: 'depositor name required' });
   if (!email) return res.status(400).json({ error: 'email required' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   try {
     const { data, error } = await sb.from('pending_deposits').insert({

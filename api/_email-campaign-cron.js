@@ -128,7 +128,7 @@ module.exports = async function(req, res) {
   }
 
   const fromEmail = process.env.FROM_EMAIL || 'noreply@wonderfulcrew.com';
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   const now = Date.now();
   const oneDay = 24 * 60 * 60 * 1000;

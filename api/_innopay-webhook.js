@@ -12,7 +12,7 @@ module.exports = async function handler(req, res) {
 
   if (!moid) return res.status(200).json({ result: 'no_moid' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   // payload raw 는 Vercel function logs 에 자동 저장됨 (line 11 console.log) — 별도 supabase 테이블 불필요
 

@@ -11,7 +11,7 @@ module.exports = async function(req, res) {
   const { userId, email, page } = req.body || {};
   if (!userId) return res.status(400).json({ error: 'userId required' });
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
   try {
     await sb.from('page_visits').insert({
       user_id: userId,

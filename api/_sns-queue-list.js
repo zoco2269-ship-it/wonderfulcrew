@@ -14,7 +14,7 @@ module.exports = async function(req, res) {
     return res.status(403).json({ error: 'unauthorized' });
   }
 
-  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  const sb = createClient((process.env.SUPABASE_URL || 'https://iodnidrdwebakwhyikgp.supabase.co'), process.env.SUPABASE_SERVICE_KEY);
 
   // DELETE: ?id=N
   if (req.method === 'DELETE' || (req.method === 'POST' && req.query.action === 'delete')) {

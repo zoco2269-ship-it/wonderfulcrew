@@ -148,8 +148,8 @@ async function showUser(user) {
   var hasProfile = false;
   try {
     if (sb) {
-      var profileRes = await sb.from('users').select('phone, name, plan_active').eq('auth_id', user.id).maybeSingle();
-      hasProfile = !!(profileRes && profileRes.data && (profileRes.data.phone || profileRes.data.name));
+      var profileRes = await sb.from('users').select('phone, eng_level, plan_active').eq('auth_id', user.id).maybeSingle();
+      hasProfile = !!(profileRes && profileRes.data && (profileRes.data.phone || profileRes.data.eng_level));
       // server plan_active 진실원으로 wc_paid 강제 동기화 — 어드민/이전 사용자 잔재 청소
       var planActive = !!(profileRes && profileRes.data && profileRes.data.plan_active === true);
       // plan_active=false 면 heal-plan-active 강제 호출 — payments 에 결제 있으면 자동 복구 (anonymous_<email> 도 검색)

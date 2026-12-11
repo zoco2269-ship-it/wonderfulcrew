@@ -122,8 +122,8 @@ wcTrace('script-init');
       var sess=await sb.auth.getSession();
       var authId=sess&&sess.data&&sess.data.session&&sess.data.session.user&&sess.data.session.user.id;
       if(authId){
-        var res=await sb.from('users').select('phone, name').eq('auth_id',authId).maybeSingle();
-        if(res&&res.data&&(res.data.phone||res.data.name)){
+        var res=await sb.from('users').select('phone, eng_level').eq('auth_id',authId).maybeSingle();
+        if(res&&res.data&&(res.data.phone||res.data.eng_level)){
           // 서버에 이미 프로필 있음 → leveltest 로 (단, 결제 사용자는 curriculum 직행)
           localStorage.setItem('wc_profile_done','1');
           var levelDone=localStorage.getItem('wc_level_result');

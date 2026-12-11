@@ -107,8 +107,8 @@
       if (!sess || !sess.data || !sess.data.session || !sess.data.session.user) return;
       var user = sess.data.session.user;
       if (ADMIN_EMAILS_GATE.indexOf(user.email) !== -1) return;
-      var res = await sb.from('users').select('phone, name').eq('auth_id', user.id).maybeSingle();
-      var hasPhone = !!(res && res.data && ((res.data.phone && String(res.data.phone).replace(/\D/g,'').length >= 10) || (res.data.name && String(res.data.name).trim())));
+      var res = await sb.from('users').select('phone, eng_level').eq('auth_id', user.id).maybeSingle();
+      var hasPhone = !!(res && res.data && ((res.data.phone && String(res.data.phone).replace(/\D/g,'').length >= 10) || (res.data.eng_level && String(res.data.eng_level).trim())));
       if (!hasPhone) location.replace('profile-setup.html');
       else { localStorage.setItem('wc_profile_done','1'); localStorage.setItem('wc_profile_check_at', String(Date.now())); }
     }catch(e){}
@@ -140,8 +140,8 @@
       // 어드민 우회
       if (ADMIN_EMAILS_GATE.indexOf(user.email) !== -1) { unblock(); return; }
       // phone 검증
-      var res = await sb.from('users').select('phone, name').eq('auth_id', user.id).maybeSingle();
-      var hasPhone = !!(res && res.data && ((res.data.phone && String(res.data.phone).replace(/\D/g,'').length >= 10) || (res.data.name && String(res.data.name).trim())));
+      var res = await sb.from('users').select('phone, eng_level').eq('auth_id', user.id).maybeSingle();
+      var hasPhone = !!(res && res.data && ((res.data.phone && String(res.data.phone).replace(/\D/g,'').length >= 10) || (res.data.eng_level && String(res.data.eng_level).trim())));
       if (hasPhone) {
         localStorage.setItem('wc_profile_done','1');
         localStorage.setItem('wc_profile_check_at', String(Date.now()));

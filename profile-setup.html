@@ -57,7 +57,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:ce
   <div class="field"><label class="field-label">이름 <em>*</em></label><input class="field-input" id="f-name" type="text" autocomplete="off"></div>
   <div class="field"><label class="field-label">나이 <em>*</em></label><input class="field-input" id="f-age" type="number" inputmode="numeric" min="15" max="80"></div>
   <div class="field"><label class="field-label">사는 지역 <em>*</em></label><input class="field-input" id="f-region" type="text"></div>
-  <div class="field"><label class="field-label">전화번호 <span style="font-weight:400;opacity:.6;">(선택)</span></label><input class="field-input" id="f-phone" type="tel" placeholder="010-0000-0000" pattern="[0-9\-]{10,13}" autocomplete="tel"></div>
+  <div class="field"><label class="field-label">전화번호 <em>*</em></label><input class="field-input" id="f-phone" type="tel" placeholder="숫자만 입력 (예: 01012345678)" inputmode="numeric" autocomplete="tel"></div>
   <div class="field"><label class="field-label">이메일 <em>*</em></label><input class="field-input" id="f-email" type="email"></div>
   <div class="field" style="margin-top:24px;">
     <label class="field-label">승무원 교육 경험 <em>*</em></label>
@@ -200,7 +200,7 @@ function isValid(){
   var ageNum=parseInt(age,10);
   if(!age||isNaN(ageNum)||ageNum<15||ageNum>80) return false;
   if(!region) return false;
-  if(phone&&phone.replace(/\D/g,'').length<10) return false;
+  if(!phone||phone.replace(/\D/g,'').length<10) return false;
   if(!email||email.indexOf('@')<0) return false;
   if(!document.querySelector('input[name=edu]:checked')) return false;
   if(!document.querySelector('input[name=apply]:checked')) return false;
@@ -240,7 +240,7 @@ async function submitProfile(){
     var ageNum=parseInt(age,10);
     if(!age||isNaN(ageNum)||ageNum<15||ageNum>80){alert('나이를 정확히 입력해주세요 (15~80).');document.getElementById('f-age').focus();return;}
     if(!region){alert('사는 지역을 입력해주세요.');document.getElementById('f-region').focus();return;}
-    if(phone&&phone.replace(/\D/g,'').length<10){alert('전화번호를 정확히 입력해주세요.');document.getElementById('f-phone').focus();return;}
+    if(!phone||phone.replace(/\D/g,'').length<10){alert('전화번호를 입력해주세요.');document.getElementById('f-phone').focus();return;}
     if(!email||email.indexOf('@')<0){alert('이메일을 정확히 입력해주세요.');document.getElementById('f-email').focus();return;}
     if(!document.querySelector('input[name=edu]:checked')){alert('승무원 교육 경험을 선택해주세요.');return;}
     if(!document.querySelector('input[name=apply]:checked')){alert('승무원 지원 경험을 선택해주세요.');return;}

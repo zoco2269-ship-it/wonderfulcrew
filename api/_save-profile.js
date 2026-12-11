@@ -47,7 +47,7 @@ module.exports = async function(req, res) {
   const engLevel = String(body.eng || '').trim();
 
   if (!name) return res.status(400).json({ ok:false, error:'name_required' });
-  if (!phoneRaw || phoneDigits.length < 10) return res.status(400).json({ ok:false, error:'phone_invalid' });
+  if (phoneRaw && phoneDigits.length < 10) return res.status(400).json({ ok:false, error:'phone_invalid' });
   if (!ageNum || ageNum < 15 || ageNum > 80) return res.status(400).json({ ok:false, error:'age_invalid' });
   if (!region) return res.status(400).json({ ok:false, error:'region_required' });
   if (!edu) return res.status(400).json({ ok:false, error:'edu_required' });

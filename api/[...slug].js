@@ -1,5 +1,8 @@
+// SUPABASE_URL 환경변수 누락 시 공개 프로젝트 URL 폴백 (로그인·DB 전면 장애 방지)
+if (!process.env.SUPABASE_URL) process.env.SUPABASE_URL = 'https://iodnidrdwebakwhyikgp.supabase.co';
+
 const ROUTES = {
-  'admin-data':               require('./_admin-data'),
+  'admin-data':              require('./_admin-data'),
   'admin-force-activate':     require('./_admin-force-activate'),
   'ai':                       require('./_ai'),
   'analyze-growth':           require('./_analyze-growth'),
@@ -61,7 +64,7 @@ module.exports = async function(req, res) {
   if (key === 'supabase-config') {
     res.setHeader('Access-Control-Allow-Origin', '*');
     return res.status(200).json({
-      url: process.env.SUPABASE_URL || '',
+      url: process.env.SUPABASE_URL,
       anonKey: process.env.SUPABASE_ANON_KEY || '',
     });
   }

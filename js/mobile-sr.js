@@ -1,4 +1,9 @@
-// 모바일 SpeechRecognition shim v3
+// 모바일 SpeechRecognition shim v4
+// v4 (2026-12-24): 말한 내용이 바로 뜨도록 구간(PCM) 전송 방식 추가
+//   - 말을 쉬는 지점 기준으로 짧은 구간으로 나눠, "지금 말하는 구간"만 0.8초마다 /api/stt 로 전송
+//     (v3 는 3초마다 처음부터 전체를 다시 보내 말이 길수록 느려졌음)
+//   - PCM(LINEAR16) 이라 iPhone(mp4 녹음)에서도 동작
+//   - PCM 캡처가 안 되거나 결과가 비면 기존 v3 녹음 방식으로 자동 폴백
 // Android/iOS Chrome 의 Web Speech API 는 불안정 (텍스트 누락·중복·auto-stop).
 // 모바일에서는 MediaRecorder 로 녹음 → /api/stt (Google Cloud STT) 로 전사.
 // 데스크톱은 네이티브 Web Speech API 그대로 사용.
@@ -18,6 +23,164 @@
 
   var PARTIAL_INTERVAL_MS = 3000;   // 3초마다 부분 전사
   var PARTIAL_MIN_CHUNKS = 1;        // requestData() 로 강제 flush 하므로 1 청크면 충분
+
+  // ── v4 실시간 구간 전사 ─────────────────────────────
+  var RATE = 16000;
+  var LIVE_INTERVAL_MS = 800;   // 말하는 중 전송 간격
+  var SILENCE_CUT_SEC = 0.6;    // 이만큼 쉬면 구간 확정
+  var MAX_SEG_SEC = 10;         // 쉬지 않고 말해도 이 길이에서 확정
+  var PRE_ROLL_SEC = 0.4;       // 말 시작 직전 여유 (첫 음절 보존)
+  var WORKLET = "class P extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;}" +
+    "process(i){var c=i[0]&&i[0][0];if(c){for(var k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b.slice(0));this.n=0;}}}return true;}}" +
+    "registerProcessor('wc-pcm',P);";
+
+  function pcmBase64(parts){
+    var len = 0, i, j;
+    for(i=0;i<parts.length;i++) len += parts[i].length;
+    var buf = new DataView(new ArrayBuffer(len*2)), o = 0;
+    for(i=0;i<parts.length;i++) for(j=0;j<parts[i].length;j++){
+      var s = Math.max(-1, Math.min(1, parts[i][j]));
+      buf.setInt16(o, s < 0 ? s*32768 : s*32767, true); o += 2;
+    }
+    var u = new Uint8Array(buf.buffer), str = '';
+    for(i=0;i<u.length;i+=8192) str += String.fromCharCode.apply(null, u.subarray(i, i+8192));
+    return btoa(str);
+  }
+
+  // 오디오 엔진은 한 번만 만들어 재사용. 첫 터치 때 미리 준비해 답변 시작 직후의 말을 놓치지 않게 함
+  var audioReady = null;
+  function prepareAudio(){
+    if(audioReady) return audioReady;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return Promise.resolve(null);
+    var ctx;
+    try { ctx = new AC(); } catch(_){ return Promise.resolve(null); }
+    audioReady = (async function(){
+      var worklet = false;
+      try {
+        var url = URL.createObjectURL(new Blob([WORKLET], {type:'text/javascript'}));
+        await ctx.audioWorklet.addModule(url);
+        URL.revokeObjectURL(url);
+        worklet = true;
+      } catch(_){}
+      return { ctx: ctx, worklet: worklet };
+    })();
+    return audioReady;
+  }
+  ['touchend','click'].forEach(function(ev){
+    document.addEventListener(ev, function(){ prepareAudio(); }, { once: true, capture: true, passive: true });
+  });
+
+  function LiveSTT(stream, lang, onText, getHead){
+    this.getHead = getHead; this.t0 = Date.now();
+    this.stream = stream; this.lang = lang; this.onText = onText;
+    this.segs = []; this.cur = null; this.pre = []; this.levels = [];
+    this.closed = false; this.ctx = null; this.timer = null;
+  }
+  LiveSTT.prototype.begin = async function(){
+    var self = this, eng = await prepareAudio();
+    if(!eng || self.closed) return;
+    var ctx = self.ctx = eng.ctx;
+    if(ctx.state !== 'running') { try { ctx.resume().catch(function(){}); } catch(_){} }
+    var src = self.src = ctx.createMediaStreamSource(self.stream), node = null;
+    var mute = ctx.createGain(); mute.gain.value = 0;
+    if(eng.worklet){
+      node = new AudioWorkletNode(ctx, 'wc-pcm');
+      node.port.onmessage = function(e){ self.feed(e.data); };
+    } else {
+      node = ctx.createScriptProcessor(2048, 1, 1);
+      node.onaudioprocess = function(e){ self.feed(new Float32Array(e.inputBuffer.getChannelData(0))); };
+    }
+    if(self.closed) return;
+    self.node = node;
+    src.connect(node); node.connect(mute); mute.connect(ctx.destination);
+    self.timer = setInterval(function(){ self.tick(); }, 200);
+  };
+  // 마이크 입력 → 16kHz 변환 → 말/쉼 구분해 구간에 적재
+  LiveSTT.prototype.feed = function(inp){
+    if(this.closed) return;
+    if(!this.levels.length) this.fillHead();
+    var ratio = this.ctx.sampleRate / RATE, n = Math.floor(inp.length / ratio), out = new Float32Array(n), sq = 0;
+    for(var i=0;i<n;i++){
+      var a = Math.floor(i*ratio), b = Math.max(a+1, Math.floor((i+1)*ratio)), s = 0;
+      for(var j=a;j<b;j++) s += inp[j];
+      out[i] = s/(b-a); sq += out[i]*out[i];
+    }
+    var rms = Math.sqrt(sq/Math.max(1,n)), dur = n/RATE;
+    this.levels.push(rms); if(this.levels.length > 120) this.levels.shift();
+    var floor = this.levels.slice().sort(function(x,y){return x-y;})[Math.floor(this.levels.length*0.1)];
+    var voiced = rms > Math.max(0.004, Math.min(0.02, floor*2.5));
+    var c = this.cur;
+    if(!c){
+      this.pre.push(out);
+      if(!voiced){
+        while(this.pre.length*dur > PRE_ROLL_SEC) this.pre.shift();
+        return;
+      }
+      c = this.cur = { parts: this.pre, sec: this.pre.length*dur, quiet: 0, text: '', seq: 0, shown: 0, inflight: 0, sentSec: 0, sentAt: 0, done: null };
+      this.pre = []; this.segs.push(c);
+      return;
+    }
+    c.parts.push(out); c.sec += dur;
+    c.quiet = voiced ? 0 : c.quiet + dur;
+    if(c.quiet >= SILENCE_CUT_SEC || c.sec >= MAX_SEG_SEC) this.commit();
+  };
+  // 소리 받기가 늦게 시작됐으면 그 전까지의 말은 녹음본(MediaRecorder)으로 전사해 맨 앞에 채움
+  LiveSTT.prototype.fillHead = function(){
+    var self = this;
+    if(!self.getHead || Date.now() - self.t0 < 400) return;
+    var seg = { text: '', done: null };
+    self.segs.unshift(seg);
+    seg.done = self.getHead().then(function(txt){
+      if(txt){ seg.text = txt; if(!self.muted) self.onText(self.text()); }
+    }).catch(function(){});
+  };
+  LiveSTT.prototype.commit = function(){
+    var c = this.cur; if(!c) return;
+    this.cur = null;
+    c.done = this.send(c, true);
+  };
+  LiveSTT.prototype.tick = function(){
+    var c = this.cur;
+    if(!c || c.inflight >= 2 || c.sec < 0.7 || c.sec - c.sentSec < 0.4 || Date.now() - c.sentAt < LIVE_INTERVAL_MS) return;
+    this.send(c, false);
+  };
+  LiveSTT.prototype.send = async function(c, isLast){
+    var seq = ++c.seq, body = JSON.stringify({ audio: pcmBase64(c.parts), lang: this.lang, encoding: 'LINEAR16', sampleRate: RATE });
+    c.sentSec = c.sec; c.sentAt = Date.now(); c.inflight++;
+    for(var tries = isLast ? 2 : 1; tries > 0; tries--){
+      try {
+        var res = await fetch('/api/stt', { method:'POST', headers:{'Content-Type':'application/json'}, body: body });
+        if(!res.ok) throw new Error('stt ' + res.status);
+        var data = await res.json(), txt = String((data && data.transcript) || '').trim();
+        // 늦게 도착한 옛 응답은 버림. 확정 응답이 비면 직전 글자 유지
+        if(seq > c.shown && txt){ c.shown = seq; c.text = txt; if(!this.muted) this.onText(this.text()); }
+        break;
+      } catch(_){}
+    }
+    c.inflight--;
+    if(isLast) c.parts = [];
+  };
+  LiveSTT.prototype.text = function(){
+    return this.segs.map(function(s){ return s.text; }).filter(Boolean).join(' ').trim();
+  };
+  LiveSTT.prototype.close = function(){
+    if(this.closed) return;
+    this.commit(); this.closed = true;
+    if(this.timer) clearInterval(this.timer);
+    try { if(this.node) this.node.disconnect(); } catch(_){}
+    try { if(this.src) this.src.disconnect(); } catch(_){}
+    try { if(this.ctx) this.ctx.suspend().catch(function(){}); } catch(_){}
+  };
+  LiveSTT.prototype.finish = async function(){
+    this.close();
+    await Promise.race([
+      Promise.all(this.segs.map(function(s){ return s.done; })),
+      new Promise(function(r){ setTimeout(r, 5000); })
+    ]);
+    this.muted = true;
+    return this.text();
+  };
 
   function fireEnd(self){
     try { window._manualStop = true; } catch(e) {}
@@ -64,6 +227,8 @@
     if(self._partialsDisabled) return;
     self._partialTimer = setTimeout(function(){
       if(self._partialsDisabled) return;
+      // v4 구간 전사가 소리를 받고 있으면 전체 재전송(v3)은 불필요
+      if(self._live && self._live.levels.length){ self._schedulePartial(); return; }
       // Android Chrome 의 MediaRecorder 가 timeslice 무시하고 stop 까지 데이터 안 뱉는 버그 대응
       // requestData() 로 강제 flush — 호출 직후 ondataavailable 이 동기적으로 발화함
       try {
@@ -111,6 +276,7 @@
     try { data = await res.json(); } catch(e){ return; }
     var transcript = (data && data.transcript) ? String(data.transcript).trim() : '';
     if(this._partialsDisabled) return;
+    if(this._live && this._live.levels.length) return; // 그 사이 v4 가 시작됨 → v4 가 표시 담당
     if(transcript && transcript !== this._lastPartial && this.onresult){
       this._lastPartial = transcript;
       var fakeResult = { isFinal: false, length: 1, 0: { transcript: transcript, confidence: 0.8 } };
@@ -147,6 +313,7 @@
         if(e.data && e.data.size > 0) self._chunks.push(e.data);
       };
       self._rec.onstop = function(){
+        if(self._live) self._live.close();
         try { stream.getTracks().forEach(function(t){t.stop();}); } catch(e){}
         // 부분 전사 중단 (final 과 경쟁 방지)
         self._partialsDisabled = true;
@@ -161,6 +328,24 @@
         if(self.onerror) self.onerror({error:'audio-capture', message:(e && e.error && e.error.message) || 'recorder error'});
       };
       self._rec.start(1000);
+      self._live = null;
+      try {
+        self._live = new LiveSTT(stream, self.lang || 'en-US', function(text){
+          if(self._partialsDisabled || !text || text === self._lastPartial) return;
+          self._lastPartial = text;
+          if(self.onresult) self.onresult({ results: [{ isFinal: false, length: 1, 0: { transcript: text, confidence: 0.8 } }], resultIndex: 0 });
+        }, async function(){
+          try { if(self._rec.state === 'recording') self._rec.requestData(); } catch(_){}
+          await new Promise(function(r){ setTimeout(r, 150); });
+          if(!self._chunks.length) return '';
+          var b64 = await blobToBase64(new Blob(self._chunks.slice(), {type: self._mimeType}));
+          var res = await fetch('/api/stt', { method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ audio: b64, lang: self.lang || 'en-US', encoding: self._encoding(), sampleRate: 48000 }) });
+          var d = await res.json();
+          return String((d && d.transcript) || '').trim();
+        });
+        self._live.begin().catch(function(){});
+      } catch(_){}
       self._schedulePartial();
       if(self.onstart) self.onstart({});
       if(self.onaudiostart) self.onaudiostart({});
@@ -190,8 +375,15 @@
   MobileSR.prototype._transcribe = async function(){
     var self = this;
     try {
+      // v4: 이미 구간별로 전사돼 있으므로 마지막 구간만 기다리면 끝
+      if(self._live){
+        var liveText = await self._live.finish();
+        if(liveText){
+          if(self.onresult) self.onresult({ results: [{ isFinal: true, length: 1, 0: { transcript: liveText, confidence: 0.9 } }], resultIndex: 0 });
+          return; // finally 에서 fireEnd
+        }
+      }
       if(!self._chunks.length){
-        fireEnd(self);
         return;
       }
       var blob = new Blob(self._chunks, {type: self._mimeType});

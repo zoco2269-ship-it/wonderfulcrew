@@ -2,7 +2,8 @@
  * WonderfulCrew 실시간 얼굴 코칭 오버레이 (2026-08-17)
  * - 순수 additive: 기존 페이지 코드를 전혀 수정하지 않고 <script> 1줄로만 붙는다.
  * - 페이지가 카메라를 켜는 것을 밖에서 감시하다가, 비디오 오른쪽 빈 공간에 실시간 그래프 패널 표시.
- *   (공간 없으면 — 모바일 등 — 비디오 위 컴팩트 오버레이로 자동 전환)
+ *   (공간 없으면 비디오 위 컴팩트 오버레이로 자동 전환)
+ * - 모바일(폭 768px 이하·터치 기기)은 얼굴을 가리지 않게 카메라 "아래"에 가로로 긴 패널로 표시 (2026-12-24)
  * - 어떤 단계에서든 실패하면 조용히 아무 것도 하지 않는다 (기존 기능 영향 0).
  * - 분석은 브라우저 내 MediaPipe FaceLandmarker + 자체 오디오 볼륨 측정 (서버·API 비용 0).
  */
@@ -45,7 +46,7 @@
     };
 
     var videoEl = null, landmarker = null, loadingStarted = false, loadFailed = false;
-    var box = null, msgEl = null, dotEl = null, mode = ''; // 'side' | 'over'
+    var box = null, msgEl = null, dotEl = null, mode = ''; // 'side' | 'over' | 'below'(모바일)
     var fills = {}, vals = {};
     var ema = { smile: null, gaze: null, tilt: null, voice: null };
     // 자체 오디오 볼륨 측정 (실패 시 목소리 바만 숨김 — 다른 기능 영향 X)
@@ -79,10 +80,61 @@
       '</div>';
     }
 
+    // 모바일 여부 — PC 웹은 기존 side/over 동작 그대로 유지
+    function isMobileView(){
+      try {
+        return window.innerWidth <= 768 ||
+               !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+      } catch(e) { return false; }
+    }
+    // 모바일 패널을 붙일 카메라 영역 (이 요소 바로 다음에 삽입)
+    function cameraArea(){
+      return (videoEl.closest && videoEl.closest('.video-area,.cam-area,.cam-wrap,.cam-box')) || videoEl.parentElement;
+    }
+    function barCol(key, label){
+      return '<div id="wcfc-c-' + key + '" style="min-width:0;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:3px;margin-bottom:4px;white-space:nowrap;line-height:1.3;">' +
+          '<span style="font-size:' + (EN ? 11 : 12) + 'px;color:rgba(255,255,255,0.82);">' + label + '</span>' +
+          '<span id="wcfc-v-' + key + '" style="font-size:12px;font-weight:800;color:#E8C96A;">–</span>' +
+        '</div>' +
+        '<div style="height:6px;border-radius:6px;background:rgba(255,255,255,0.16);overflow:hidden;">' +
+          '<div id="wcfc-f-' + key + '" style="height:100%;width:0%;border-radius:6px;background:#5BD08A;transition:width .25s,background .25s;"></div>' +
+        '</div>' +
+      '</div>';
+    }
+    function buildBelow(narrow){ // narrow: 카드 안쪽 등 좁은 칸 → 막대 2×2
+      box.style.cssText = 'display:none;pointer-events:none;box-sizing:border-box;flex-shrink:0;' +
+        'width:' + (narrow ? '100%' : 'calc(100% - 28px)') + ';max-width:480px;margin:0 auto 10px;padding:9px 12px;text-align:left;' +
+        'background:#10162A;border:1px solid rgba(201,168,76,0.45);border-radius:12px;' +
+        'font-family:"Noto Sans KR",sans-serif;';
+      box.innerHTML =
+        '<div style="display:flex;align-items:center;gap:6px;height:22px;margin-bottom:5px;white-space:nowrap;">' +
+          '<span id="wcfc-dot" style="width:7px;height:7px;border-radius:50%;background:#E8524A;flex-shrink:0;"></span>' +
+          '<span style="font-size:' + (narrow ? '10px;letter-spacing:0' : '11px;letter-spacing:0.06em') + ';font-weight:800;color:#E8C96A;">' + MSG.title + '</span>' +
+          '<span id="wcfc-pill" style="visibility:hidden;margin-left:auto;font-size:' + (narrow ? '10px;padding:3px 7px' : '11px;padding:3px 9px') + ';font-weight:800;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;border-radius:12px;"></span>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(' + (narrow ? 2 : 4) + ',minmax(0,1fr));gap:7px 12px;">' +
+          barCol('smile', MSG.smile) + barCol('gaze', EN ? 'Eyes' : MSG.gaze) +
+          barCol('tilt', MSG.tilt) + barCol('voice', MSG.voice) +
+        '</div>' +
+        '<div id="wcfc-msg" style="font-size:13px;font-weight:700;color:#fff;line-height:18px;height:18px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>';
+    }
+
     function buildOverlay(newMode){
       if (box && mode === newMode) return;
       if (box) { try { box.remove(); } catch(e) {} box = null; }
       mode = newMode;
+      hideBubble();
+      if (mode === 'below') {
+        box = document.createElement('div');
+        box.id = 'wc-face-coach';
+        var area = cameraArea();
+        buildBelow((area.offsetWidth || 360) < 300);
+        area.parentNode.insertBefore(box, area.nextSibling);
+        area.classList.add('wcfc-below'); // 페이지별 높이 조정용 훅
+        bindEls();
+        return;
+      }
       var big = (mode === 'side');
       box = document.createElement('div');
       box.id = 'wc-face-coach';
@@ -102,13 +154,17 @@
         '<div id="wcfc-voicerow">' + barRow('voice', MSG.voice, big) + '</div>' +
         '<div id="wcfc-msg" style="font-size:' + (big ? '0.86rem' : '0.72rem') + ';font-weight:700;color:#fff;line-height:1.5;margin-top:' + (big ? '6px' : '2px') + ';"></div>';
       document.body.appendChild(box);
+      bindEls();
+    }
+
+    function bindEls(){
       ['smile','gaze','tilt','voice'].forEach(function(k){
         fills[k] = document.getElementById('wcfc-f-' + k);
         vals[k] = document.getElementById('wcfc-v-' + k);
       });
       msgEl = document.getElementById('wcfc-msg');
       dotEl = document.getElementById('wcfc-dot');
-      if (audioFailed) { var vr = document.getElementById('wcfc-voicerow'); if (vr) vr.style.display = 'none'; }
+      if (audioFailed) hideVoiceRow();
     }
 
     // 입꼬리 옆 말풍선 — 녹화 영상에는 안 남는 화면 전용 레이어
@@ -122,7 +178,13 @@
         'padding:6px 12px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,0.3);transition:opacity .2s;';
       document.body.appendChild(bubble);
     }
-    function hideBubble(){ try { if (bubble) bubble.style.display = 'none'; } catch(e) {} }
+    function hideBubble(){
+      try {
+        if (bubble) bubble.style.display = 'none';
+        var pill = document.getElementById('wcfc-pill');
+        if (pill) pill.style.visibility = 'hidden';
+      } catch(e) {}
+    }
     // 정규화 좌표(0~1) → 화면 픽셀 (object-fit:cover + scaleX(-1) 미러 반영)
     function mouthToScreen(nx, ny){
       try {
@@ -140,8 +202,18 @@
     }
     function updateBubble(lm, smileVal){
       try {
-        ensureBubble();
         var good = smileVal >= 60, low = smileVal < 40;
+        // 모바일: 말풍선도 얼굴·점수판을 덮지 않게 패널 안 오른쪽 위에 표시
+        var pill = (mode === 'below') ? document.getElementById('wcfc-pill') : null;
+        if (pill) {
+          if (!good && !low) { hideBubble(); return; }
+          pill.textContent = good ? MSG.bubbleGood : MSG.bubbleLow;
+          pill.style.background = good ? 'rgba(91,208,138,0.95)' : 'rgba(244,178,62,0.95)';
+          pill.style.color = good ? '#0d3320' : '#3a2402';
+          pill.style.visibility = 'visible';
+          return;
+        }
+        ensureBubble();
         if ((!good && !low) || !lm || !lm[13]) { hideBubble(); return; }
         var p = mouthToScreen(lm[13].x, lm[13].y);
         if (!p) { hideBubble(); return; }
@@ -169,6 +241,12 @@
     function pickModeAndPosition(){
       try {
         var r = videoEl.getBoundingClientRect();
+        if (isMobileView()) {
+          // 문서 흐름 안에 들어가므로 좌표 계산·스크롤 숨김 불필요
+          if (r.width < 40 || r.height < 40) { if (box) box.style.display = 'none'; return false; }
+          buildOverlay('below');
+          return true;
+        }
         if (r.width < 40 || r.height < 40 || r.bottom < 60 || r.top > window.innerHeight - 60) {
           if (box) box.style.display = 'none';
           return false;
@@ -272,7 +350,8 @@
     }
 
     function hideVoiceRow(){
-      try { var vr = document.getElementById('wcfc-voicerow'); if (vr) vr.style.display = 'none'; } catch(e) {}
+      try { var vr = document.getElementById('wcfc-voicerow'); if (vr) vr.style.display = 'none';
+        var vc = document.getElementById('wcfc-c-voice'); if (vc) vc.style.display = 'none'; } catch(e) {}
     }
 
     function stopAudio(){
@@ -359,7 +438,7 @@
         if (isLive(videoEl)) {
           ensureLandmarker();
           ensureAudio();
-          if (pickModeAndPosition()) box.style.display = 'block';
+          if (pickModeAndPosition() && !loadFailed) box.style.display = 'block';
           if (!analyzeTimer) analyzeTimer = setInterval(analyze, 350);
         } else {
           if (box) box.style.display = 'none';

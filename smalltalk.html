@@ -85,6 +85,9 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
   .session.active{height:calc(100dvh - 56px);overflow:hidden;}
   .video-area{flex-shrink:0!important;}
   .card-frame{flex-shrink:0!important;}
+  /* 점수판이 카메라 아래에 뜨면 카드 높이를 줄여 질문 칸 확보 */
+  .video-area.wcfc-below{padding:8px 14px;}
+  .video-area.wcfc-below .card-frame{max-height:27vh;}
   .chat{flex:1 1 auto;overflow-y:auto;}
   .chat{font-size:0.94rem;}
   .transcript-bar{padding:8px 14px;font-size:0.9rem;min-height:30px;max-height:90px;overflow-y:auto;flex-shrink:0;}
@@ -633,7 +636,7 @@ async function endSession(){
   </details>
 </section>
 <div style="height:100px;" aria-hidden="true"></div>
-<script src="js/live-face-coach.js?v=8"></script>
+<script src="js/live-face-coach.js?v=9"></script>
 <script src="js/live-avatar.js?v=3"></script>
 <script>
 (function(){

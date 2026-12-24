@@ -60,6 +60,9 @@
   .metrics.ov .bar.tot .lab{color:#FFE08A;} .metrics.ov .bar.tot .lab span:last-child{color:#FFD23F;}
   .metrics.ov .bar .track{height:3px;background:rgba(255,255,255,0.22);border-radius:3px;}
   @media(max-width:560px){.metrics.ov{gap:4px 6px;padding:8px 8px 9px;}.metrics.ov .bar .lab{font-size:0.5rem;}.metrics.ov .bar .lab span:last-child{font-size:0.62rem;}}
+  /* 모바일: 점수판을 얼굴 위가 아니라 카메라 아래로 */
+  .metrics.ov.below{position:static;transform:none;width:100%;max-width:540px;margin:0 auto 12px;gap:9px 12px;padding:11px 13px 12px;background:#10162A;border-radius:14px;box-sizing:border-box;}
+  .metrics.ov.below .bar .lab{font-size:11px;white-space:nowrap;}.metrics.ov.below .bar .lab span:last-child{font-size:12px;}.metrics.ov.below .bar .track{height:4px;}
   #timeLeft{font-weight:800;margin-left:2px;}
   /* 무료 체험 제한 (유료 벽) */
   .paywall{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(14,21,36,0.82);backdrop-filter:blur(4px);z-index:8;transform:scaleX(-1);padding:18px;}
@@ -115,6 +118,15 @@
       </div>
     </div>
   </div>
+  <script>
+  // 모바일(768px 이하)에서만 점수판을 카메라 아래로 이동 — PC는 기존 그대로
+  (function(){
+    var m=document.querySelector('.metrics.ov'),st=document.querySelector('.stage'),cw=document.getElementById('camwrap'),pw=document.getElementById('paywall');
+    var mq=window.matchMedia('(max-width:768px)');
+    function place(){ if(mq.matches){ m.classList.add('below'); st.parentNode.insertBefore(m,st.nextSibling); } else { m.classList.remove('below'); cw.insertBefore(m,pw); } }
+    place(); if(mq.addEventListener) mq.addEventListener('change',place); else if(mq.addListener) mq.addListener(place);
+  })();
+  </script>
   <div class="coach" id="coach">준비되면 시작하세요 🙂</div>
   <div class="controls">
     <button class="btn-gold" id="startBtn">● 이미지 분석 시작</button>

@@ -6,7 +6,7 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.wonderfulcrew.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.wonderfulcrew.com/index-en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wonderfulcrew.com/practice-foreign-en"/>
   </url>
   <url>
     <loc>https://www.wonderfulcrew.com/about</loc>
@@ -705,12 +705,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wonderfulcrew.com/index-en</loc>
-    <lastmod>2026-05-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://www.wonderfulcrew.com/column/01</loc>
     <lastmod>2026-05-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -1265,7 +1259,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="th" href="https://www.wonderfulcrew.com/index-th"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.wonderfulcrew.com/index-en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wonderfulcrew.com/practice-foreign-en"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.wonderfulcrew.com/"/>
   </url>
   <!-- ===== 기능 페이지 (면접사진·메이크업·CV·랜딩) ===== -->

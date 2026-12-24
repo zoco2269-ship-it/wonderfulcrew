@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+// 옛 영문 홈 → 새 페이지로 이동. 설치된 앱(시작 주소가 이 페이지)으로 막 켠 경우엔 한글 첫 화면으로.
+(function(){
+  var app=false;
+  try{ app=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches; }catch(e){}
+  var inside=document.referrer.indexOf(location.origin+'/')===0;
+  location.replace((app&&!inside)?'/practice-foreign.html':'/practice-foreign-en.html');
+})();
+</script>
 <script src="js/nav-dropdown.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

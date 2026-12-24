@@ -1,7 +1,8 @@
 // WonderfulCrew Service Worker — Push + Offline shell cache
-const CACHE_NAME = 'wc-en-v4';
+const CACHE_NAME = 'wc-v5';
 const APP_SHELL = [
-  '/index-en.html',
+  '/practice-foreign.html',
+  '/practice-foreign-en.html',
   '/curriculum-en.html',
   '/plans-en.html',
   '/leveltest-en.html',
@@ -51,7 +52,7 @@ self.addEventListener('fetch', function(event) {
         var copy = res.clone();
         caches.open(CACHE_NAME).then(function(c) { c.put(req, copy); }).catch(function(){});
         return res;
-      }).catch(function() { return caches.match(req).then(function(r){ return r || caches.match('/index-en.html'); }); })
+      }).catch(function() { return caches.match(req).then(function(r){ return r || caches.match('/practice-foreign.html'); }); })
     );
     return;
   }

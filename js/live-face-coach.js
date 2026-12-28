@@ -46,7 +46,7 @@
     };
 
     var videoEl = null, landmarker = null, loadingStarted = false, loadFailed = false;
-    var box = null, msgEl = null, dotEl = null, mode = ''; // 'side' | 'over' | 'below'(모바일)
+    var box = null, msgEl = null, dotEl = null, mode = ''; // 'side' | 'over' | 'below'(모바일), 스몰톡은 PC도 'below'
     var fills = {}, vals = {};
     var ema = { smile: null, gaze: null, tilt: null, voice: null };
     // 자체 오디오 볼륨 측정 (실패 시 목소리 바만 숨김 — 다른 기능 영향 X)
@@ -90,6 +90,10 @@
     // 모바일 패널을 붙일 카메라 영역 (이 요소 바로 다음에 삽입)
     function cameraArea(){
       return (videoEl.closest && videoEl.closest('.video-area,.cam-area,.cam-wrap,.cam-box')) || videoEl.parentElement;
+    }
+    // data-coach-below 표시가 있는 페이지(스몰톡): PC에서도 항상 두 카드 아래에 가로로 넓게 표시
+    function alwaysBelow(){
+      return !!(videoEl && videoEl.closest && videoEl.closest('[data-coach-below]'));
     }
     function barCol(key, label){
       return '<div id="wcfc-c-' + key + '" style="min-width:0;">' +
@@ -202,6 +206,8 @@
     }
     function updateBubble(lm, smileVal){
       try {
+        // 스몰톡: 패널 안 안내 문구와 중복되므로 노란 말풍선은 띄우지 않음
+        if (alwaysBelow()) { hideBubble(); return; }
         var good = smileVal >= 60, low = smileVal < 40;
         // 모바일: 말풍선도 얼굴·점수판을 덮지 않게 패널 안 오른쪽 위에 표시
         var pill = (mode === 'below') ? document.getElementById('wcfc-pill') : null;
@@ -241,7 +247,7 @@
     function pickModeAndPosition(){
       try {
         var r = videoEl.getBoundingClientRect();
-        if (isMobileView()) {
+        if (alwaysBelow() || isMobileView()) {
           // 문서 흐름 안에 들어가므로 좌표 계산·스크롤 숨김 불필요
           if (r.width < 40 || r.height < 40) { if (box) box.style.display = 'none'; return false; }
           buildOverlay('below');

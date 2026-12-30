@@ -13,9 +13,27 @@
   var enabled = true;
   try { enabled = localStorage.getItem(KEY) !== '0'; } catch (e) {}
 
+  // 피부결을 부드럽게: 원본 위에 살짝 흐린 상을 섞고(이목구비는 남김) 밝고 화사하게.
+  // 사파리·아이폰은 video 에 SVG 필터가 안 먹을 수 있어 기본 CSS 필터만 쓴다.
+  var UA = navigator.userAgent;
+  var SAFARI = /iP(hone|ad|od)/.test(UA) || (/Safari/.test(UA) && !/Chrome|Chromium|Android/.test(UA));
+  var LOOK = SAFARI
+    ? 'brightness(1.24) contrast(0.9) saturate(1.08) blur(0.9px)'
+    : 'url(#wc-soft-skin) brightness(1.23) contrast(0.92) saturate(1.1)';
+  if (!SAFARI) {
+    var holder = document.createElement('div');
+    holder.setAttribute('aria-hidden', 'true');
+    holder.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;';
+    holder.innerHTML = '<svg width="0" height="0"><filter id="wc-soft-skin" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feGaussianBlur in="SourceGraphic" stdDeviation="3" edgeMode="duplicate" result="soft"/>' +
+      '<feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k1="0" k2="0.45" k3="0.55" k4="0.02"/>' +
+      '</filter></svg>';
+    document.body.appendChild(holder);
+  }
+
   var css = document.createElement('style');
   css.textContent =
-    'video.wc-beauty{filter:brightness(1.1) contrast(0.92) saturate(1.05) blur(0.4px);}' +
+    'video.wc-beauty{filter:' + LOOK + ';}' +
     '.wc-beauty-btn{position:absolute;top:8px;right:8px;z-index:20;margin:0;padding:6px 10px;width:auto;min-width:0;' +
     'border:1px solid rgba(255,255,255,0.35);border-radius:14px;background:rgba(16,22,42,0.72);color:#fff;' +
     'font-family:"Noto Sans KR",sans-serif;font-size:11px;font-weight:700;line-height:1.2;letter-spacing:0;' +

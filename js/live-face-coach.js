@@ -235,7 +235,7 @@
         'padding:6px 12px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,0.3);transition:opacity .2s;';
       document.body.appendChild(bubble);
     }
-    // 미소가 약할 때: 카메라 화면 "안쪽 맨 아래"에 크게 뜨는 안내 띠 (모든 화면 공통, 녹화에는 안 남음)
+    // 미소가 약할 때: 카메라 화면 "안쪽 아래"에 뜨는 작은 말풍선 (모든 화면 공통, 녹화에는 안 남음)
     var smileBar = null;
     function showSmileBar(){
       var host = videoEl.parentElement;
@@ -249,11 +249,10 @@
         if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
         host.appendChild(smileBar);
       }
-      var w = host.clientWidth || 300, h = host.clientHeight || 300;
-      var size = Math.max(13, Math.min(22, Math.round(w / 15), Math.round(h / 9)));
-      smileBar.style.cssText = 'position:absolute;left:0;right:0;bottom:0;z-index:15;pointer-events:none;box-sizing:border-box;' +
-        'padding:' + Math.round(size * 0.45) + 'px 6px;background:rgba(244,178,62,0.96);color:#2B1A00;text-align:center;' +
-        'font-family:"Noto Sans KR",sans-serif;font-weight:800;line-height:1.3;word-break:keep-all;font-size:' + size + 'px;';
+      var size = (host.clientWidth || 300) < 260 ? 11 : 13;
+      smileBar.style.cssText = 'position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:15;pointer-events:none;box-sizing:border-box;' +
+        'padding:5px 12px;border-radius:14px;background:rgba(244,178,62,0.96);color:#2B1A00;text-align:center;white-space:nowrap;' +
+        'box-shadow:0 3px 10px rgba(0,0,0,0.3);font-family:"Noto Sans KR",sans-serif;font-weight:800;line-height:1.35;font-size:' + size + 'px;';
     }
     function hideSmileBar(){ if (smileBar) smileBar.style.display = 'none'; }
     function hideBubble(){

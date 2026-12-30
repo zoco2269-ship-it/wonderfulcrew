@@ -29,6 +29,7 @@
       tiltOff: '📐 Keep your head straight',
       voiceLow: '🎙 Speak up a little',
       good: '✨ Great! Keep it up',
+      pace: 'Pace', paceSlow: 'Slow', paceOk: 'Good', paceFast: 'Fast', paceTip: { slow: '⏩ Speak a little faster', fast: '⏸ Slow down a little' },
       bubbleLow: '😊 Lift those corners!',
       bubbleGood: '😊 Great smile!'
     } : {
@@ -41,6 +42,7 @@
       tiltOff: '📐 고개를 반듯하게',
       voiceLow: '🎙 목소리를 조금 더 크게',
       good: '✨ 아주 좋아요! 유지하세요',
+      pace: '속도', paceSlow: '느림', paceOk: '적당', paceFast: '빠름', paceTip: { slow: '⏩ 조금 더 빠르게 말해보세요', fast: '⏸ 조금 천천히 말해보세요' },
       bubbleLow: '😊 입꼬리 올려주세요!',
       bubbleGood: '😊 미소 아주 좋아요!'
     };
@@ -95,6 +97,48 @@
     function alwaysBelow(){
       return !!(videoEl && videoEl.closest && videoEl.closest('[data-coach-below]'));
     }
+    // 카메라 옆 전용 칸(#coach-slot)이 있는 페이지(스몰톡): PC에서는 그 칸 안에 지표를 표시
+    function sideSlot(){ return isMobileView() ? null : document.getElementById('coach-slot'); }
+    // 말 속도: 음성 인식을 쓰는 페이지가 window.wcSpeechPace(분당 단어 수)를 넣어줄 때만 표시
+    function hasPace(){ return !!document.querySelector('[data-coach-pace]'); }
+    function slotRow(key, label){
+      return '<div style="display:flex;align-items:center;gap:10px;">' +
+        '<span style="font-size:13px;color:rgba(255,255,255,0.85);width:44px;flex-shrink:0;white-space:nowrap;">' + label + '</span>' +
+        '<div style="flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,0.16);overflow:hidden;">' +
+          '<div id="wcfc-f-' + key + '" style="height:100%;width:0%;border-radius:8px;background:#5BD08A;transition:width .25s,background .25s;"></div>' +
+        '</div>' +
+        '<span id="wcfc-v-' + key + '" style="font-size:13px;font-weight:800;color:#E8C96A;width:32px;text-align:right;flex-shrink:0;white-space:nowrap;">–</span>' +
+      '</div>';
+    }
+    function buildSlot(){
+      box.style.cssText = 'display:none;pointer-events:none;box-sizing:border-box;width:100%;height:100%;padding:12px 16px;text-align:left;overflow:hidden;' +
+        'background:#10162A;border:1px solid rgba(201,168,76,0.45);border-radius:12px;font-family:"Noto Sans KR",sans-serif;';
+      box.innerHTML =
+        '<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;line-height:1.3;">' +
+          '<div style="display:flex;align-items:center;gap:7px;">' +
+            '<span id="wcfc-dot" style="width:8px;height:8px;border-radius:50%;background:#E8524A;flex-shrink:0;"></span>' +
+            '<span style="font-size:12px;font-weight:800;letter-spacing:0.06em;color:#E8C96A;white-space:nowrap;">' + MSG.title + '</span>' +
+          '</div>' +
+          slotRow('smile', MSG.smile) + slotRow('gaze', EN ? 'Eyes' : MSG.gaze) + slotRow('tilt', MSG.tilt) + slotRow('voice', MSG.voice) +
+          (hasPace() ? slotRow('pace', MSG.pace) : '') +
+          '<div id="wcfc-msg" style="font-size:13px;font-weight:700;color:#fff;line-height:18px;height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>' +
+        '</div>';
+    }
+    // 분당 100~170단어를 대화하기 좋은 영어 속도로 본다
+    function paceState(){
+      var p = window.wcSpeechPace;
+      if (!(p > 0)) return null;
+      return p < 100 ? 'slow' : (p > 170 ? 'fast' : 'ok');
+    }
+    function setPace(){
+      try {
+        if (!fills.pace) return;
+        var st = paceState();
+        fills.pace.style.width = st ? Math.max(8, Math.min(100, Math.round(window.wcSpeechPace / 2.4))) + '%' : '0%';
+        fills.pace.style.background = st === 'ok' ? '#5BD08A' : '#F4B23E';
+        vals.pace.textContent = !st ? '–' : (st === 'ok' ? MSG.paceOk : (st === 'slow' ? MSG.paceSlow : MSG.paceFast));
+      } catch(e) {}
+    }
     function barCol(key, label){
       return '<div id="wcfc-c-' + key + '" style="min-width:0;">' +
         '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:3px;margin-bottom:4px;white-space:nowrap;line-height:1.3;">' +
@@ -117,9 +161,10 @@
           '<span style="font-size:' + (narrow ? '10px;letter-spacing:0' : '11px;letter-spacing:0.06em') + ';font-weight:800;color:#E8C96A;">' + MSG.title + '</span>' +
           '<span id="wcfc-pill" style="visibility:hidden;margin-left:auto;font-size:' + (narrow ? '10px;padding:3px 7px' : '11px;padding:3px 9px') + ';font-weight:800;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;border-radius:12px;"></span>' +
         '</div>' +
-        '<div style="display:grid;grid-template-columns:repeat(' + (narrow ? 2 : 4) + ',minmax(0,1fr));gap:7px 12px;">' +
+        '<div style="display:grid;grid-template-columns:repeat(' + (narrow ? 2 : (hasPace() ? 5 : 4)) + ',minmax(0,1fr));gap:7px ' + (hasPace() ? 8 : 12) + 'px;">' +
           barCol('smile', MSG.smile) + barCol('gaze', EN ? 'Eyes' : MSG.gaze) +
           barCol('tilt', MSG.tilt) + barCol('voice', MSG.voice) +
+          (hasPace() ? barCol('pace', MSG.pace) : '') +
         '</div>' +
         '<div id="wcfc-msg" style="font-size:13px;font-weight:700;color:#fff;line-height:18px;height:18px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>';
     }
@@ -129,6 +174,14 @@
       if (box) { try { box.remove(); } catch(e) {} box = null; }
       mode = newMode;
       hideBubble();
+      if (mode === 'slot') {
+        box = document.createElement('div');
+        box.id = 'wc-face-coach';
+        buildSlot();
+        sideSlot().appendChild(box);
+        bindEls();
+        return;
+      }
       if (mode === 'below') {
         box = document.createElement('div');
         box.id = 'wc-face-coach';
@@ -162,7 +215,7 @@
     }
 
     function bindEls(){
-      ['smile','gaze','tilt','voice'].forEach(function(k){
+      ['smile','gaze','tilt','voice','pace'].forEach(function(k){
         fills[k] = document.getElementById('wcfc-f-' + k);
         vals[k] = document.getElementById('wcfc-v-' + k);
       });
@@ -182,7 +235,29 @@
         'padding:6px 12px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,0.3);transition:opacity .2s;';
       document.body.appendChild(bubble);
     }
+    // 미소가 약할 때: 카메라 화면 "안쪽 맨 아래"에 크게 뜨는 안내 띠 (모든 화면 공통, 녹화에는 안 남음)
+    var smileBar = null;
+    function showSmileBar(){
+      var host = videoEl.parentElement;
+      if (!host) return;
+      if (!smileBar) {
+        smileBar = document.createElement('div');
+        smileBar.id = 'wc-smile-bar';
+        smileBar.textContent = MSG.smileLow;
+      }
+      if (smileBar.parentElement !== host) {
+        if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+        host.appendChild(smileBar);
+      }
+      var w = host.clientWidth || 300, h = host.clientHeight || 300;
+      var size = Math.max(13, Math.min(22, Math.round(w / 15), Math.round(h / 9)));
+      smileBar.style.cssText = 'position:absolute;left:0;right:0;bottom:0;z-index:15;pointer-events:none;box-sizing:border-box;' +
+        'padding:' + Math.round(size * 0.45) + 'px 6px;background:rgba(244,178,62,0.96);color:#2B1A00;text-align:center;' +
+        'font-family:"Noto Sans KR",sans-serif;font-weight:800;line-height:1.3;word-break:keep-all;font-size:' + size + 'px;';
+    }
+    function hideSmileBar(){ if (smileBar) smileBar.style.display = 'none'; }
     function hideBubble(){
+      hideSmileBar();
       try {
         if (bubble) bubble.style.display = 'none';
         var pill = document.getElementById('wcfc-pill');
@@ -206,26 +281,28 @@
     }
     function updateBubble(lm, smileVal){
       try {
-        // 스몰톡: 패널 안 안내 문구와 중복되므로 노란 말풍선은 띄우지 않음
-        if (alwaysBelow()) { hideBubble(); return; }
         var good = smileVal >= 60, low = smileVal < 40;
+        if (low) { hideBubble(); showSmileBar(); return; }
+        hideSmileBar();
+        // 스몰톡: 패널 안 안내 문구와 중복되므로 칭찬 말풍선은 띄우지 않음
+        if (alwaysBelow()) { hideBubble(); return; }
         // 모바일: 말풍선도 얼굴·점수판을 덮지 않게 패널 안 오른쪽 위에 표시
         var pill = (mode === 'below') ? document.getElementById('wcfc-pill') : null;
         if (pill) {
-          if (!good && !low) { hideBubble(); return; }
-          pill.textContent = good ? MSG.bubbleGood : MSG.bubbleLow;
-          pill.style.background = good ? 'rgba(91,208,138,0.95)' : 'rgba(244,178,62,0.95)';
-          pill.style.color = good ? '#0d3320' : '#3a2402';
+          if (!good) { hideBubble(); return; }
+          pill.textContent = MSG.bubbleGood;
+          pill.style.background = 'rgba(91,208,138,0.95)';
+          pill.style.color = '#0d3320';
           pill.style.visibility = 'visible';
           return;
         }
         ensureBubble();
-        if ((!good && !low) || !lm || !lm[13]) { hideBubble(); return; }
+        if (!good || !lm || !lm[13]) { hideBubble(); return; }
         var p = mouthToScreen(lm[13].x, lm[13].y);
         if (!p) { hideBubble(); return; }
-        bubble.textContent = good ? MSG.bubbleGood : MSG.bubbleLow;
-        bubble.style.background = good ? 'rgba(91,208,138,0.95)' : 'rgba(244,178,62,0.95)';
-        bubble.style.color = good ? '#0d3320' : '#3a2402';
+        bubble.textContent = MSG.bubbleGood;
+        bubble.style.background = 'rgba(91,208,138,0.95)';
+        bubble.style.color = '#0d3320';
         var bw = bubble.offsetWidth || 150, bhh = bubble.offsetHeight || 30;
         bubble.style.left = Math.round(p.rect.left + (p.rect.width - bw) / 2) + 'px';
         if (p.rect.width < 420) {
@@ -250,7 +327,7 @@
         if (alwaysBelow() || isMobileView()) {
           // 문서 흐름 안에 들어가므로 좌표 계산·스크롤 숨김 불필요
           if (r.width < 40 || r.height < 40) { if (box) box.style.display = 'none'; return false; }
-          buildOverlay('below');
+          buildOverlay(sideSlot() ? 'slot' : 'below');
           return true;
         }
         if (r.width < 40 || r.height < 40 || r.bottom < 60 || r.top > window.innerHeight - 60) {
@@ -265,7 +342,7 @@
           box.style.top = Math.round(Math.max(8, Math.min(r.top + 4, window.innerHeight - (box.offsetHeight || 260) - 8))) + 'px';
         } else {
           box.style.left = Math.round(r.left + 8) + 'px';
-          box.style.top = Math.round(Math.max(r.top + 8, r.bottom - (box.offsetHeight || 110) - 8)) + 'px';
+          box.style.top = Math.round(Math.max(r.top + 8, r.bottom - (box.offsetHeight || 110) - 58)) + 'px'; // 맨 아래 미소 안내 띠 자리를 비움
         }
         return true;
       } catch(e) { return false; }
@@ -422,14 +499,16 @@
 
         setBar('smile', ema.smile); setBar('gaze', ema.gaze); setBar('tilt', ema.tilt);
         if (ema.voice != null) setBar('voice', ema.voice);
+        setPace();
         updateBubble(res.faceLandmarks && res.faceLandmarks[0], Math.round(ema.smile));
 
         if (msgEl) {
           var s = Math.round(ema.smile), g = Math.round(ema.gaze), t = Math.round(ema.tilt);
-          if (s < 40) msgEl.textContent = MSG.smileLow;
+          if (s < 40) msgEl.textContent = '\u00A0'; // 카메라 안쪽 안내 띠에 크게 표시 중
           else if (g < 55) msgEl.textContent = MSG.gazeOff;
           else if (t < 55) msgEl.textContent = MSG.tiltOff;
           else if (ema.voice != null && ema.voice < 20) msgEl.textContent = MSG.voiceLow;
+          else if (fills.pace && MSG.paceTip[paceState()]) msgEl.textContent = MSG.paceTip[paceState()];
           else msgEl.textContent = MSG.good;
         }
       } catch(e) {}

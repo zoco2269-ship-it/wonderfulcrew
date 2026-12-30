@@ -62,6 +62,24 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 .chat .thinking{color:rgba(255,255,255,0.4);font-style:italic;}
 
 .transcript-bar{padding:9px 22px;background:rgba(255,255,255,0.04);font-size:0.82rem;color:rgba(255,255,255,0.65);min-height:34px;border-top:1px solid rgba(255,255,255,0.05);flex-shrink:0;}
+.transcript-bar:empty{display:none;}
+.waveform:not(.active){display:none;}
+.coach-slot{display:none;}
+/* PC: 면접관 | 내 카메라 | 실시간 지표 세 칸 + 아래는 전부 대화 칸 */
+@media(min-width:769px){
+  .video-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:16px;width:100%;max-width:1240px;height:38vh;min-height:190px;margin:0 auto;padding:12px 20px;align-items:stretch;}
+  .video-area .card-frame,.video-area.wcfc-below .card-frame{width:100%;max-width:none;height:100%;max-height:none;aspect-ratio:auto;}
+  .coach-slot{display:block;min-width:0;min-height:0;}
+  .avatar-display img{object-position:center top;}
+  .chat{width:100%;max-width:1240px;margin:0 auto;padding:14px 24px;border-radius:12px;}
+  .chat .text{font-size:1.08rem;}
+  .transcript-bar{width:100%;max-width:1240px;margin:0 auto;padding:12px 24px;font-size:1.08rem;line-height:1.6;color:#fff;max-height:24vh;overflow-y:auto;}
+  .controls{padding:10px 20px;}
+}
+@media(min-width:769px) and (hover:none) and (pointer:coarse){
+  .video-area{grid-template-columns:1fr 1fr;height:30vh;}
+  .coach-slot{display:none;}
+}
 .waveform{height:20px;display:flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0;}
 .waveform .bar{width:3px;background:var(--gold);border-radius:2px;opacity:0.4;animation:wave 0.5s ease-in-out infinite alternate;}
 .waveform.active .bar{opacity:1;}
@@ -137,7 +155,7 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 
 <!-- SESSION -->
 <div class="session" id="session">
-  <div class="video-area" data-coach-below>
+  <div class="video-area" data-coach-below data-coach-pace>
     <div class="card-frame" id="card-ai">
       <div class="avatar-display" id="aiAvatar" style="position:absolute;inset:0;font-size:3rem;">👩🏻</div>
       <div class="card-label"><div class="name">Interviewer</div></div>
@@ -147,12 +165,13 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
       <div id="cam-ph" class="cam-placeholder">Waiting for camera</div>
       <div class="card-label"><div class="name">You</div></div>
     </div>
+    <div class="coach-slot" id="coach-slot"></div>
   </div>
   <div class="chat" id="chat"></div>
   <div class="waveform" id="waveform">
     <div class="bar" style="animation-delay:0s;"></div><div class="bar" style="animation-delay:0.1s;"></div><div class="bar" style="animation-delay:0.15s;"></div><div class="bar" style="animation-delay:0.2s;"></div><div class="bar" style="animation-delay:0.25s;"></div><div class="bar" style="animation-delay:0.3s;"></div>
   </div>
-  <div class="transcript-bar" id="transcript">Press 🎙 to answer in English.</div>
+  <div class="transcript-bar" id="transcript"></div>
   <div class="feedback-panel" id="feedback"></div>
   <div class="controls">
     <button class="ctrl-btn primary" id="btn-answer" onclick="startAnswer()" style="display:none;">🎙 Answer</button>
@@ -331,7 +350,14 @@ function startSmalltalk(){
   document.getElementById('btn-answer').style.display='inline-flex';
   document.getElementById('btn-answer').disabled=false;
   document.getElementById('btn-end').style.display='inline-flex';
-  document.getElementById('transcript').textContent='🎙 Start by greeting the interviewer in English.';
+  document.getElementById('transcript').textContent='';
+}
+
+// 말 속도(분당 단어 수) — 첫 단어가 인식된 때부터 계산. 5단어·3초가 지나야 표시
+var paceStart=0, paceClickAt=0;
+function updatePace(text,from,to){
+  var n=(text||'').split(/\s+/).filter(Boolean).length, sec=(to-from)/1000;
+  if(from&&n>=5&&sec>=3)window.wcSpeechPace=Math.round(n/sec*60);
 }
 
 async function startAnswer(){
@@ -347,6 +373,7 @@ async function startAnswer(){
   }
   recognition=new SR();recognition.lang='en-US';recognition.interimResults=true;recognition.continuous=true;
   fullText='';window._manualStop=false;
+  window.wcSpeechPace=null;paceStart=0;paceClickAt=Date.now();
   window._finalSeen={};
   window._finalList=[];
   document.getElementById('btn-answer').style.display='none';
@@ -366,6 +393,11 @@ async function startAnswer(){
     fullText=window._finalList.join(' ');
     var disp=(fullText+(interim?' '+interim:'')).trim();
     document.getElementById('transcript').textContent=disp||'🎙 Listening…';
+    var chatEl=document.getElementById('chat');chatEl.scrollTop=chatEl.scrollHeight;
+    if(disp&&!window._mobileSRActive){
+      if(!paceStart)paceStart=Date.now()-700;
+      updatePace(disp,paceStart,Date.now());
+    }
   };
   recognition.onerror=function(ev){
     var c=ev.error||'';
@@ -398,6 +430,7 @@ async function startAnswer(){
 }
 
 async function stopAnswer(){
+  var stoppedAt=Date.now();
   window._manualStop=true;
   if(window._mobileSRActive){
     if(recognition){
@@ -419,11 +452,12 @@ async function stopAnswer(){
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('waveform').classList.remove('active');
   var ans=fullText.trim();
+  if(window._mobileSRActive)updatePace(ans,paceClickAt,stoppedAt);
   if(!ans){document.getElementById('btn-answer').style.display='inline-flex';document.getElementById('transcript').textContent='Try again — speak in English.';return;}
   dialogue.push({who:'user',text:ans});
   appendChat('user',ans);
   appendChat('ai','...',true);
-  document.getElementById('transcript').textContent='Interviewer is thinking...';
+  document.getElementById('transcript').textContent='';
 
   var userTurns=dialogue.filter(function(d){return d.who==='user';}).length;
   var isFirst=userTurns===1;
@@ -470,7 +504,7 @@ async function stopAnswer(){
     if(typeof gcSpeak==='function')gcSpeak(txt,'en-GB','female',function(){});
 
     document.getElementById('btn-answer').style.display='inline-flex';
-    document.getElementById('transcript').textContent='Your turn — press 🎙 to answer.';
+    document.getElementById('transcript').textContent='';
   }catch(e){
     console.error('[smalltalk AI fetch failed]',e);
     var tmp=document.getElementById('tmp-turn');if(tmp)tmp.remove();
@@ -683,7 +717,7 @@ function stEscape(s){return String(s||'').replace(/[&<>"']/g,function(c){return{
   </details>
 </section>
 <div style="height:100px;" aria-hidden="true"></div>
-<script src="js/live-face-coach.js?v=10"></script>
+<script src="js/live-face-coach.js?v=12"></script>
 <script src="js/live-avatar.js?v=3"></script>
 <script>
 (function(){
@@ -694,5 +728,6 @@ function stEscape(s){return String(s||'').replace(/[&<>"']/g,function(c){return{
   }
 })();
 </script>
+<script src="/js/cam-beauty.js?v=1"></script>
 </body>
 </html>

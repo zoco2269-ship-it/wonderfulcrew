@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기업용 AI 서비스 훈련 · 원더풀크루</title>
+<meta name="description" content="AI 고객과 실제처럼 대화하며 고객 응대를 훈련하고, 표정·목소리·태도까지 같은 기준으로 평가합니다. 프랜차이즈, 호텔, 면세점, 의료기관, 공공기관을 위한 AI 서비스 훈련.">
+<link rel="canonical" href="https://www.wonderfulcrew.com/business">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기업용 AI 서비스 훈련 · 원더풀크루">
+<meta property="og:description" content="최고의 서비스를, 모든 매장에 같은 품질로.">
+<meta property="og:url" content="https://www.wonderfulcrew.com/business">
+<meta property="og:image" content="https://www.wonderfulcrew.com/images/business/hero.webp">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--navy:#1B2A5B;--blue:#5F7BBF;--sky:#B9C7E6;--pale:#F3F6FC;--line:#DCE3F0;--pink:#C43468;--text:#2E3440;--sub:#5B6475;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;}
+body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--text);background:#fff;font-size:18px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;}
+h1,h2,h3{color:var(--navy);line-height:1.32;letter-spacing:-0.02em;text-wrap:balance;}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:800;}
+.lead{color:var(--sub);font-size:1.12rem;margin-top:14px;max-width:640px;}
+section{padding:96px 0;}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px;}
+.logo{font-weight:800;font-size:1.25rem;color:var(--navy);white-space:nowrap;}
+.logo small{font-weight:600;font-size:.86rem;color:var(--pink);margin-left:8px;}
+.menu{display:flex;gap:30px;font-size:1rem;font-weight:500;}
+.menu a:hover{color:var(--pink);}
+.btn{display:inline-block;background:var(--pink);color:#fff;font-weight:700;border-radius:6px;padding:15px 30px;font-size:1.08rem;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.btn:hover{background:#A92A58;}
+.bar .btn{padding:10px 20px;font-size:1rem;}
+.more{display:inline-block;padding:14px 6px;margin-left:22px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--sky);}
+
+.hero{padding:76px 0 90px;}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center;}
+h1{font-size:clamp(2.2rem,4.3vw,3.3rem);font-weight:800;}
+h1 em{font-style:normal;color:var(--pink);}
+.hero p{font-size:1.2rem;color:var(--sub);margin:22px 0 34px;}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 18px 44px rgba(27,42,91,.12);}
+.cap{font-size:.9rem;color:var(--sub);margin-top:10px;}
+
+.need{background:var(--pale);}
+.need .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;}
+.need dl{border-top:2px solid var(--navy);}
+.need dl div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);}
+.need dt{font-weight:800;color:var(--pink);font-size:1.15rem;}
+.need dd{font-size:1.12rem;}
+
+.step{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center;margin-top:76px;}
+.step:nth-of-type(even) .shot{order:-1;}
+.step:nth-of-type(even){grid-template-columns:1.25fr 1fr;}
+.step h3{font-size:1.6rem;font-weight:800;margin-bottom:12px;}
+.step .n{font-size:1.1rem;font-weight:800;color:var(--pink);}
+.step ul{list-style:none;margin-top:16px;}
+.step li{padding-left:22px;position:relative;margin-top:7px;}
+.step li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--sky);}
+
+.fields{background:var(--pale);}
+.ftable{width:100%;border-collapse:collapse;margin-top:40px;}
+.ftable th,.ftable td{text-align:left;padding:22px 16px 22px 0;border-bottom:1px solid var(--line);vertical-align:top;}
+.ftable thead th{border-bottom:2px solid var(--navy);color:var(--sub);font-size:1rem;font-weight:600;padding-bottom:12px;}
+.ftable tbody th{color:var(--navy);font-size:1.2rem;font-weight:800;width:27%;}
+.ftable td{font-size:1.08rem;}
+
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;}
+.flow li{position:relative;padding:36px 26px 0 0;}
+.flow li::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--sky);}
+.flow li::after{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--navy);}
+.flow li:last-child::after{background:var(--pink);}
+.flow b{display:block;font-size:1.28rem;color:var(--navy);margin-bottom:6px;}
+
+.about .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start;}
+.nums{margin-top:34px;}
+.nums div{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line);}
+.nums strong{font-size:2.1rem;font-weight:800;color:var(--navy);line-height:1.2;letter-spacing:-.02em;}
+.nums div:last-child strong{color:var(--pink);}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.photos img{width:100%;height:210px;object-fit:cover;border-radius:8px;}
+.rec{list-style:none;margin-top:26px;}
+.rec li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
+.rec span{color:var(--pink);font-weight:700;}
+
+.contact{background:var(--pale);}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;}
+.contact p a{color:var(--pink);font-weight:700;}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;}
+.full{grid-column:1/-1;}
+label{display:block;font-weight:700;color:var(--navy);margin-bottom:7px;font-size:1rem;}
+label i{color:var(--pink);font-style:normal;}
+input,select,textarea{width:100%;font:inherit;font-size:1.05rem;color:var(--text);background:#fff;border:1px solid #C3CDE0;border-radius:6px;padding:13px 14px;}
+select{height:55px;}
+textarea{min-height:140px;resize:vertical;}
+#status{font-weight:700;margin-top:12px;min-height:1.7em;}
+#status.err{color:#B3261E;}#status.ok{color:#1E7A46;}
+.note{font-size:.95rem;color:var(--sub);margin-top:12px;}
+
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:.95rem;color:var(--sub);}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+footer a{font-weight:700;color:var(--navy);}
+
+@media(max-width:900px){
+ body{font-size:17px;}
+ section{padding:64px 0;}.wrap{padding:0 20px;}
+ .menu{display:none;}.bar{height:62px;}
+ .hero{padding:44px 0 56px;}
+ .hero .wrap,.need .wrap,.step,.step:nth-of-type(even),.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr);gap:32px;}
+ .step{margin-top:56px;}.step:nth-of-type(even) .shot{order:0;}
+ .flow{grid-template-columns:1fr;margin-top:36px;}
+ .flow li{padding:0 0 30px 38px;}
+ .flow li::before{left:8px;right:auto;top:6px;bottom:-6px;width:2px;height:auto;}
+ .flow li:last-child::before{display:none;}
+ .flow li::after{top:6px;}
+ .ftable thead{display:none;}
+ .ftable tr,.ftable th,.ftable td{display:block;width:100%!important;}
+ .ftable tr{border-bottom:1px solid var(--line);padding:18px 0;}
+ .ftable tbody th,.ftable td{border:0;padding:2px 0;}
+ .photos img{height:150px;}
+}
+@media(max-width:560px){
+ form{grid-template-columns:minmax(0,1fr);}
+ .need dl div{grid-template-columns:76px 1fr;gap:14px;}
+ .nums div{grid-template-columns:118px 1fr;}.nums strong{font-size:1.65rem;}
+ .more{margin-left:12px;}
+ .logo small{display:none;}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <a class="logo" href="/business">WonderfulCrew<small>for Business</small></a>
+  <nav class="menu" aria-label="주요 메뉴"><a href="#how">훈련 방식</a><a href="#fields">적용 분야</a><a href="#flow">도입 과정</a><a href="#about">회사 소개</a></nav>
+  <a class="btn" href="#contact">도입 문의</a>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>최고의 서비스를,<br>모든 매장에 <em>같은 품질로</em></h1>
+    <p>직원이 AI 고객과 실제처럼 대화하며 응대를 훈련합니다. 말의 내용은 물론 표정, 목소리, 태도까지 같은 기준으로 평가합니다.</p>
+    <a class="btn" href="#contact">도입 문의하기</a><a class="more" href="#how">훈련 방식 보기</a>
+  </div>
+  <div>
+    <div class="shot"><img src="/images/business/hero.webp" width="1400" height="602" alt="AI와 마주 보며 훈련하고 실시간 분석 결과를 확인하는 모습" style="width:100%;aspect-ratio:3/2;object-fit:cover;object-position:42% center;"></div>
+  </div>
+</div></div>
+
+<section class="need"><div class="wrap">
+  <div><h2>서비스 교육,<br>전달되는 만큼만 남습니다</h2><p class="lead">본사의 기준이 아무리 훌륭해도, 현장 직원이 직접 말해 보지 않으면 응대는 달라지지 않습니다.</p></div>
+  <dl>
+    <div><dt>품질</dt><dd>매장과 강사에 따라 달라지는 교육 수준</dd></div>
+    <div><dt>속도</dt><dd>새 기준이 전 매장에 닿기까지 걸리는 시간</dd></div>
+    <div><dt>실전</dt><dd>화난 고객을 처음 만나는 곳이 바로 매장</dd></div>
+    <div><dt>평가</dt><dd>표정과 말투를 객관적으로 확인하기 어려운 현실</dd></div>
+  </dl>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>대화하고, 평가받고, 성장을 확인합니다</h2>
+  <article class="step">
+    <div><p class="n">1. 대화</p><h3>AI 고객과 직접 응대합니다</h3><p>주문 지연, 초과예약, 환불 요구처럼 현장에서 가장 어려운 순간을 안전하게 먼저 겪어 봅니다.</p>
+    <ul><li>직원의 답변에 따라 달라지는 고객의 반응</li><li>기업의 매뉴얼과 서비스 철학을 담은 상황</li><li>시간과 장소의 제약 없는 반복 훈련</li></ul></div>
+    <div class="shot"><img loading="lazy" src="/images/business/cs-roleplay.webp" width="1400" height="800" alt="AI 고객 응대 롤플레이 화면"></div>
+  </article>
+  <article class="step">
+    <div><p class="n">2. 평가</p><h3>같은 기준으로 점수와 개선점을 받습니다</h3><p>공감과 사과 표현, 시선, 목소리 톤, 매뉴얼 준수까지 항목별로 확인합니다.</p>
+    <ul><li>7가지 지표로 보는 응대 평가</li><li>잘한 점과 보완할 점을 구체적으로 제시</li><li>대화 중 고객 감정의 변화까지 확인</li></ul></div>
+    <div class="shot"><img loading="lazy" src="/images/business/cs-report.webp" width="1400" height="800" alt="7가지 지표로 보여주는 응대 평가 리포트 화면"></div>
+  </article>
+  <article class="step">
+    <div><p class="n">3. 성장</p><h3>훈련할수록 변화가 기록됩니다</h3><p>회차별 결과가 쌓여 강점과 약점이 분명해지고, 부족한 항목을 집중해서 다시 훈련합니다.</p>
+    <ul><li>항목별 점수와 성장 기록</li><li>개인별 약점에 맞춘 반복 훈련</li></ul></div>
+    <div class="shot"><img loading="lazy" src="/images/business/growth.webp" alt="항목별 점수와 성장 기록 화면"></div>
+  </article>
+  <p class="cap" style="margin-top:28px;">화면은 예시이며, 도입 기업의 업종과 기준에 따라 구성이 달라집니다.</p>
+</div></section>
+
+<section class="fields" id="fields"><div class="wrap">
+  <h2>사람을 응대하는 모든 현장을 위해</h2>
+  <p class="lead">하나의 훈련 엔진에 업종별 상황과 평가 기준을 적용합니다.</p>
+  <table class="ftable">
+    <thead><tr><th>분야</th><th>훈련 상황</th><th>활용</th></tr></thead>
+    <tbody>
+      <tr><th>프랜차이즈 · 외식</th><td>주문 지연으로 화가 난 고객</td><td>신입 교육, 전 매장 응대 품질 관리</td></tr>
+      <tr><th>호텔 · 리조트</th><td>초과예약으로 객실이 없는 고객</td><td>프런트와 객실 응대, 외국어 접객</td></tr>
+      <tr><th>면세점 · 리테일</th><td>교환과 환불을 강하게 요구하는 고객</td><td>상담과 판매 응대, 불만 회복</td></tr>
+      <tr><th>의료기관</th><td>긴 대기 시간에 불안해하는 환자</td><td>접수와 안내, 보호자 응대</td></tr>
+      <tr><th>항공 · 크루즈</th><td>좌석과 서비스에 불만이 있는 승객</td><td>객실 서비스, 영어 응대</td></tr>
+      <tr><th>공공기관 · 대학</th><td>민원 응대, 채용 면접</td><td>민원 담당자 교육, 구직자 면접 훈련</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="flow"><div class="wrap">
+  <h2>도입은 네 단계로 진행합니다</h2>
+  <ol class="flow">
+    <li><b>상담</b>업종과 인원, 현재 교육 방식을 확인합니다.</li>
+    <li><b>설계</b>매뉴얼을 바탕으로 상황과 평가 기준을 만듭니다.</li>
+    <li><b>시범 운영</b>일부 매장에서 운영하고 결과를 함께 검토합니다.</li>
+    <li><b>전체 적용</b>전 매장으로 넓히고 내용을 꾸준히 보완합니다.</li>
+  </ol>
+</div></section>
+
+<section class="about" id="about" style="padding-top:20px;"><div class="wrap">
+  <div>
+    <h2>서비스 현장을 아는<br>AI 훈련 기업, 원더풀크루</h2>
+    <p class="lead">일등석 서비스 현장의 경험과 오랜 코칭의 기준을 AI에 담았습니다. 채용 면접부터 고객 응대까지, 사람을 대하는 힘을 기릅니다.</p>
+    <div class="nums">
+      <div><strong>13년</strong><span>서비스직 면접과 응대 코칭</span></div>
+      <div><strong>22개국</strong><span>훈련 성과가 확인된 국가</span></div>
+      <div><strong>1,000명+</strong><span>최종 합격까지 이어진 훈련생</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="photos"><img loading="lazy" src="/images/business/award.webp" alt="에듀테크 코리아 어워드 2026 우수상 시상식"><img loading="lazy" src="/images/business/bangkok.webp" alt="방콕 한-아세안 AI 에듀테크 데이 현장"></div>
+    <ul class="rec">
+      <li><span>2026. 09</span>에듀테크 코리아 어워드 우수상</li>
+      <li><span>2026. 07</span>중소벤처기업부 수출바우처 선정</li>
+      <li><span>2026. 06</span>KOTRA 한-아세안 AI 에듀테크 데이 참가, 태국 업무협약 체결</li>
+      <li><span>특허</span>AI 기반 맞춤형 면접 서비스 특허 출원</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <h2>우리 현장에 맞는<br>훈련을 상담해 드립니다</h2>
+    <p class="lead">업종과 인원, 고민하고 계신 응대 상황을 알려 주세요. 알맞은 훈련 구성을 정리해 이메일로 회신드립니다.</p>
+    <p style="margin-top:22px;">이메일 <a href="mailto:wonderfulcrew1@gmail.com">wonderfulcrew1@gmail.com</a></p>
+  </div>
+  <form id="bizForm" novalidate>
+    <div><label for="org">기업 · 기관명 <i>*</i></label><input id="org" name="org" maxlength="120" autocomplete="organization" required></div>
+    <div><label for="name">담당자명 <i>*</i></label><input id="name" name="name" maxlength="80" autocomplete="name" required></div>
+    <div><label for="email">이메일 <i>*</i></label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" required></div>
+    <div><label for="phone">연락처</label><input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+    <div><label for="sector">분야</label><select id="sector" name="sector"><option value="">선택해 주세요</option><option>프랜차이즈 · 외식</option><option>호텔 · 리조트</option><option>면세점 · 리테일</option><option>의료기관</option><option>항공 · 크루즈</option><option>공공기관 · 대학</option><option>기타</option></select></div>
+    <div><label for="scale">훈련 인원</label><select id="scale" name="scale"><option value="">선택해 주세요</option><option>50명 미만</option><option>50명 ~ 200명</option><option>200명 ~ 500명</option><option>500명 이상</option><option>미정</option></select></div>
+    <div class="full"><label for="message">문의 내용</label><textarea id="message" name="message" maxlength="2000" placeholder="훈련이 필요한 응대 상황이나 현재 교육 방식을 적어 주세요."></textarea></div>
+    <div class="full"><button class="btn" id="send" type="submit">문의 보내기</button><p id="status" role="status"></p><p class="note">보내주신 정보는 도입 상담 목적으로만 사용합니다.</p></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>주식회사 원더풀크루 · WonderfulCrew Inc.<br>사업자등록번호 441-87-03214</div>
+  <div><a href="/">개인 면접 훈련 바로가기</a></div>
+</div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('bizForm'),s=document.getElementById('status'),b=document.getElementById('send');
+  function show(k,m){s.className=k;s.textContent=m;}
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var d=Object.fromEntries(new FormData(f).entries());
+    if(!d.org.trim()||!d.name.trim()||!d.email.trim()){show('err','기업명, 담당자명, 이메일을 입력해 주세요.');return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())){show('err','이메일 주소를 다시 확인해 주세요.');return;}
+    d.source='business';b.disabled=true;b.textContent='보내는 중';show('','');
+    try{
+      var r=await fetch('/api/partner-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      var j=await r.json();
+      if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+      f.reset();show('ok','문의가 접수되었습니다. 확인 후 이메일로 회신드리겠습니다.');
+    }catch(err){show('err','전송하지 못했습니다. wonderfulcrew1@gmail.com으로 보내 주시면 바로 확인하겠습니다.');}
+    b.disabled=false;b.textContent='문의 보내기';
+  });
+})();
+</script>
+</body>
+</html>

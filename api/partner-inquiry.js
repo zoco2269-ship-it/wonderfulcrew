@@ -43,13 +43,7 @@ module.exports = async function (req, res) {
 
   try {
     const db = createClient(url, serviceKey);
-    // 실제 inquiries 테이블 컬럼: company, name, email, tel, type, content, at (inquiry.html 과 동일)
-    const { error } = await db.from('inquiries').insert({
-      company: row.org, name: row.name, email: row.email, tel: row.phone,
-      type: [row.source === 'business' ? '기업 페이지' : '도입 문의', row.sector].filter(Boolean).join(' / '),
-      content: [row.scale && '인원: ' + row.scale, row.message].filter(Boolean).join('\n') || '-',
-      at: new Date().toISOString()
-    });
+    const { error } = await db.from('inquiries').insert(row);
     if (error) {
       console.warn('[partner-inquiry] insert error:', error.message);
       return res.status(500).json({ ok: false, error: 'insert_failed' });

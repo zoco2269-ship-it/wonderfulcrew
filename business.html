@@ -260,19 +260,14 @@ footer a{font-weight:700;color:var(--navy);}
 (function(){
   var f=document.getElementById('bizForm'),s=document.getElementById('status'),b=document.getElementById('send');
   function show(k,m){s.className=k;s.textContent=m;}
-  f.addEventListener('submit',async function(e){
+  f.addEventListener('submit',function(e){
     e.preventDefault();
     var d=Object.fromEntries(new FormData(f).entries());
     if(!d.org.trim()||!d.name.trim()||!d.email.trim()){show('err','기업명, 담당자명, 이메일을 입력해 주세요.');return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())){show('err','이메일 주소를 다시 확인해 주세요.');return;}
-    d.source='business';b.disabled=true;b.textContent='보내는 중';show('','');
-    try{
-      var r=await fetch('/api/partner-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-      var j=await r.json();
-      if(!r.ok||!j.ok)throw new Error(j.error||r.status);
-      f.reset();show('ok','문의가 접수되었습니다. 확인 후 이메일로 회신드리겠습니다.');
-    }catch(err){show('err','전송하지 못했습니다. wonderfulcrew1@gmail.com으로 보내 주시면 바로 확인하겠습니다.');}
-    b.disabled=false;b.textContent='문의 보내기';
+    var t='기업 · 기관명: '+d.org+'\n담당자명: '+d.name+'\n이메일: '+d.email+'\n연락처: '+(d.phone||'-')+'\n분야: '+(d.sector||'-')+'\n훈련 인원: '+(d.scale||'-')+'\n\n문의 내용:\n'+(d.message||'-');
+    location.href='mailto:wonderfulcrew1@gmail.com?subject='+encodeURIComponent('[도입 문의] '+d.org)+'&body='+encodeURIComponent(t);
+    show('ok','메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 wonderfulcrew1@gmail.com으로 보내 주시면 됩니다.');
   });
 })();
 </script>

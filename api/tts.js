@@ -25,7 +25,7 @@ module.exports = async function(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
-  const { text, lang, gender } = req.body || {};
+  const { text, lang, gender, style } = req.body || {};
   if (!text) return res.status(400).json({ error: 'text required' });
 
   const apiKey = process.env.GOOGLE_TTS_API_KEY;
@@ -47,7 +47,9 @@ module.exports = async function(req, res) {
   const selectedLang = lang || 'en-GB';
   const selectedGender = gender || 'female';
   const voiceConfig = voiceMap[selectedLang] || voiceMap['en-GB'];
-  const voiceName = selectedGender === 'male' ? voiceConfig.male : voiceConfig.female;
+  // 기업 페이지 직원·코치용 밝고 젊은 여자 목소리 (style 을 보낸 요청에만 적용)
+  const styled = selectedLang === 'ko-KR' && ['Leda', 'Zephyr', 'Aoede'].includes(style) ? 'ko-KR-Chirp3-HD-' + style : '';
+  const voiceName = styled || (selectedGender === 'male' ? voiceConfig.male : voiceConfig.female);
   const langCode = voiceConfig.lang || selectedLang;
   const trimmedText = text.substring(0, 1000);
   const cacheKey = trimmedText + '|' + langCode + '|' + voiceName;
@@ -71,7 +73,7 @@ module.exports = async function(req, res) {
             audioEncoding: 'MP3',
             speakingRate: 1.08,
             // Google TTS Thai 는 여성 voice 만 지원 — 남성 요청 시 pitch 낮춰 흉내
-            pitch: (selectedLang === 'th-TH' && selectedGender === 'male') ? -6.0 : 0
+            ...(styled ? {} : { pitch: (selectedLang === 'th-TH' && selectedGender === 'male') ? -6.0 : 0 })
           }
         })
       }

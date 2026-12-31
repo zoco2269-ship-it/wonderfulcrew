@@ -11,6 +11,15 @@ const SCENES = [
   ['탑승 중인 항공기 객실', '창가 자리로 예약했는데 왜 통로 자리예요?', '비행기를 무서워해서 밖이 보여야 안심이 된다. 창피해서 먼저 말하지 않는다.'],
   ['공공기관 민원 창구', '서류를 또 떼 오라고요? 벌써 세 번째예요.', '회사에 반차를 내고 온 것이 세 번째라 더는 시간을 낼 수 없다.']
 ];
+// 취업 교육 페이지 면접 체험: [직무, 첫 질문]
+const JOBS = [
+  ['항공사 객실승무원', '승무원은 힘든 일이 훨씬 많은 직업입니다. 그래도 하고 싶은 이유가 뭔가요?'],
+  ['호텔 프런트', '만실인 날, 단골손님이 예약 없이 오셨습니다. 어떻게 하시겠어요?'],
+  ['의류·면세점 판매', '손님이 고른 옷이 솔직히 어울리지 않습니다. 뭐라고 하시겠어요?'],
+  ['병원 코디네이터', '한 환자분이 왜 안 부르냐고 소리를 지르십니다. 첫마디가 뭔가요?'],
+  ['카페·외식 매장 매니저', '동료가 손님께 퉁명스럽게 말하는 걸 봤습니다. 어떻게 하시겠어요?'],
+  ['공공기관 민원 담당', '규정으로는 안 되는 일을 민원인이 눈물로 부탁합니다. 어떻게 하시겠어요?']
+];
 const MAX = 5, hits = new Map();
 function limited(ip) {
   const now = Date.now(), a = (hits.get(ip) || []).filter(t => now - t < 600000);
@@ -31,17 +40,24 @@ module.exports = async function (req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const h = req.headers || {}, b = req.body || {};
   if (!/^https:\/\/(www\.)?wonderfulcrew\.com$/.test(h.origin || '')) return res.status(403).json({ error: 'forbidden' });
-  const scene = SCENES[b.scene], log = Array.isArray(b.log) ? b.log : [];
+  const job = b.kind === 'job', scene = (job ? JOBS : SCENES)[b.scene], log = Array.isArray(b.log) ? b.log : [];
   if (!scene || !log.length || log.length > MAX * 2 - 1 || log.length % 2 === 0 || !log.every(t => typeof t === 'string')) return res.status(400).json({ error: 'bad request' });
   if (limited(h['cf-connecting-ip'] || 'x')) return res.status(429).json({ error: 'too many' });
+  const A = job ? '면접관: ' : '고객: ', B = job ? '지원자: ' : '직원: ';
   const turn = (log.length + 1) / 2, clean = s => String(s || '').replace(/\s+/g, ' ').slice(0, 220);
-  const talk = ['고객: ' + scene[1]].concat(log.map((t, i) => (i % 2 ? '고객: ' : '직원: ') + clean(t))).join('\n');
+  const talk = [A + scene[1]].concat(log.map((t, i) => (i % 2 ? A : B) + clean(t))).join('\n');
   try {
     const msg = { role: 'user', content: '<대화>\n' + talk + '\n</대화>' };
     if (b.coach) {
-      const c = await call(ai, { prompt_key: 'biz_coach_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2] }, messages: [msg] }), coach = clean(c.content && c.content[0] && c.content[0].text);
+      const c = await call(ai, { prompt_key: job ? 'job_coach_ko' : 'biz_coach_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2] }, messages: [msg] }), coach = clean(c.content && c.content[0] && c.content[0].text);
       if (!coach) throw Error('empty coach');
-      return res.status(200).json({ coach, audio: await voice(coach, 'female', VOICE) });
+      return res.status(200).json({ coach, audio: await voice(coach, 'female', job ? 'Zephyr' : VOICE) });
+    }
+    if (job) {
+      const q = await call(ai, { prompt_key: 'job_interviewer_ko', thinking: NO_THINK, vars: { place: scene[0], turn, last: turn >= 4 ? '지금이 마지막입니다. 질문하지 말고, 지원자의 말 중 인상에 남은 것 하나를 짚으며 면접을 마칩니다.' : '이어지는 질문을 하나만 합니다.' }, messages: [msg] });
+      const j = JSON.parse(((q.content && q.content[0] && q.content[0].text) || '').match(/\{[\s\S]*\}/)[0]), say = clean(j.reply);
+      if (!say) throw Error('empty reply');
+      return res.status(200).json({ reply: say, anger: Math.max(5, Math.min(98, Math.round(+j.interest) || 40)), end: turn >= 4, audio: await voice(say, 'female', 'Zephyr') });
     }
     const r = await call(ai, { prompt_key: 'biz_customer_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2], turn, max: MAX }, messages: [msg] });
     const raw = (r.content && r.content[0] && r.content[0].text) || '', m = raw.match(/\{[\s\S]*\}/);

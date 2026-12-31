@@ -18,14 +18,36 @@
     { o: [270, 170], open: 1,
       e: [[[495, 325], [520, 270], [555, 232], [600, 235], [650, 255], [700, 290], [750, 312]], [[495, 327], [525, 347], [560, 366], [610, 371], [650, 366], [700, 337], [750, 316]],
         [[214, 180], [235, 145], [265, 138], [295, 165], [315, 220], [325, 285]], [[214, 187], [235, 232], [265, 259], [300, 276], [325, 287]]],
-      m: [[[262, 570], [290, 585], [330, 600], [380, 612], [430, 620], [480, 622], [518, 615]], [[262, 572], [275, 602], [300, 627], [340, 647], [400, 657], [440, 653], [480, 636], [518, 617]]] }
+      m: [[[262, 570], [290, 585], [330, 600], [380, 612], [430, 620], [480, 622], [518, 615]], [[262, 572], [275, 602], [300, 627], [340, 647], [400, 657], [440, 653], [480, 636], [518, 617]]] },
+    // 면접관 듣기/말하기
+    { o: [340, 130], open: 0,
+      e: [[[80, 300], [110, 260], [150, 235], [200, 225], [240, 238], [270, 300]], [[80, 302], [110, 322], [160, 333], [210, 332], [245, 321], [270, 302]],
+        [[437, 275], [450, 225], [470, 190], [500, 170], [530, 172], [555, 205]], [[437, 277], [470, 279], [500, 275], [530, 256], [555, 210]]],
+      m: [[[258, 568], [300, 575], [350, 577], [410, 572], [460, 555], [505, 522]]] },
+    { o: [340, 130], open: 1,
+      e: [[[85, 300], [110, 262], [150, 236], [200, 226], [240, 238], [268, 305]], [[85, 302], [110, 326], [160, 337], [205, 336], [245, 323], [268, 308]],
+        [[435, 275], [450, 225], [470, 192], [500, 172], [530, 175], [553, 205]], [[435, 278], [470, 282], [500, 276], [530, 256], [553, 210]]],
+      m: [[[250, 573], [290, 570], [340, 566], [390, 561], [430, 553], [465, 544], [500, 530]], [[250, 575], [280, 598], [320, 619], [370, 629], [420, 626], [455, 606], [475, 572], [500, 532]]] },
+    // 지원자 긴장/자신감
+    { o: [240, 190], open: 0,
+      e: [[[450, 190], [470, 158], [510, 140], [550, 145], [600, 165], [645, 200]], [[450, 205], [475, 239], [520, 251], [570, 246], [610, 231], [645, 202]],
+        [[130, 160], [150, 125], [180, 115], [215, 125], [245, 155], [268, 200]], [[130, 168], [150, 206], [185, 228], [230, 231], [255, 223], [268, 203]]],
+      m: [[[208, 538], [250, 533], [300, 533], [350, 540], [400, 553], [440, 560]]] },
+    { o: [240, 190], open: 1,
+      e: [[[463, 215], [480, 175], [520, 155], [570, 155], [620, 178], [665, 215]], [[463, 220], [485, 251], [530, 267], [580, 265], [620, 249], [665, 217]],
+        [[138, 160], [160, 125], [195, 117], [225, 125], [255, 160], [277, 205]], [[138, 168], [160, 209], [195, 232], [240, 235], [262, 227], [277, 207]]],
+      m: [[[205, 510], [240, 515], [290, 521], [340, 525], [400, 526], [460, 524], [508, 525]], [[205, 512], [235, 550], [265, 592], [310, 604], [360, 603], [410, 591], [460, 566], [508, 527]]] }
   ];
+  var CAST = {
+    biz: { c: { p: [0, 1], sz: [768, 864], piv: [285, 405], t: ['customer-upset', 'customer-happy'] }, s: { p: [2, 3], sz: [848, 864], piv: [395, 405], t: ['staff-listen', 'staff-speak'] } },
+    job: { c: { p: [4, 5], sz: [768, 864], piv: [385, 380], t: ['interviewer-listen', 'interviewer-speak'] }, s: { p: [6, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-nervous', 'applicant-confident'] } }
+  };
   function at(p, x) { for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
   function lit(p, o) { var x0 = p[0][0], x1 = p[p.length - 1][0], v = []; for (var i = 0; i < 8; i++) v.push((o[1] + at(p, x0 + (x1 - x0) * i / 7) / 4).toFixed(2)); return 'vec4(' + v.slice(0, 4) + '),vec4(' + v.slice(4) + ')'; }
   function xs(p, o) { return (o[0] + p[0][0] / 4).toFixed(2) + ',' + (o[0] + p[p.length - 1][0] / 4).toFixed(2); }
   var poses = FACE.map(function (f, i) {
     var e = f.e, m = f.m;
-    return 'if(k==' + i + '){eye(' + (i < 2 ? '1.5' : '4.5') + ',p,' + xs(e[0], f.o) + ',' + lit(e[0], f.o) + ',' + lit(e[1], f.o) + ');eye(' + (i < 2 ? '1.5' : '4.5') + ',p,' + xs(e[2], f.o) + ',' + lit(e[2], f.o) + ',' + lit(e[3], f.o) + ');' +
+    return 'if(k==' + i + '){eye(' + ['1.5', '1.5', '4.5', '4.5', '4', '4', '2', '2'][i] + ',p,' + xs(e[0], f.o) + ',' + lit(e[0], f.o) + ',' + lit(e[1], f.o) + ');eye(' + ['1.5', '1.5', '4.5', '4.5', '4', '4', '2', '2'][i] + ',p,' + xs(e[2], f.o) + ',' + lit(e[2], f.o) + ',' + lit(e[3], f.o) + ');' +
       (f.open ? 'shut(p,' + xs(m[0], f.o) + ',' + lit(m[0], f.o) + ',' + lit(m[1], f.o) + ');' : 'part(p,' + xs(m[0], f.o) + ',' + lit(m[0], f.o) + ');') + '}';
   }).join('');
   var VS = 'attribute vec2 p;uniform vec4 box;varying vec2 v;void main(){v=vec2(p.x,1.-p.y);gl_Position=vec4(box.xy+p*box.zw,0.,1.);}';
@@ -48,7 +70,7 @@
 
   // 배우 한 명. pose 0/1 = 고객(화남/만족) 또는 직원(듣기/말하기)
   function Actor(who) {
-    this.p = who === 'c' ? [0, 1] : [2, 3]; this.sz = who === 'c' ? [768, 864] : [848, 864]; this.piv = who === 'c' ? [285, 405] : [395, 405];
+    this.p = who.p; this.sz = who.sz; this.piv = who.piv; this.t = who.t;
     this.pose = 0; this.mix = 0; this.open = 0; this.level = null; this.left = 0; this.syl = 0; this.want = 0; this.next = rnd(1.5, 3); this.bl = -1;
     this.a = this.at = this.av = this.n = this.nt = this.nv = this.l = 0; this.beat = 0; this.show = this.showT = 1;
   }
@@ -77,7 +99,7 @@
   // opt: bg 배경 이름, layout(W,H) → {bg:[x비율,y비율], c:[중심x비율,높이px], s:[...]}, tick(dt,t)
   window.BizCast = function (cv, opt) {
     var gl = cv.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'low-power' }), self = this;
-    this.c = new Actor('c'); this.s = new Actor('s'); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var who = CAST[opt.cast || 'biz']; this.c = new Actor(who.c); this.s = new Actor(who.s); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!gl) { this.ready = Promise.reject(Error('webgl')); return; }
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }
     var P, U = {}, T = {}, W, H, clock = 0, last = 0, seen = true, raf = 0, bg = [null, null], bm = 0;
@@ -108,7 +130,7 @@
     function draw() {
       if (!bg[1] || !W) return; var L = opt.layout(W, H), k = Math.max(W / 1536, H / 864), w = 1536 * k, h = 864 * k;
       gl.uniform1i(U.pa, -1); gl.uniform1f(U.mixv, bm); box((W - w) * L.bg[0], (H - h) * L.bg[1], w, h); quad(bg[0] || bg[1], bg[1]);
-      actor(self.c, L.c, [T['customer-upset'], T['customer-happy']]); actor(self.s, L.s, [T['staff-listen'], T['staff-speak']]);
+      actor(self.c, L.c, [T[self.c.t[0]], T[self.c.t[1]]]); actor(self.s, L.s, [T[self.s.t[0]], T[self.s.t[1]]]);
     }
     function tick(now) {
       raf = 0; var dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now; clock += dt; bm = Math.min(1, bm + dt / .4);
@@ -119,7 +141,7 @@
     this.draw = function () { bm = 1; [self.c, self.s].forEach(function (o) { o.mix = o.pose; o.show = o.showT; }); draw(); };
     this.bg = function (n) { return tex(n).then(function (x) { bg = [bg[1], x]; bm = bg[0] ? 0 : 1; if (!self.playing) self.draw(); }); };
     try { init(); } catch (e) { this.ready = Promise.reject(e); return; }
-    this.ready = Promise.all(['customer-upset', 'customer-happy', 'staff-listen', 'staff-speak'].map(tex).concat(this.bg(opt.bg))).then(function () {
+    this.ready = Promise.all(self.c.t.concat(self.s.t).map(tex).concat(this.bg(opt.bg))).then(function () {
       size(); self.draw(); new ResizeObserver(function () { size(); draw(); }).observe(cv);
       new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; self.go(); }).observe(cv);
       document.addEventListener('visibilitychange', self.go); self.go();

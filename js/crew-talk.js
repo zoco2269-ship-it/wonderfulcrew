@@ -1,6 +1,6 @@
 // CV Drop 스몰톡 3D 면접관: 목소리에 맞춰 입을 움직이고, 말이 끝나면 자동으로 듣는다 (기존 스몰톡 스크립트 위에 얹음)
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, scene = $('scene'), room = $('room'), cap = $('cap').lastElementChild, seq = 0;
+  var $ = function (i) { return document.getElementById(i); }, scene = $('scene'), room = $('room'), cap = $('cap').lastElementChild, seq = 0, EN = document.documentElement.lang === 'en';
   function nogl() { scene.classList.add('nogl'); }
   var cast = window.__cast = new BizCast($('cv3'), {
     cast: 'crew', bg: 'bg-openday', lost: nogl,
@@ -27,13 +27,13 @@
   function shown(i) { var e = $(i); return e.style.display !== 'none' && !e.disabled; }
   function autoListen() { if (active && shown('btn-answer') && !document.hidden) window.startAnswer(); }
   window.__iav = { speak: function () { }, stop: function () { setTimeout(autoListen, 250); } };
-  window.startSmalltalk = function () { window.gcStop(); unlock(); active = true; room.classList.add('on'); start0(); cap.textContent = ''; $('transcript').textContent = '먼저 영어로 인사해 주세요'; setTimeout(autoListen, 900); };
+  window.startSmalltalk = function () { window.gcStop(); unlock(); active = true; room.classList.add('on'); start0(); cap.textContent = ''; $('transcript').textContent = EN ? 'Say hello to the recruiter first' : '먼저 영어로 인사해 주세요'; setTimeout(autoListen, 900); };
   window.startAnswer = function () { heard = ''; since = 0; unlock(); pose(0); return answer0(); };
   window.stopAnswer = async function () { if (busy) return; busy = true; try { await stop0(); } finally { busy = false; } };
   window.endSession = function () { active = false; return end0(); };
   setInterval(function () {
     if (!active || busy || $('btn-stop').style.display === 'none') return;
-    var t = $('transcript').textContent.trim(); if (!t || /^Listening|^먼저/.test(t)) return;
+    var t = $('transcript').textContent.trim(); if (!t || /^Listening|^먼저|^Say hello to the recruiter/.test(t)) return;
     if (t !== heard) { heard = t; since = Date.now(); return; }
     if (Date.now() - since > (phone ? 2600 : 2000)) window.stopAnswer();
   }, 250);

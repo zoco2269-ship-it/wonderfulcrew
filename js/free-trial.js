@@ -611,7 +611,7 @@ function renderTrialBadge(containerId) {
       if (_td.subscribed === true) return;
       if (localStorage.getItem('wc_profile_done') === '1') return;
       // 비로그인 상태로 연습 페이지 직행 → 로그인부터 (로그인 후 profile-setup 흐름으로 이어짐)
-      if (!localStorage.getItem('wc_user')) { location.replace('login.html'); return; }
+      if (!localStorage.getItem('wc_user')) { location.replace(_wcPage('login.html')); return; }
       // 로그인됨 + 로컬 플래그 없음 → 서버에서 프로필(phone) 확인, 없으면 profile-setup 강제
       (async function(){
         try {

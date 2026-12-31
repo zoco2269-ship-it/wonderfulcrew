@@ -118,7 +118,7 @@
     if (!sb) {
       // SDK 로드 실패 → 미로그인으로 간주
       if (publicPages.indexOf(page) !== -1) { unblock(); return; }
-      location.replace('login.html?redirect='+encodeURIComponent(page));
+      location.replace((/-en(\.html)?$/.test(page)?'login-en.html':'login.html')+'?redirect='+encodeURIComponent(page));
       return;
     }
     try{
@@ -126,7 +126,7 @@
       var hasSession = sess && sess.data && sess.data.session && sess.data.session.user;
       if (!hasSession) {
         if (publicPages.indexOf(page) !== -1) { unblock(); return; }
-        location.replace('login.html?redirect='+encodeURIComponent(page));
+        location.replace((/-en(\.html)?$/.test(page)?'login-en.html':'login.html')+'?redirect='+encodeURIComponent(page));
         return;
       }
       var user = sess.data.session.user;

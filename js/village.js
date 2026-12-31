@@ -32,7 +32,7 @@
     'float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
     'void main(){vec2 g=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec3 c=pic(ta,g,fa,ca,ka);if(m>0.){c=mix(c,pic(tb,g,fb,cb,kb),smoothstep(.25,.75,m));vec2 q=(g/res.y-vec2(res.x/res.y*.5,.5))/(1.+m*1.5);float w=n(q*4.+7.)*.6+n(q*9.+3.)*.4;c=mix(c,vec3(.97,1.,.985),smoothstep(.12,1.,sin(m*3.1416)*(.3+w*.85))*.94);}gl_FragColor=vec4(mix(c,vec3(1.,.985,.95),lit),1.);}';
   function start() {
-    gl = cv.getContext('webgl', { alpha: false, antialias: false }); if (!gl) return false;
+    gl = cv.getContext('webgl', { antialias: false }); if (!gl) return false;
     var P = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(P, s); }); gl.linkProgram(P);
     if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return false; gl.useProgram(P);
     'ta tb res fa ca fb cb ka kb m lit tw'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); }); gl.uniform1i(U.ta, 0); gl.uniform1i(U.tb, 1);
@@ -65,11 +65,11 @@
   function openRoom() {
     if (roomJob === job) return; roomJob = job; if (room) { room.playing = false; } var old = $('rm'), c = old.cloneNode(false); old.replaceWith(c); var crew = job.cast === 'crew';
     c.setAttribute('aria-label', '일터에서 기다리는 3D 면접관');
-    room = new BizCast(c, { cast: job.cast, bg: job.bg, layout: function (W, H) { var n = W < 760; return { bg: [n ? .35 : .5, .5], c: [n ? .5 : .66, n ? Math.min(H * .66, W * 1.35) : Math.min(H * .84, W * .7)], s: null }; } });
+    room = new BizCast(c, { cast: job.cast, bg: job.bg, scroll: 'live', layout: function (W, H) { var n = W < 760; return { bg: [n ? .35 : .5, .5], c: [n ? .5 : .66, n ? Math.min(H * .66, W * 1.35) : Math.min(H * .84, W * .7)], s: null }; } });
     room.s.show = room.s.showT = 0; room.ready.catch(function () { $('room').classList.add('nogl'); });
   }
   // ── 승객 한 명 응대
-  function openPax() { if (pax) return; pax = new BizCast($('px'), { cast: 'biz', bg: 'bg-airline', layout: function (W, H) { return { bg: [.4, .5], c: [.46, Math.min(H * .98, W * 1.05)], s: null }; } }); pax.s.show = pax.s.showT = 0; pax.ready.catch(function () { }); }
+  function openPax() { if (pax) return; pax = new BizCast($('px'), { cast: 'biz', bg: 'bg-airline', scroll: 'live', layout: function (W, H) { return { bg: [.4, .5], c: [.46, Math.min(H * .98, W * 1.05)], s: null }; } }); pax.s.show = pax.s.showT = 0; pax.ready.catch(function () { }); }
   function say(text, clip, mood) {
     $('paxSay').textContent = text; if (!pax) return; pax.c.set(mood); var sec = text.length * .13;
     if (!clip) return; if (!window.VoicePlay) return pax.c.say(sec);
@@ -86,7 +86,7 @@
     if (still) { scrollTo(0, end * innerHeight); return arrive(to); }
     function f(t) { t0 = t0 || t; var x = Math.min(1, (t - t0) / ms), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; scrollTo(0, (from + (end - from) * e) * innerHeight); if (x < 1) auto = requestAnimationFrame(f); else arrive(to); } auto = requestAnimationFrame(f);
   }
-  function arrive(to) { if (to === 'pax') say('저기요, 창가 자리로 예약했는데 왜 통로 자리예요?', '/audio/biz/4-0.mp3?v=2', 0); }
+  function arrive(to) { if (to === 'pax') say('저기요, 창가 자리로 예약했는데 왜 통로 자리예요?', '/audio/biz/4-0.mp3?v=3', 0); }
   ['wheel', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, function (x) { if (e !== 'keydown' || /Arrow|Page|Home|End|^ $/.test(x.key)) cancelAnimationFrame(auto); }, { passive: true }); });
   $('follow').onclick = function () { choose(JOB[0]); travel('pax'); };
   $('home').onclick = function () { travel('home'); };

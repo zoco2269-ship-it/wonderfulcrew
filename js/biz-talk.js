@@ -9,7 +9,7 @@
   });
   var sx = .44; function slide(to) { sx += (to - sx) * .08; if (!cast || !cast.playing) sx = to; return sx; }
   cast.s.show = cast.s.showT = 0; cast.ready.catch(function () { box.classList.add('nogl'); });
-  function clip(n) { return (X.audio || '/audio/biz/') + cur + '-' + n + '.mp3?v=2'; }
+  function clip(n) { return (X.audio || '/audio/biz/') + cur + '-' + n + '.mp3?v=3'; }
   function redraw() { if (!cast.playing && cast.draw) cast.draw(); }
   function say(who, text, cls) { cap.className = 'cap ' + (cls || ''); cap.firstElementChild.textContent = who; cap.lastElementChild.textContent = text; }
   function set(p, s, h) { phase = p; box.dataset.p = p; state.textContent = s; hint.textContent = h || ''; mic.setAttribute('aria-label', p === 'hear' ? '말하기 끝내기' : '마이크 켜고 답하기'); }

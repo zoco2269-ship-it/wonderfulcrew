@@ -30,7 +30,7 @@
   window.startSmalltalk = function () { window.gcStop(); unlock(); active = true; room.classList.add('on'); start0(); cap.textContent = ''; $('transcript').textContent = EN ? 'Say hello to the recruiter first' : '먼저 영어로 인사해 주세요'; setTimeout(autoListen, 900); };
   window.startAnswer = function () { heard = ''; since = 0; unlock(); pose(0); return answer0(); };
   window.stopAnswer = async function () { if (busy) return; busy = true; try { await stop0(); } finally { busy = false; } };
-  window.endSession = function () { active = false; return end0(); };
+  window.endSession = function () { active = false; try { localStorage.setItem('wc_village_crew', '1'); } catch (e) { } return end0(); };
   setInterval(function () {
     if (!active || busy || $('btn-stop').style.display === 'none') return;
     var t = $('transcript').textContent.trim(); if (!t || /^Listening|^먼저|^Say hello to the recruiter/.test(t)) return;

@@ -87,7 +87,7 @@
         if (r.end) {
           r = await tip; if (id !== run) return;
           if (r) { if (!job) { cast.s.showT = 1; cast.s.set(1); } redraw(); say('AI 코치', r.coach, 'coach'); set('talk', 'AI 코치가 알려 드립니다'); await play(job ? 'c' : 's', r.audio, r.coach, id); if (id !== run) return; }
-          log = []; opened = false; set('idle', '대화가 끝났습니다', '마이크를 누르면 처음부터 다시 연습합니다'); return;
+          if (job) try { localStorage.setItem('wc_village_job' + cur, '1'); } catch (e) { } log = []; opened = false; set('idle', '대화가 끝났습니다', '마이크를 누르면 처음부터 다시 연습합니다'); return;
         }
       }
     } catch (e) {
@@ -121,6 +121,9 @@
   tabs.forEach(function (t, i) { t.onclick = function () { pick(i); }; t.onkeydown = function (e) { var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } }; });
   document.addEventListener('visibilitychange', function () { if (document.hidden && phase !== 'idle') { run++; hush(); set('idle', '잠시 멈췄습니다', '마이크를 누르면 이어집니다'); } });
   set('idle', '직접 답해 보세요', '마이크를 누르면 ' + WHO + (job ? ' 질문합니다' : ' 말을 겁니다'));
+
+  // 직업 마을에서 들어온 경우: 고른 직업을 바로 보여 준다
+  var jobN = +(location.search.match(/[?&]job=(\d)/) || [])[1]; if (jobN && D[jobN]) { cur = jobN; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === cur); t.tabIndex = n === cur ? 0 : -1; }); box.setAttribute('aria-labelledby', 'tab' + cur); $('cName').textContent = D[cur][0]; $('cUse').textContent = D[cur][1]; say(NC, D[cur][2][0]); cast.ready.then(function () { cast.bg(BG[cur]); cast.who(WOMAN[cur]); }).catch(function () { }); }
 
   // 훈련 화면 예시: 호텔 프런트
   var duo = $('duo'), scr = $('scrA'); if (!duo) return;

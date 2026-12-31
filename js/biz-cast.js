@@ -108,7 +108,7 @@
     'vec2 p=rot(v*sz,vec2(piv.x,sz.y),lean);p.y-=breath*(1.-p.y/sz.y);float w=1.-smoothstep(piv.y-75.,piv.y+55.,p.y);p=rot(p,piv,ang*w);p.y-=nod*w;' +
     'gap=vec3(0.);vec4 c=look(a,fa,p);if(one>.5){if(gap.z>0.){float s=.5+(gap.x-.5)*.86,T=crv(s,fb[11],fb[12]),m=crv(s,fb[13],fb[14])-T;vec3 i=texture2D(b,vec2(mix(fb[10].x,fb[10].y,s),T+1.5+min(gap.y,max(0.,m-3.5)))/sz).rgb;c.rgb=mix(c.rgb,i*(.72+.28*smoothstep(0.,5.,gap.y)),gap.z);}}else if(mixv>.004)c=mix(c,look(b,fb,p),mixv);gl_FragColor=c*alpha;}';
 
-  function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp' + (/^(bg-|cafe|recruiter)/.test(n) ? '?v=5' : ''); })); }
+  function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp' + (/^(bg-|cafe|recruiter)/.test(n) ? '?v=6' : ''); })); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   // 배우 한 명. pose 0/1 = 고객(화남/만족) 또는 직원(듣기/말하기)
@@ -155,10 +155,9 @@
   window.BizCast = function (cv, opt) {
     var gl = cv.getContext('webgl', { antialias: true }), self = this;
     var who = CAST[opt.cast || 'biz']; this.c = new Actor(opt.w && who.cw || who.c); this.s = new Actor(opt.w && who.sw || who.s); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    cv.style.willChange = 'transform';
     if (!gl) { this.ready = Promise.reject(Error('webgl')); return; }
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }
-    var P, U = {}, T = {}, W, H, clock = 0, last = 0, seen = true, hold = false, raf = 0, bg = [null, null], bm = 0;
+    var P, U = {}, T = {}, W, H, clock = 0, last = 0, seen = true, raf = 0, bg = [null, null], bm = 0;
     function init() {
       P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P);
       if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error('link'); gl.useProgram(P);
@@ -189,10 +188,17 @@
       actor(self.c, L.c, [T[self.c.t[0]], T[self.c.t[1]]]); actor(self.s, L.s, [T[self.s.t[0]], T[self.s.t[1]]]);
     }
     function tick(now) {
-      raf = 0; var dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now; clock += dt; bm = Math.min(1, bm + dt / .4);
-      if (opt.tick) opt.tick(dt, clock); self.c.step(dt, clock); self.s.step(dt, clock); draw(); go();
+      raf = 0; if (soft && now - last < 60) return go(); var dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now; clock += dt; bm = Math.min(1, bm + dt / .4);
+      if (opt.tick) opt.tick(dt, clock); self.c.step(dt, clock); self.s.step(dt, clock); draw(); copy(); go();
     }
-    function go() { if (!raf && self.playing && seen && !hold && !document.hidden) raf = requestAnimationFrame(tick); }
+    // 스크롤로 일부가 가려졌을 때는 같은 장면을 일반 그림판에 옮겨 보여 준다 (일부 PC에서 새로 드러난 아래쪽이 비거나 지난 조각이 남는 것을 막음)
+    var soft = false, pad = null, px = null;
+    function copy() { if (!soft) return; var w = cv.width, h = cv.height, k = Math.min(1, W * 1.5 / w); w = Math.round(w * k); h = Math.round(h * k); if (pad.width !== w || pad.height !== h) { pad.width = w; pad.height = h; } px.drawImage(cv, 0, 0, w, h); }
+    function plain(on) {
+      if (on === soft) return; if (on && !pad) { pad = document.createElement('canvas'); px = pad.getContext('2d', { willReadFrequently: true }); pad.setAttribute('aria-hidden', 'true'); cv.after(pad); }
+      soft = on; if (on) { var c = pad.style, z = getComputedStyle(cv).zIndex; c.cssText = 'position:absolute!important;pointer-events:none;margin:0;display:block!important;left:' + cv.offsetLeft + 'px;top:' + cv.offsetTop + 'px;width:' + cv.offsetWidth + 'px;height:' + cv.offsetHeight + 'px;z-index:' + z; draw(); copy(); cv.style.visibility = 'hidden'; } else { draw(); cv.style.visibility = ''; pad.style.setProperty('display', 'none', 'important'); }
+    }
+    function go() { if (!raf && self.playing && seen && !document.hidden) raf = requestAnimationFrame(tick); }
     // 같은 역할의 남녀를 바꾼다 (그림을 다 받은 뒤 바꿔서 빈 화면이 나오지 않게)
     this.who = function (woman) {
       var k = who.cw ? 'c' : 's', x = woman && who[k + 'w'] || who[k], o = self[k]; self.asked = x; if (o.t === x.t) return Promise.resolve();
@@ -203,11 +209,10 @@
     this.bg = function (n) { return tex(n).then(function (x) { bg = [bg[1], x]; bm = bg[0] ? 0 : 1; if (!self.playing) self.draw(); }); };
     try { init(); } catch (e) { this.ready = Promise.reject(e); return; }
     this.ready = Promise.all(self.c.t.concat(self.s.t).map(tex).concat(this.bg(opt.bg))).then(function () {
-      size(); self.draw(); new ResizeObserver(function () { size(); draw(); }).observe(cv);
-      new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; self.go(); }).observe(cv);
+      size(); self.draw(); new ResizeObserver(function () { size(); if (soft) { soft = false; plain(true); } draw(); copy(); }).observe(cv);
+      new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (soft && seen) { draw(); copy(); } self.go(); }).observe(cv);
       document.addEventListener('visibilitychange', self.go); self.go();
-      // 스크롤하는 동안은 그리기를 쉬고, 멈추면 화면 전체를 새로 그리게 한다 (일부 PC에서 지난 화면 조각이 남는 것을 막음)
-      if (opt.scroll !== 'live') { var idle = 0; addEventListener('scroll', function () { hold = true; clearTimeout(idle); idle = setTimeout(function () { hold = false; self.go(); fresh(); }, 130); }, { passive: true }); }
+      if (opt.scroll !== 'live') { var idle = 0, whole = function () { var r = cv.getBoundingClientRect(); return r.top > -2 && r.bottom < innerHeight + 2; }; addEventListener('scroll', function () { if (!seen && !soft) return; plain(true); clearTimeout(idle); idle = setTimeout(function () { if (whole()) plain(false); }, 220); }, { passive: true }); }
     });
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.playing = false; if (opt.lost) opt.lost(); });
   };

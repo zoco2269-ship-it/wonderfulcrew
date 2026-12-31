@@ -2,7 +2,7 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); }, box = $('case'), cv = $('talk'); if (!box || !cv) return;
   var X = window.TALK_OPT || {}, job = X.cast === 'job', WHO = job ? '면접관이' : '고객이', NC = job ? 'AI 면접관' : 'AI 고객', NS = job ? '지원자' : '직원', D = window.BIZ_TALK, tabs = [].slice.call(document.querySelectorAll('.tabs button')), BG = X.bg || ['cafe', 'bg-hotel', 'bg-retail', 'bg-hospital', 'bg-airline', 'bg-public'];
-  var cap = $('cap'), state = $('cState'), hint = $('cHint'), mic = $('mic'), ex = $('ex'), mood = $('mood'), cur = 0, run = 0, log = [], opened = false, phase = 'idle', level = 0, stopListen = null, ctx = null, src = null;
+  var cap = $('cap'), state = $('cState'), hint = $('cHint'), mic = $('mic'), ex = $('ex'), mood = $('mood'), cur = 0, run = 0, log = [], opened = false, phase = 'idle', level = 0, stopListen = null, ctx = null;
   var cast = new BizCast(cv, {
     cast: X.cast, bg: BG[0], lost: function () { box.classList.add('nogl'); }, tick: function () { mic.style.setProperty('--l', level.toFixed(2)); if (phase === 'hear') level += ((Math.random() * .5 + .15) - level) * .12; },
     layout: function (W, H) { var h = Math.min(H * .86, W * .78), two = cast && cast.s.showT; return { bg: [.5, .5], c: [slide(two ? .3 : .44), h], s: [.77, h] }; }
@@ -14,8 +14,8 @@
   function say(who, text, cls) { cap.className = 'cap ' + (cls || ''); cap.firstElementChild.textContent = who; cap.lastElementChild.textContent = text; }
   function set(p, s, h) { phase = p; box.dataset.p = p; state.textContent = s; hint.textContent = h || ''; mic.setAttribute('aria-label', p === 'hear' ? '말하기 끝내기' : '마이크 켜고 답하기'); }
   function anger(v) { mood.style.setProperty('--v', v / 100); mood.querySelector('b').textContent = v; if (!job) cast.c.set(v <= 45 ? 1 : 0); redraw(); }
-  function audio() { var A = window.AudioContext || window.webkitAudioContext; if (!ctx && A) ctx = new A(); if (ctx && ctx.state === 'suspended') ctx.resume(); }
-  function hush() { if (src) { try { src.stop(); } catch (e) { } src = null; } if (stopListen) stopListen(true); cast.c.level = cast.s.level = null; cast.c.say(0); cast.s.say(0); level = 0; }
+  function audio() { VoicePlay.unlock(); var A = window.AudioContext || window.webkitAudioContext; if (!ctx && A) ctx = new A(); if (ctx && ctx.state === 'suspended') ctx.resume(); }
+  function hush() { VoicePlay.stop(); if (stopListen) stopListen(true); cast.c.level = cast.s.level = null; cast.c.say(0); cast.s.say(0); level = 0; }
 
   // 소리에 맞춰 입을 움직이며 재생. 소리를 못 내면 자막과 입모양만으로 진행
   function play(actor, data, text, id) {
@@ -25,16 +25,11 @@
   function sound(actor, data, text, id) {
     var sec = Math.max(1.6, text.length * .13);
     function mute() { cast[actor].say(sec); return new Promise(function (r) { setTimeout(r, sec * 1000); }); }
-    if (!data || !ctx) return mute();
-    var get = typeof data === 'string' && data.slice(0, 1) === '/' ? fetch(data).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }) : Promise.resolve(Uint8Array.from(atob(data), function (c) { return c.charCodeAt(0); }).buffer);
-    return get.then(function (b) { return new Promise(function (ok, no) { ctx.decodeAudioData(b, ok, no); }); }).then(function (buf) {
+    if (!data) return mute();
+    return VoicePlay.play(data, function (lv) {
       if (id !== run) return;
-      return new Promise(function (done) {
-        var an = ctx.createAnalyser(), v = new Uint8Array(512); an.fftSize = 512; src = ctx.createBufferSource(); src.buffer = buf; src.connect(an); an.connect(ctx.destination);
-        cast[actor].level = function () { an.getByteTimeDomainData(v); var s = 0; for (var i = 0; i < 512; i++) s += (v[i] - 128) * (v[i] - 128); s = Math.sqrt(s / 512) / 128; level = Math.min(1, s * 4); return s < .02 ? 0 : Math.min(1, s * 5.5); };
-        var end = function () { cast[actor].level = null; level = 0; src = null; done(); }; src.onended = end; src.start();
-      });
-    }).catch(mute);
+      cast[actor].level = function () { var s = lv(); level = Math.min(1, s * 4); return s < .02 ? 0 : Math.min(1, s * 5.5); };
+    }).then(function () { if (id === run) { cast[actor].level = null; level = 0; } }, function (e) { console.warn('[voice]', e && e.message); if (id === run) { cast[actor].level = null; return mute(); } });
   }
 
   // 듣기: 브라우저 음성 인식(무료)을 먼저 쓰고, 없으면 녹음해서 글로 바꾼다

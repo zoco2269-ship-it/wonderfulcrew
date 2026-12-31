@@ -54,18 +54,19 @@
   var CAST = {
     biz: { c: { p: [0, 1], sz: [768, 864], piv: [285, 405], t: ['customer-upset', 'customer-happy'] }, s: { p: [2, 3], sz: [848, 864], piv: [395, 405], t: ['staff-listen', 'staff-speak'] } },
     job: { c: { p: [4, 5], sz: [768, 864], piv: [385, 380], t: ['interviewer-listen', 'interviewer-speak'] }, s: { p: [6, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-nervous', 'applicant-confident'] } },
-    crew: { c: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } }
+    crew: { c: { p: [8, 9], al: [-23, -3.3, -.146], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } }
   };
   function at(p, x) { for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
-  function lit(p, o) { var x0 = p[0][0], x1 = p[p.length - 1][0], v = []; for (var i = 0; i < 8; i++) v.push((o[1] + at(p, x0 + (x1 - x0) * i / 7) / 4).toFixed(2)); return 'vec4(' + v.slice(0, 4) + '),vec4(' + v.slice(4) + ')'; }
-  function xs(p, o) { return (o[0] + p[0][0] / 4).toFixed(2) + ',' + (o[0] + p[p.length - 1][0] / 4).toFixed(2); }
+  // 자세마다 숫자 60개(vec4 15개)로 정리해 필요한 얼굴만 그래픽 장치에 넘긴다 (장치 준비 시간을 줄임)
+  function eight(p, o) { var x0 = p[0][0], x1 = p[p.length - 1][0], v = []; for (var i = 0; i < 8; i++) v.push(o[1] + at(p, x0 + (x1 - x0) * i / 7) / 4); return v; }
+  function xs(p, o) { return [o[0] + p[0][0] / 4, o[0] + p[p.length - 1][0] / 4]; }
+  var LASH = [1.5, 1.5, 4.5, 4.5, 4, 4, 2, 2, 4.5, 4.5];
   var poses = FACE.map(function (f, i) {
-    var e = f.e, m = f.m;
-    return 'if(k==' + i + '){eye(' + ['1.5', '1.5', '4.5', '4.5', '4.0', '4.0', '2.0', '2.0', '4.5', '4.5'][i] + ',p,' + xs(e[0], f.o) + ',' + lit(e[0], f.o) + ',' + lit(e[1], f.o) + ');eye(' + ['1.5', '1.5', '4.5', '4.5', '4.0', '4.0', '2.0', '2.0', '4.5', '4.5'][i] + ',p,' + xs(e[2], f.o) + ',' + lit(e[2], f.o) + ',' + lit(e[3], f.o) + ');' +
-      (f.open ? 'shut(p,' + xs(m[0], f.o) + ',' + lit(m[0], f.o) + ',' + lit(m[1], f.o) + ');' : 'part(p,' + xs(m[0], f.o) + ',' + lit(m[0], f.o) + ');') + '}';
-  }).join('');
+    var e = f.e, m = f.m, o = f.o;
+    return new Float32Array([f.l || LASH[i], f.open, 0, 0].concat(xs(e[0], o), xs(e[2], o), eight(e[0], o), eight(e[1], o), eight(e[2], o), eight(e[3], o), xs(m[0], o), [0, 0], eight(m[0], o), eight(m[1] || m[0], o)));
+  });
   var VS = 'attribute vec2 p;uniform vec4 box;varying vec2 v;void main(){v=vec2(p.x,1.-p.y);gl_Position=vec4(box.xy+p*box.zw,0.,1.);}';
-  var FS = 'precision highp float;varying vec2 v;uniform sampler2D a,b;uniform int pa,pb;uniform float mixv,blink,open,ang,nod,lean,breath,alpha;uniform vec2 sz,piv;vec3 ink;float cov;' +
+  var FS = 'precision highp float;varying vec2 v;uniform sampler2D a,b;uniform float mode,mixv,blink,open,ang,nod,lean,breath,alpha;uniform vec2 sz,piv;uniform vec3 al;uniform vec4 fa[15],fb[15];vec3 ink;float cov;' +
     'float crv(float s,vec4 a,vec4 b){s*=7.;float r=mix(a.x,a.y,clamp(s,0.,1.));r=mix(r,a.z,clamp(s-1.,0.,1.));r=mix(r,a.w,clamp(s-2.,0.,1.));r=mix(r,b.x,clamp(s-3.,0.,1.));r=mix(r,b.y,clamp(s-4.,0.,1.));r=mix(r,b.z,clamp(s-5.,0.,1.));return mix(r,b.w,clamp(s-6.,0.,1.));}' +
     // 눈: 윗눈꺼풀이 속눈썹을 끌고 내려온다
     'void eye(float l,inout vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.||blink<.01)return;float T=crv(s,t,u),g=l*min(1.,blink*4.),q=(crv(s,c,d)-T)*blink,y=p.y-T,h=5.+l*1.6,e=l+1.5;if(y>-h&&y<q){if(y>q-e)p.y=T+y-q+g;else p.y=T-h+(y+h)*(h-1.5)/(h+q-e);}}' +
@@ -73,18 +74,19 @@
     'void shut(inout vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),m=max(0.,crv(s,c,d)-T),q=m*open,y=p.y-T,R=30.;if(y>q&&y<m+R)p.y=T+m+(y-q)*R/(m+R-q);float e=1.-smoothstep(0.,1.3,abs(y-q));cov=e*.62*smoothstep(0.,3.,m)*(1.-open);ink=vec3(.3,.1,.08);}' +
     // 다문 입 그림: 입술선 사이를 벌린다
     'void part(inout vec2 p,float x0,float x1,vec4 t,vec4 u){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),q=open*13.*pow(max(0.,4.*s*(1.-s)),.7),y=p.y-T,R=32.;if(y>0.&&y<R){if(y<q){cov=smoothstep(0.,1.,y)*smoothstep(0.,1.,q-y);ink=mix(vec3(.9,.87,.84),vec3(.3,.08,.08),smoothstep(-.5,.5,y-min(3.2,q*.32)));ink=mix(ink,vec3(.78,.36,.34),smoothstep(7.5,9.5,y));}p.y=T+max(0.,y-q)*R/(R-q);}}' +
-    'vec4 look(sampler2D x,int k,vec2 p){cov=0.;ink=vec3(0.);' + poses + 'if(p.x<0.||p.y<0.||p.x>sz.x||p.y>sz.y)return vec4(0.);vec4 c=texture2D(x,p/sz);return vec4(mix(c.rgb,ink*c.a,cov),c.a);}' +
+    'vec4 look(sampler2D x,vec4 F[15],vec2 p){cov=0.;ink=vec3(0.);eye(F[0].x,p,F[1].x,F[1].y,F[2],F[3],F[4],F[5]);eye(F[0].x,p,F[1].z,F[1].w,F[6],F[7],F[8],F[9]);if(F[0].y>.5)shut(p,F[10].x,F[10].y,F[11],F[12],F[13],F[14]);else part(p,F[10].x,F[10].y,F[11],F[12]);if(p.x<0.||p.y<0.||p.x>sz.x||p.y>sz.y)return vec4(0.);vec4 c=texture2D(x,p/sz);return vec4(mix(c.rgb,ink*c.a,cov),c.a);}' +
     'vec2 rot(vec2 p,vec2 o,float r){p-=o;float c=cos(r),s=sin(r);return o+vec2(c*p.x+s*p.y,c*p.y-s*p.x);}' +
-    'void main(){if(pa<0){gl_FragColor=vec4(mix(texture2D(a,v).rgb,texture2D(b,v).rgb,mixv),1.);return;}' +
+    'void main(){if(mode<.5){gl_FragColor=vec4(mix(texture2D(a,v).rgb,texture2D(b,v).rgb,mixv),1.);return;}' +
     'vec2 p=rot(v*sz,vec2(piv.x,sz.y),lean);p.y-=breath*(1.-p.y/sz.y);float w=1.-smoothstep(piv.y-55.,piv.y+45.,p.y);p=rot(p,piv,ang*w);p.y-=nod*w;' +
-    'vec4 c=look(a,pa,p);if(mixv>.004)c=mix(c,look(b,pb,p),mixv);gl_FragColor=c*alpha;}';
+    'float f=mixv;vec2 q=p;if(al.z!=0.){f*=1.-smoothstep(352.,396.,p.y);q=rot(p,piv,al.z*w)+al.xy;}' +
+    'vec4 c=look(a,fa,p);if(f>.004)c=mix(c,look(b,fb,q),f);gl_FragColor=c*alpha;}';
 
   function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp'; })); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   // 배우 한 명. pose 0/1 = 고객(화남/만족) 또는 직원(듣기/말하기)
   function Actor(who) {
-    this.p = who.p; this.sz = who.sz; this.piv = who.piv; this.t = who.t;
+    this.p = who.p; this.sz = who.sz; this.piv = who.piv; this.t = who.t; this.al = who.al || [0, 0, 0];
     this.pose = 0; this.mix = 0; this.open = 0; this.level = null; this.left = 0; this.syl = 0; this.want = 0; this.next = rnd(1.5, 3); this.bl = -1;
     this.a = this.at = this.av = this.n = this.nt = this.nv = this.l = 0; this.beat = 0; this.show = this.showT = 1;
   }
@@ -92,7 +94,7 @@
   Actor.prototype.set = function (p) { if (p !== this.pose) { this.pose = p; this.bl = 0; } };
   Actor.prototype.step = function (dt, t) {
     var talk = this.level || this.left > 0;
-    this.mix += Math.sign(this.pose - this.mix) * Math.min(Math.abs(this.pose - this.mix), dt / .2);
+    this.mix += Math.sign(this.pose - this.mix) * Math.min(Math.abs(this.pose - this.mix), dt / (this.al[2] ? .34 : .2));
     this.show += Math.sign(this.showT - this.show) * Math.min(Math.abs(this.showT - this.show), dt / .45);
     if (this.level) this.want = this.level();
     else if (this.left > 0) { this.left -= dt; this.syl -= dt; if (this.syl <= 0) { this.syl = rnd(.09, .17); this.want = this.want > .45 ? rnd(.05, .3) : Math.random() < .1 ? 0 : rnd(.55, 1); if (this.left <= .12) this.want = 0; } }
@@ -100,14 +102,14 @@
     this.open += (this.want - this.open) * Math.min(1, dt * 20);
     // 고개: 말할 때는 강조하듯, 들을 때는 천천히. 스프링으로 부드럽게
     this.beat -= dt;
-    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; }
+    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; if (this.al[2]) this.at = this.nt = 0; }
     var k = talk ? 38 : 16, c = 2 * Math.sqrt(k);
     this.av += ((this.at - this.a) * k - this.av * c) * dt; this.a += this.av * dt;
     this.nv += ((this.nt - this.n) * k - this.nv * c) * dt; this.n += this.nv * dt;
-    this.l += ((talk ? .011 : 0) - this.l) * Math.min(1, dt * 2.5);
+    this.l += ((talk && !this.al[2] ? .011 : 0) - this.l) * Math.min(1, dt * 2.5);
     if (this.bl >= 0) { this.bl += dt; if (this.bl > .2) { this.bl = -1; this.next = rnd(2.2, 4.8); } } else if ((this.next -= dt) <= 0) this.bl = 0;
     this.blink = this.bl < 0 ? 0 : Math.sin(Math.min(1, this.bl / .2) * Math.PI); this.blink = Math.min(1, this.blink * 1.35);
-    this.breath = Math.sin(t * 1.5 + this.sz[0]) * 1.6;
+    this.breath = this.al[2] ? 0 : Math.sin(t * 1.5 + this.sz[0]) * 1.6;
   };
 
   // opt: bg 배경 이름, layout(W,H) → {bg:[x비율,y비율], c:[중심x비율,높이px], s:[...]}, tick(dt,t)
@@ -120,7 +122,7 @@
     function init() {
       P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P);
       if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error('link'); gl.useProgram(P);
-      'box a b pa pb mixv blink open ang nod lean breath alpha sz piv'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
+      'box a b mode fa fb mixv blink open ang nod lean breath alpha sz piv al'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
       var l = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.uniform1i(U.a, 0); gl.uniform1i(U.b, 1);
@@ -138,12 +140,12 @@
     function actor(o, pos, tx) {
       if (!pos || o.show < .01) return; var h = pos[1], w = h * o.sz[0] / 864, e = 1 - Math.pow(1 - o.show, 3);
       box(W * pos[0] - w * o.piv[0] / o.sz[0] + (1 - e) * W * .12, H - h + 8, w, h);
-      gl.uniform1i(U.pa, o.p[0]); gl.uniform1i(U.pb, o.p[1]); gl.uniform1f(U.mixv, o.mix); gl.uniform1f(U.blink, o.blink || 0); gl.uniform1f(U.open, o.open); gl.uniform1f(U.ang, o.a); gl.uniform1f(U.nod, o.n);
+      gl.uniform1f(U.mode, 1); gl.uniform4fv(U.fa, poses[o.p[0]]); gl.uniform4fv(U.fb, poses[o.p[1]]); gl.uniform1f(U.mixv, o.al[2] ? o.mix * o.mix * (3 - 2 * o.mix) : o.mix); gl.uniform3f(U.al, o.al[0], o.al[1], o.al[2]); gl.uniform1f(U.blink, o.blink || 0); gl.uniform1f(U.open, o.open); gl.uniform1f(U.ang, o.a); gl.uniform1f(U.nod, o.n);
       gl.uniform1f(U.lean, o === self.c ? o.l : -o.l); gl.uniform1f(U.breath, o.breath || 0); gl.uniform1f(U.alpha, e); gl.uniform2f(U.sz, o.sz[0], o.sz[1]); gl.uniform2f(U.piv, o.piv[0], o.piv[1]); quad(tx[0], tx[1]);
     }
     function draw() {
       if (!bg[1] || !W) return; var L = opt.layout(W, H), k = Math.max(W / 1536, H / 864), w = 1536 * k, h = 864 * k;
-      gl.uniform1i(U.pa, -1); gl.uniform1f(U.mixv, bm); box((W - w) * L.bg[0], (H - h) * L.bg[1], w, h); quad(bg[0] || bg[1], bg[1]);
+      gl.uniform1f(U.mode, 0); gl.uniform1f(U.mixv, bm); box((W - w) * L.bg[0], (H - h) * L.bg[1], w, h); quad(bg[0] || bg[1], bg[1]);
       actor(self.c, L.c, [T[self.c.t[0]], T[self.c.t[1]]]); actor(self.s, L.s, [T[self.s.t[0]], T[self.s.t[1]]]);
     }
     function tick(now) {

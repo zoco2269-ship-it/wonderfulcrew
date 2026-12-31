@@ -55,6 +55,7 @@ nav{display:flex;gap:34px;font-weight:600;font-size:1.12rem}nav a:hover{color:va
 #meter i{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
 #meter i::before{content:"";display:block;height:100%;background:var(--coral);transform-origin:0 0;transform:scaleX(var(--v));transition:transform 1.2s}
 #pause{position:absolute;z-index:3;right:max(32px,calc((100% - 1240px)/2 + 32px));bottom:24px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:rgba(255,255,255,.88);font-weight:600;font-size:1rem;cursor:pointer}
+.first{background:var(--mint);padding:0;overflow:hidden}.first .in{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;min-height:400px}.first h2{align-self:center;padding:64px 0;font-size:clamp(2rem,4.1vw,3.5rem);line-height:1.35}.first em{font-style:normal;color:#fff;background:var(--deep);border-radius:.22em;padding:0 .18em;font-variant-numeric:tabular-nums}.first img{width:330px;flex:none;margin:36px 0 -40px}
 .roll{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;justify-content:center;font-size:clamp(1.35rem,2.7vw,2.1rem);font-weight:800;letter-spacing:-.03em;padding-top:76px;padding-bottom:76px}
 .roll div{height:1.9em;overflow:hidden;background:var(--pale);border-radius:16px;color:var(--deep)}
 .roll li{height:1.9em;line-height:1.9em;padding:0 28px;white-space:nowrap}
@@ -118,6 +119,7 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
  .say{width:62vw;max-width:300px;padding:10px 14px;font-size:1.1rem;line-height:1.4}#sayC{left:14px;bottom:calc(min(47%,72vw) + 2px)}#sayS{right:14px;bottom:calc(min(47%,72vw) + 2px)}#sayS::after{right:70px}
  #meter{left:14px;bottom:14px;width:190px;padding:8px 12px}#pause{right:14px;bottom:14px}
  .nogl::after{background-size:auto 40%,auto 40%;background-position:0 100%,100% 100%}
+ .first .in{flex-direction:column;align-items:stretch;gap:0}.first h2{padding:56px 0 8px;font-size:clamp(1.55rem,7vw,2.4rem)}.first img{width:240px;margin:12px auto -30px}
  .roll{grid-template-columns:minmax(0,1fr);gap:10px;padding:56px 20px;text-align:center}.roll li{padding:0 8px}
  .lead{font-size:1.3rem}.live{min-height:0;background:var(--mint)}.live canvas{position:static;height:96vw;max-height:560px}.cap,.app .cap{position:static;margin:12px;padding:12px 16px;font-size:1.2rem;min-height:8.2em}.app .cap{min-height:7.4em}.live.nogl,.nogl .live{padding-top:80vw;background:#BFE9E6 url(/images/biz3d/customer-upset.webp) 50% 0/auto 80vw no-repeat}.mood{left:12px;top:12px;width:210px}#mic{margin:64px 0 58px;width:128px;height:128px}#cHint{min-height:0}.call .btn{margin-top:20px}
  .app,.rep{grid-template-columns:minmax(0,1fr)}.app .live{min-height:0}.app .live canvas{height:80vw;max-height:500px}.score{min-height:300px}.score img{right:-6%}.side{padding:22px 18px}.curve,.app .tip{padding:18px}.curve img{width:64px;height:64px}.scr{margin-top:52px}.rec{grid-template-columns:1fr;gap:0}form{grid-template-columns:minmax(0,1fr);padding:24px 18px}
@@ -144,11 +146,13 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
   <button id="pause" type="button" hidden>멈춤</button>
 </div>
 
+<section class="first"><div class="in"><h2>나에게는 오늘 <em id="nth">100</em>번째 손님,<br>손님에게는 이곳이 첫 번째입니다</h2><img loading="lazy" src="/images/biz3d/customer-happy.webp" width="768" height="864" alt=""></div></section>
+
 <div class="in roll"><span>오늘의 연습 상대</span><div><ul><li>식은 음식을 받은 고객</li><li>객실이 없다는 말을 들은 고객</li><li>환불을 강하게 요구하는 고객</li><li>긴 대기에 불안해하는 환자</li><li>민원 창구를 다시 찾은 시민</li><li aria-hidden="true">식은 음식을 받은 고객</li></ul></div></div>
 
 <section id="field"><div class="in">
   <h2>업종을 고르면<br>고객이 말을 겁니다</h2>
-  <p class="lead">마이크로 답하면 AI 고객이 목소리로 바로 대답하고, 대화가 끝나면 AI 코치가 짚어 줍니다.</p>
+  <p class="lead">마이크로 답하면 AI 고객이 목소리로 바로 대답합니다. 사과 한 번으로는 풀리지 않습니다. 고객이 말하지 않은 진짜 이유를 알아내 보세요.</p>
   <div class="tabs" role="tablist" aria-label="업종 선택"><button type="button" role="tab" id="tab0" aria-controls="case" aria-selected="true"><img loading="lazy" src="/images/biz3d/ind-cafe-shop.webp" width="420" height="420" alt="">프랜차이즈 · 외식</button><button type="button" role="tab" id="tab1" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-hotel.webp" width="420" height="420" alt="">호텔 · 리조트</button><button type="button" role="tab" id="tab2" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-retail.webp" width="420" height="420" alt="">면세점 · 리테일</button><button type="button" role="tab" id="tab3" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-hospital.webp" width="420" height="420" alt="">의료기관</button><button type="button" role="tab" id="tab4" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-airline.webp" width="420" height="420" alt="">항공 · 크루즈</button><button type="button" role="tab" id="tab5" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-public.webp" width="420" height="420" alt="">공공기관</button></div>
   <div class="case" id="case" role="tabpanel" aria-labelledby="tab0">
     <div class="live"><canvas id="talk" role="img" aria-label="불만을 말하는 3D AI 고객"></canvas>
@@ -164,14 +168,14 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
 
 <section id="training"><div class="in">
   <h2>매뉴얼을 읽는 교육에서<br>직접 말하는 훈련으로</h2>
-  <div class="scr"><div><h3>직원의 답에 따라 고객의 반응이 달라집니다</h3><p>가장 어려운 순간을 안전하게 먼저 겪어 봅니다.</p><ul><li>업종과 매뉴얼에 맞춘 상황</li><li>난이도에 따라 달라지는 AI 고객</li><li>시간과 장소에 매이지 않는 반복 훈련</li></ul></div>
+  <div class="scr"><div><h3>직원의 답에 따라 고객의 반응이 달라집니다</h3><p>가장 어려운 순간을 안전하게 먼저 겪어 봅니다.</p><ul><li>업종과 매뉴얼에 맞춘 상황</li><li>고객마다 숨어 있는 진짜 사정</li><li>시간과 장소에 매이지 않는 반복 훈련</li></ul></div>
   <div class="app" id="scrA"><div class="live"><canvas id="duo" role="img" aria-label="호텔에서 AI 고객과 직원이 대화하는 3D 훈련 화면"></canvas><div class="cap" id="duoCap"><b>AI 고객</b><span>예약 확정 메일까지 받았는데 방이 없다니요?</span></div></div>
     <div class="side"><h4>실시간 분석</h4><div class="bars"><div><span>공감 표현<b>52</b></span><i style="--v:0.52"></i></div><div><span>시선<b>60</b></span><i style="--v:0.6"></i></div><div><span>목소리 톤<b>55</b></span><i style="--v:0.55"></i></div><div><span>매뉴얼 준수<b>48</b></span><i style="--v:0.48"></i></div></div><div class="ang"><span>고객 분노 지수 <b>80</b></span><i style="--v:.8"></i></div></div></div></div>
   <div class="scr r"><div><h3>전 매장을 같은 기준으로 평가합니다</h3><p>훈련이 끝나면 잘한 점과 보완할 점이 바로 정리됩니다.</p><ul><li>공감과 사과 표현, 매뉴얼 준수율</li><li>표정, 시선, 목소리 톤과 속도</li><li>대화 중 고객 감정의 변화</li></ul></div>
   <div class="app rep"><div class="score"><img loading="lazy" src="/images/biz3d/staff-speak.webp" width="848" height="864" alt=""><div class="ring"><b>88</b><span>우수</span></div></div>
     <div class="side"><h4>응대 평가</h4><div class="bars"><div><span>공감과 사과<b>92</b></span><i style="--v:0.92"></i></div><div><span>표정과 경청<b>88</b></span><i style="--v:0.88"></i></div><div><span>목소리와 속도<b>85</b></span><i style="--v:0.85"></i></div><div><span>매뉴얼 준수<b>90</b></span><i style="--v:0.9"></i></div></div></div>
-    <div class="curve"><h4>고객 감정의 변화</h4><div><img loading="lazy" src="/images/biz3d/face-upset.webp" width="240" height="240" alt="화난 고객"><svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C70 10 90 40 150 46S230 78 296 76" pathLength="1"/></svg><img loading="lazy" src="/images/biz3d/face-happy.webp" width="240" height="240" alt="만족한 고객"></div></div>
-    <p class="tip"><b>AI 코치</b>사과와 해결책을 함께 전한 점이 좋았습니다. 해결책을 말할 때 조금 더 천천히 말씀해 보세요.</p></div></div>
+    <div class="curve"><h4>고객 감정의 변화</h4><div><img loading="lazy" src="/images/biz3d/face-upset.webp" width="240" height="240" alt="화난 고객"><svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M4 24C40 20 60 6 95 8S170 62 210 66S270 78 296 78" pathLength="1"/></svg><img loading="lazy" src="/images/biz3d/face-happy.webp" width="240" height="240" alt="만족한 고객"></div></div>
+    <p class="tip"><b>AI 코치</b>아이가 아프다는 말을 듣고 바로 순서를 바꾼 점이 좋았습니다. 다만 처음에 이동부터 권하셔서 고객이 더 화가 났습니다.</p></div></div>
   <p class="note">화면은 예시이며, 기업의 업종과 기준에 따라 구성이 달라집니다.</p>
 </div></section>
 
@@ -214,15 +218,16 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
 <footer><div class="in"><div>주식회사 원더풀크루 · WonderfulCrew Inc.<br>사업자등록번호 441-87-03214</div><div><a href="/career-education">교육기관 취업 교육</a><a href="/privacy">개인정보처리방침</a></div></div></footer>
 <script>
 (function(){
+  var nth=document.getElementById('nth');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();var n=92;(function f(){nth.textContent=n;if(n++<100)setTimeout(f,n>98?420:170);})();},{threshold:.6}).observe(nth);
   var im=[].slice.call(document.querySelectorAll('.scr .app')),q=0;
   function tilt(){q=0;im.forEach(function(e){var r=e.parentNode.getBoundingClientRect(),k=(r.top+r.height/2-innerHeight*.55)/(innerHeight*.6);e.style.setProperty('--k',Math.max(0,Math.min(1,k)).toFixed(3));});}
   addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(tilt);},{passive:true});tilt();
 })();
 </script>
-<script src="/js/biz-cast.js?v=1"></script>
-<script src="/js/company-hero.js?v=2"></script>
-<script>window.BIZ_TALK=[["프랜차이즈 · 외식","신입 교육, 전 매장 응대 품질 관리","주문한 지 25분이나 지났는데 음식이 다 식어서 나왔어요!","오래 기다리셨는데 음식까지 식어 정말 죄송합니다. 바로 새로 준비해 10분 안에 가져다드리겠습니다."],["호텔 · 리조트","프런트와 객실 응대, 외국어 접객","예약 확정 메일까지 받았는데 방이 없다니요?","예약을 지켜 드리지 못해 정말 죄송합니다. 가까운 동급 호텔에 객실을 마련하고, 이동 차량까지 준비하겠습니다."],["면세점 · 리테일","상담과 판매 응대, 불만 회복","어제 산 건데 왜 환불이 안 된다는 거예요?","마음에 들지 않으셨다니 속상하셨겠습니다. 영수증과 상품을 함께 확인하고, 가능한 방법부터 안내해 드리겠습니다."],["의료기관","접수와 안내, 보호자 응대","한 시간째 기다리는데 도대체 언제 들어가요?","오래 기다리셔서 많이 불편하시지요. 지금 앞에 두 분 계십니다. 불편한 증상이 있으시면 바로 말씀해 주세요."],["항공 · 크루즈","객실 서비스, 영어 응대","창가 자리로 예약했는데 왜 통로 자리예요?","원하신 좌석이 아니어서 실망하셨겠습니다. 탑승이 끝나는 대로 빈 창가 좌석을 확인해 바로 말씀드리겠습니다."],["공공기관","민원 담당자 교육","서류를 또 떼 오라고요? 벌써 세 번째예요.","여러 번 걸음하시게 해 죄송합니다. 필요한 서류를 한 번에 정리해 드리고, 여기서 발급되는 것은 지금 도와드리겠습니다."]];</script>
-<script src="/js/biz-talk.js?v=2"></script>
+<script src="/js/biz-cast.js?v=2"></script>
+<script src="/js/company-hero.js?v=3"></script>
+<script>window.BIZ_TALK=[["프랜차이즈 · 외식","신입 교육, 전 매장 응대 품질 관리",["주문한 지 25분이나 지났는데 음식이 다 식어서 나왔어요!","25분을 기다리셨는데 식은 음식을 드렸네요. 정말 죄송합니다. 바로 새로 준비하겠습니다.","또 기다리라고요? 됐어요. 오늘 어머니 생신인데 다 망쳤어요.","어머님 생신이셨군요. 제일 먼저 조리해서 7분 안에 제가 직접 가져오겠습니다. 어머님 드실 따뜻한 국부터 올려도 될까요?","7분이요? 이번엔 정말 맞는 거죠?","네, 제가 주방 앞에서 지켜보고, 늦어지면 먼저 와서 말씀드리겠습니다.","그럼 국부터 주세요. 어머니가 시장하세요."]],["호텔 · 리조트","프런트와 객실 응대, 외국어 접객",["예약 확정 메일까지 받았는데 방이 없다니요?","확정 메일까지 받으셨으니 저희 잘못입니다. 걸어서 3분 거리의 동급 호텔에 객실을 잡아 두었습니다.","이 시간에 또 짐을 끌고 나가라고요? 아이가 열이 있단 말이에요!","아이가 아픈데 제가 이동부터 말씀드렸네요. 우선 조용한 라운지로 모시고, 체온계와 물을 가져오겠습니다.","그다음은요? 밤새 거기 있으라는 건 아니잖아요.","차량은 문 앞에 세워 두고, 체크인은 제가 대신 마치겠습니다. 아이를 안고 바로 방으로 들어가시면 됩니다.","그럼 아이부터 눕힐 수 있게 해 주세요."]],["면세점 · 리테일","상담과 판매 응대, 불만 회복",["어제 산 건데 왜 환불이 안 된다는 거예요?","어제 사셨는데 안 된다는 말부터 들으셨군요. 어떤 점이 맞지 않으셨는지 여쭤봐도 될까요?","포장 뜯으면 안 된다면서요. 그런 말은 살 때 하셨어야죠!","맞습니다. 결제하실 때 저희가 분명히 말씀드렸어야 했습니다. 혹시 선물로 준비하신 건가요?","네, 장모님 선물인데 색이 너무 어둡대요. 내일이면 출국이고요.","그럼 오늘 안에 해결해야겠네요. 환불은 점장과 지금 확인하고, 그동안 밝은 색을 보여 드리겠습니다. 5분만 주시겠어요?","5분이요. 그럼 밝은 걸로 먼저 보여 주세요."]],["의료기관","접수와 안내, 보호자 응대",["한 시간째 기다리는데 도대체 언제 들어가요?","한 시간이나 기다리셨지요. 앞에 두 분 계시고, 20분쯤 더 걸릴 것 같습니다.","아까도 20분이라고 했어요. 아무도 말을 안 해 주잖아요!","안내가 틀렸는데 다시 말씀드리지 않은 건 저희 잘못입니다. 기다리시는 동안 많이 불편하셨나요?","아픈 것보다, 오늘 검사 결과 듣는 날이라 그래요.","결과를 앞두고 한 시간은 훨씬 길게 느껴지셨겠어요. 조용한 자리로 모시고, 10분마다 제가 직접 순서를 알려 드리겠습니다.","네, 이번에는 꼭 와서 말해 주세요."]],["항공 · 크루즈","객실 서비스, 영어 응대",["창가 자리로 예약했는데 왜 통로 자리예요?","창가를 예약하셨는데 통로 자리라 당황하셨겠어요. 탑승권을 먼저 봐도 될까요?","봐서 뭐 해요. 어차피 만석이라고 할 거잖아요!","네, 지금은 만석입니다. 그래도 탑승이 끝나면 빈자리가 생기기도 해서, 그때 제일 먼저 확인하겠습니다. 창가가 꼭 필요한 이유가 있으세요?","비행기가 무서워서요. 밖이 안 보이면 숨이 막혀요.","말씀해 주셔서 감사합니다. 이륙 전에 다시 와서 살펴 드리고, 자리가 없으면 창가 손님께 제가 조심스럽게 여쭤보겠습니다.","그럼 이륙하기 전에 꼭 한번 들러 주세요."]],["공공기관","민원 담당자 교육",["서류를 또 떼 오라고요? 벌써 세 번째예요.","세 번이나 걸음하셨군요. 처음부터 한 번에 안내해 드렸어야 했는데, 죄송합니다.","죄송하다는 말도 세 번째예요. 오늘도 반차 내고 왔다고요!","그럼 오늘 끝내겠습니다. 빠진 서류는 한 가지이고, 1층 발급기에서 바로 떼실 수 있습니다.","떼 왔는데 또 딴소리하면요?","필요한 서류와 제 이름을 지금 적어 드리겠습니다. 다녀오시면 번호표 없이 저한테 바로 오세요.","이름 적어 주세요. 이번이 진짜 마지막이에요."]]];</script>
+<script src="/js/biz-talk.js?v=3"></script>
 <script>
 (function(){
   var f=document.getElementById('askForm'),s=document.getElementById('status');

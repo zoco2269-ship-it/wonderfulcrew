@@ -111,7 +111,7 @@
       actor(self.c, L.c, [T['customer-upset'], T['customer-happy']]); actor(self.s, L.s, [T['staff-listen'], T['staff-speak']]);
     }
     function tick(now) {
-      raf = 0; var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt; bm = Math.min(1, bm + dt / .4);
+      raf = 0; var dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now; clock += dt; bm = Math.min(1, bm + dt / .4);
       if (opt.tick) opt.tick(dt, clock); self.c.step(dt, clock); self.s.step(dt, clock); draw(); go();
     }
     function go() { if (!raf && self.playing && seen && !document.hidden) raf = requestAnimationFrame(tick); }

@@ -9,6 +9,7 @@
   });
   var sx = .44; function slide(to) { sx += (to - sx) * .08; if (!cast || !cast.playing) sx = to; return sx; }
   cast.s.show = cast.s.showT = 0; cast.ready.catch(function () { box.classList.add('nogl'); });
+  function clip(n) { return '/audio/biz/' + cur + '-' + n + '.mp3?v=1'; }
   function redraw() { if (!cast.playing && cast.draw) cast.draw(); }
   function say(who, text, cls) { cap.className = 'cap ' + (cls || ''); cap.firstElementChild.textContent = who; cap.lastElementChild.textContent = text; }
   function set(p, s, h) { phase = p; box.dataset.p = p; state.textContent = s; hint.textContent = h || ''; mic.setAttribute('aria-label', p === 'hear' ? '말하기 끝내기' : '마이크 켜고 답하기'); }
@@ -75,7 +76,7 @@
   function ask(coach) { return fetch('/api/biz-talk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scene: cur, log: log.slice(), coach: !!coach }) }); }
   async function turn(id) {
     try {
-      if (!opened) { set('talk', '고객이 말하고 있습니다'); await play('c', '/audio/biz/open-' + cur + '.mp3', D[cur][2], id); if (id !== run) return; opened = true; }
+      if (!opened) { set('talk', '고객이 말하고 있습니다'); await play('c', clip(0), D[cur][2][0], id); if (id !== run) return; opened = true; }
       while (id === run) {
         set('hear', '지금 말씀하세요', '말을 마치면 고객이 바로 대답합니다'); level = .2;
         var t = await listen(id); if (id !== run || t === null) return; level = 0;
@@ -96,23 +97,26 @@
       else set('idle', e.message === 'many' ? '잠시 후 다시 이용해 주세요' : '연결이 원활하지 않습니다', '마이크를 누르면 이어서 말할 수 있습니다');
     }
   }
-  function fresh() { run++; hush(); log = []; opened = false; cast.s.showT = 0; cast.s.set(0); anger(80); say('AI 고객', D[cur][2]); redraw(); }
+  function fresh() { run++; hush(); log = []; opened = false; cast.s.showT = 0; cast.s.set(0); anger(80); say('AI 고객', D[cur][2][0]); redraw(); }
   mic.onclick = function () {
     audio(); if (phase === 'hear') { if (stopListen) stopListen(); return; } if (phase === 'wait') return;
     // 고객이 말하는 중이거나 이미 말을 건 뒤라면 바로 답할 수 있다
     var mid = phase === 'talk' && !cast.s.showT; if (!opened && !mid) fresh(); else { run++; hush(); opened = true; } turn(run);
   };
   ex.onclick = async function () {
-    audio(); fresh(); var id = run, d = D[cur]; cast.s.showT = 1; redraw();
-    set('talk', '예시 대화를 들려 드립니다'); await play('c', '/audio/biz/open-' + cur + '.mp3', d[2], id); if (id !== run) return;
-    cast.s.set(1); say('직원', d[3], 'me'); redraw(); await play('s', '/audio/biz/good-' + cur + '.mp3', d[3], id); if (id !== run) return;
-    cast.s.set(0); anger(32); say('AI 고객', '네, 그렇게 해 주세요. 감사합니다.'); await play('c', '/audio/biz/thanks.mp3', '네, 그렇게 해 주세요. 감사합니다.', id); if (id !== run) return;
+    audio(); fresh(); var id = run, d = D[cur][2], A = [80, 80, 88, 74, 62, 50, 36]; cast.s.showT = 1; redraw();
+    set('talk', '예시 대화를 들려 드립니다');
+    for (var n = 0; n < d.length; n++) {
+      var me = n % 2; cast.s.set(me); anger(A[n]); say(me ? '직원' : 'AI 고객', d[n], me ? 'me' : ''); redraw();
+      await play(me ? 's' : 'c', clip(n), d[n], id); if (id !== run) return; await new Promise(function (r) { setTimeout(r, 250); }); if (id !== run) return;
+    }
+    cast.s.set(0);
     set('idle', '이제 직접 답해 보세요', '마이크를 누르면 고객이 말을 겁니다');
   };
   async function pick(i, focus) {
     cur = i; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; }); if (focus) tabs[i].focus();
     box.setAttribute('aria-labelledby', 'tab' + i); $('cName').textContent = D[i][0]; $('cUse').textContent = D[i][1]; audio(); fresh(); var id = run; if (cast.bg) cast.bg(BG[i]).catch(function () { });
-    set('talk', '고객이 말하고 있습니다', '마이크를 누르고 바로 답해 보세요'); await play('c', '/audio/biz/open-' + i + '.mp3', D[i][2], id); if (id !== run) return;
+    set('talk', '고객이 말하고 있습니다', '마이크를 누르고 바로 답해 보세요'); await play('c', clip(0), D[i][2][0], id); if (id !== run) return;
     opened = true; set('idle', '이제 답해 보세요', '마이크를 누르고 말씀하세요');
   }
   tabs.forEach(function (t, i) { t.onclick = function () { pick(i); }; t.onkeydown = function (e) { var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } }; });
@@ -121,11 +125,16 @@
 
   // 훈련 화면 예시: 호텔 프런트
   var duo = $('duo'), scr = $('scrA'); if (!duo) return;
-  var S = [[0, 0, 0, 'AI 고객', '예약 확정 메일까지 받았는데 방이 없다니요?', 80, 3, [52, 60, 55, 48]], [4.4, 0, 1, '직원', '예약을 지켜 드리지 못해 정말 죄송합니다. 가까운 동급 호텔에 객실을 마련하겠습니다.', 55, 5, [88, 90, 82, 95]], [10.4, 1, 0, 'AI 고객', '네, 그럼 그렇게 부탁드릴게요.', 30, 2.4, [92, 90, 86, 96]]], n = -1;
+  var S = [
+    [0, 0, 0, 'AI 고객', '예약 확정 메일까지 받았는데 방이 없다니요?', 80, 3, [50, 58, 55, 48]],
+    [4.2, 0, 1, '직원', '죄송합니다. 걸어서 3분 거리의 동급 호텔에 객실을 잡아 두었습니다.', 80, 4.4, [58, 74, 70, 76]],
+    [9.6, 0, 0, 'AI 고객', '또 짐을 끌고 나가라고요? 아이가 열이 있단 말이에요!', 90, 3.8, [46, 66, 64, 70]],
+    [14.4, 0, 1, '직원', '아이가 아픈데 이동부터 말씀드렸네요. 우선 라운지로 모시고 체온계를 가져오겠습니다.', 62, 5, [90, 88, 84, 86]],
+    [20.6, 1, 0, 'AI 고객', '그럼 아이부터 눕힐 수 있게 해 주세요.', 38, 2.8, [94, 90, 86, 92]]], n = -1;
   function step(i) {
     if (i === n) return; n = i; var s = S[i], c = $('duoCap'); d2.c.set(s[1]); d2.s.set(s[2]); d2[s[2] ? 's' : 'c'].say(s[6]); d2[s[2] ? 'c' : 's'].say(0); c.className = 'cap ' + (s[2] ? 'me' : ''); c.firstElementChild.textContent = s[3]; c.lastElementChild.textContent = s[4];
     [].forEach.call(scr.querySelectorAll('.bars i'), function (b, k) { b.style.setProperty('--v', s[7][k] / 100); b.previousElementSibling.lastElementChild.textContent = s[7][k]; }); scr.querySelector('.ang b').textContent = s[5]; scr.querySelector('.ang i').style.setProperty('--v', s[5] / 100);
   }
-  var d2 = new BizCast(duo, { bg: 'bg-hotel', lost: function () { duo.parentNode.classList.add('nogl'); }, layout: function (W, H) { var h = Math.min(H * .84, W * .72); return { bg: [.5, .5], c: [.27, h], s: [.75, h] }; }, tick: function (dt, t) { t %= 14.4; step(t < 4.4 ? 0 : t < 10.4 ? 1 : 2); } });
-  d2.ready.then(function () { if (!d2.playing) { step(1); d2.draw(); } }).catch(function () { duo.parentNode.classList.add('nogl'); step(1); });
+  var d2 = new BizCast(duo, { bg: 'bg-hotel', lost: function () { duo.parentNode.classList.add('nogl'); }, layout: function (W, H) { var h = Math.min(H * .84, W * .72); return { bg: [.5, .5], c: [.27, h], s: [.75, h] }; }, tick: function (dt, t) { t %= 25; for (var i = S.length - 1; t < S[i][0];) i--; step(i); } });
+  d2.ready.then(function () { if (!d2.playing) { step(3); d2.draw(); } }).catch(function () { duo.parentNode.classList.add('nogl'); step(1); });
 })();

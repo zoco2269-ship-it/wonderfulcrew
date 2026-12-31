@@ -3,7 +3,12 @@
   var hero = document.getElementById('hero'), cv = document.getElementById('stage'); if (!hero || !cv) return;
   var bubC = document.getElementById('sayC'), bubS = document.getElementById('sayS'), pause = document.getElementById('pause'), meter = document.getElementById('meter');
   // [시작초, 고객 표정(0 화남/1 만족), 직원(0 듣기/1 말하기), 고객 말, 직원 말, 분노 지수, 말하는 시간]
-  var S = [[0, 0, 0, '주문한 지 25분이나 지났는데 음식이 다 식어서 나왔어요!', '', 80, 3.7], [4.8, 0, 1, '', '오래 기다리시게 해 정말 죄송합니다. 즉시 주방에 확인하겠습니다.', 55, 3.9], [9.8, 1, 0, '네, 그렇게 해 주세요. 감사합니다.', '', 32, 2.6]], LOOP = 14.2, cur = -1, cast;
+  var S = [
+    [0, 0, 0, '주문한 지 25분이나 지났는데 음식이 다 식어서 나왔어요!', '', 80, 3.7],
+    [4.8, 0, 1, '', '정말 죄송합니다. 바로 새로 준비하겠습니다.', 80, 2.9],
+    [8.7, 0, 0, '또 기다리라고요? 오늘 어머니 생신인데 다 망쳤어요!', '', 90, 3.6],
+    [13.4, 0, 1, '', '어머님 생신이셨군요. 따뜻한 국부터 먼저 올리고, 7분 안에 제가 직접 가져오겠습니다.', 58, 5],
+    [19.6, 1, 0, '그럼 국부터 주세요. 어머니가 시장하세요.', '', 34, 2.9]], LOOP = 24.4, cur = -1, cast;
   function scene(i) {
     if (i === cur) return; cur = i; var s = S[i];
     [[bubC, s[3]], [bubS, s[4]]].forEach(function (b) { if (b[1]) b[0].lastElementChild.textContent = b[1]; b[0].classList.toggle('on', !!b[1]); });
@@ -20,7 +25,7 @@
     tick: function (dt, t) { t %= LOOP; var i = 0; for (var n = 0; n < S.length; n++) if (t >= S[n][0]) i = n; scene(i); }
   });
   cast.ready.then(function () {
-    if (!cast.playing) { scene(1); cast.draw(); }
+    if (!cast.playing) { scene(3); cast.draw(); }
     hero.classList.add('ready'); pause.hidden = !cast.playing;
     pause.addEventListener('click', function () { cast.playing = !cast.playing; pause.textContent = cast.playing ? '멈춤' : '재생'; cast.go(); });
   }).catch(fallback);

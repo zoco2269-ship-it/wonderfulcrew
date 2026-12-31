@@ -187,9 +187,9 @@ footer{padding:36px 20px;background:var(--navy);color:rgba(255,255,255,0.55);tex
 </div>
 
 <div class="intro">
-  <div class="eyebrow">Cabin Crew CV Maker</div>
-  <h1>승무원 CV, 템플릿으로 완성하세요</h1>
-  <p>모양과 컬러를 고르고 내용을 채우면 실시간으로 완성됩니다. 항공사 지원에 맞춘 승무원 특화 이력서를 몇 분 만에.</p>
+  <div class="eyebrow">CV Maker</div>
+  <h1>CV, 템플릿으로 완성하세요</h1>
+  <p>모양과 컬러를 고르고 내용을 채우면 실시간으로 완성됩니다. 항공사 지원에 맞춘 이력서를 몇 분 만에.</p>
 </div>
 
 <!-- ===== PICKER ===== -->
@@ -284,7 +284,7 @@ footer{padding:36px 20px;background:var(--navy);color:rgba(255,255,255,0.55);tex
     </div>
     <!-- Skills -->
     <div class="acc" data-acc>
-      <div class="acc-head"><span>승무원 역량 · Skills</span>
+      <div class="acc-head"><span>역량 · Skills</span>
         <span style="display:flex;align-items:center;gap:10px;"><label class="inc-toggle" onclick="event.stopPropagation()"><input type="checkbox" id="inc_skills" checked onchange="toggleInc('skills',this.checked)"> 이력서에 표시</label><span class="chev">›</span></span>
       </div>
       <div class="acc-body">
@@ -334,9 +334,9 @@ footer{padding:36px 20px;background:var(--navy);color:rgba(255,255,255,0.55);tex
   <div class="upsell-in">
     <div class="eyebrow">All-in-One Package</div>
     <h3>CV는 시작입니다. 합격까지 한 번에.</h3>
-    <p>서류·사진·면접까지 승무원 준비의 전 과정을 원더풀크루가 함께합니다. CV 메이커는 월정액 멤버십에 포함되어 있어요.</p>
+    <p>서류·사진·면접까지 준비의 전 과정을 원더풀크루가 함께합니다. CV 메이커는 월정액 멤버십에 포함되어 있어요.</p>
     <div class="pkg">
-      <div class="pkg-card"><div class="ic">📄</div><b>CV 메이커</b><small>승무원 특화 템플릿으로 영문 이력서 완성</small></div>
+      <div class="pkg-card"><div class="ic">📄</div><b>CV 메이커</b><small>템플릿으로 영문 이력서 완성</small></div>
       <div class="pkg-card"><div class="ic">📸</div><b>면접 사진 완성</b><small>메이크업·헤어·의상까지 합격 이미지 완성본</small></div>
       <div class="pkg-card"><div class="ic">🎙️</div><b>실시간 스피킹</b><small>영어 면접·롤플레이 연습</small></div>
       <div class="pkg-card"><div class="ic">🧑‍🏫</div><b>코치 피드백</b><small>마지막 마무리는 전문 코치가 직접</small></div>
@@ -345,7 +345,7 @@ footer{padding:36px 20px;background:var(--navy);color:rgba(255,255,255,0.55);tex
   </div>
 </div>
 
-<footer>© 원더풀크루 WonderfulCrew · 승무원 합격의 정수</footer>
+<footer>© 원더풀크루 WonderfulCrew · 합격의 정수</footer>
 
 <!-- ===== 멤버십 전용 게이트 ===== -->
 <div id="payGate" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(20,24,40,0.55);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:20px;">
@@ -488,7 +488,7 @@ function renderExp(){
     <button type="button" class="ez-btn" style="width:100%;margin:2px 0 9px;text-align:center;font-size:0.86rem;padding:11px;" onclick="autoExpDesc(${i})">✨ 내 직무로 설명 자동 생성하기</button>
     <div class="job-hint">💡 예시 직무 — 눌러서 빠르게 채우기</div>
     <div class="job-chips chips">${Object.keys(JOB_PRESETS).map(j=>`<span class="chip" onclick="fillJob(${i},'${j}')">${j}</span>`).join('')}</div>
-    <div class="field"><label>설명 (자유롭게 수정 가능 · 승무원 자질 중심)</label><textarea oninput="upd('exp',${i},'desc',this.value)">${esc(x.desc)}</textarea></div>`,'delExp')).join('');
+    <div class="field"><label>설명 (자유롭게 수정 가능)</label><textarea oninput="upd('exp',${i},'desc',this.value)">${esc(x.desc)}</textarea></div>`,'delExp')).join('');
 }
 function renderEdu(){
   el('eduList').innerHTML = state.edu.map((x,i)=>repeatBox(i,`

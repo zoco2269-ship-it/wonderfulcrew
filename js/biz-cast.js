@@ -47,7 +47,7 @@
   function xs(p, o) { return (o[0] + p[0][0] / 4).toFixed(2) + ',' + (o[0] + p[p.length - 1][0] / 4).toFixed(2); }
   var poses = FACE.map(function (f, i) {
     var e = f.e, m = f.m;
-    return 'if(k==' + i + '){eye(' + ['1.5', '1.5', '4.5', '4.5', '4', '4', '2', '2'][i] + ',p,' + xs(e[0], f.o) + ',' + lit(e[0], f.o) + ',' + lit(e[1], f.o) + ');eye(' + ['1.5', '1.5', '4.5', '4.5', '4', '4', '2', '2'][i] + ',p,' + xs(e[2], f.o) + ',' + lit(e[2], f.o) + ',' + lit(e[3], f.o) + ');' +
+    return 'if(k==' + i + '){eye(' + ['1.5', '1.5', '4.5', '4.5', '4.0', '4.0', '2.0', '2.0'][i] + ',p,' + xs(e[0], f.o) + ',' + lit(e[0], f.o) + ',' + lit(e[1], f.o) + ');eye(' + ['1.5', '1.5', '4.5', '4.5', '4.0', '4.0', '2.0', '2.0'][i] + ',p,' + xs(e[2], f.o) + ',' + lit(e[2], f.o) + ',' + lit(e[3], f.o) + ');' +
       (f.open ? 'shut(p,' + xs(m[0], f.o) + ',' + lit(m[0], f.o) + ',' + lit(m[1], f.o) + ');' : 'part(p,' + xs(m[0], f.o) + ',' + lit(m[0], f.o) + ');') + '}';
   }).join('');
   var VS = 'attribute vec2 p;uniform vec4 box;varying vec2 v;void main(){v=vec2(p.x,1.-p.y);gl_Position=vec4(box.xy+p*box.zw,0.,1.);}';

@@ -5,13 +5,15 @@
   var cap = $('cap'), state = $('cState'), hint = $('cHint'), mic = $('mic'), ex = $('ex'), mood = $('mood'), WOMAN = X.woman || [1, 0, 0, 1, 0, 1], cur = 0, run = 0, log = [], opened = false, phase = 'idle', level = 0, stopListen = null, ctx = null;
   var cast = new BizCast(cv, {
     cast: X.cast, w: WOMAN[0], bg: BG[0], lost: function () { box.classList.add('nogl'); }, tick: function () { mic.style.setProperty('--l', level.toFixed(2)); if (phase === 'hear') level += ((Math.random() * .5 + .15) - level) * .12; },
-    layout: function (W, H) { var h = Math.min(H * .86, W * .78), two = cast && cast.s.showT; return { bg: [.5, .5], c: [slide(two ? .3 : .44), h], s: [.77, h] }; }
+    layout: function (W, H) { var h = Math.min(H * .86, W * .78), two = cast && cast.s.showT; return { bg: [.5, .5], c: [slide(X.mine ? .5 : two ? .3 : .44), h], s: X.photo ? null : [.77, h] }; }
   });
   var sx = .44; function slide(to) { sx += (to - sx) * .08; if (!cast || !cast.playing) sx = to; return sx; }
   cast.s.show = cast.s.showT = 0; cast.ready.catch(function () { box.classList.add('nogl'); });
-  function clip(n) { return (X.audio || '/audio/biz/') + cur + '-' + n + '.mp3?v=3'; }
-  function redraw() { if (!cast.playing && cast.draw) cast.draw(); }
-  function say(who, text, cls) { cap.className = 'cap ' + (cls || ''); cap.firstElementChild.textContent = who; cap.lastElementChild.textContent = text; }
+  function clip(n) { return (X.audio || '/audio/biz/') + cur + '-' + n + '.mp3?v=4'; }
+  // 지원자는 실사 사진: 말할 때 표정이 바뀐다
+  var photo = X.photo && document.querySelector('.cand'); function face(on) { if (photo) { photo.classList.toggle('on', !!cast.s.showT); photo.classList.toggle('talk', !!on); } }
+  function redraw() { face(photo && photo.classList.contains('talk')); if (!cast.playing && cast.draw) cast.draw(); }
+  function say(who, text, cls) { if (cls === 'me' && X.mine) { $(X.mine).textContent = text; return; } if (X.mine && cls !== 'coach') $(X.mine).textContent = ''; cap.className = 'cap ' + (cls || ''); cap.firstElementChild.textContent = who; cap.lastElementChild.textContent = text; }
   function set(p, s, h) { phase = p; box.dataset.p = p; state.textContent = s; hint.textContent = h || ''; mic.setAttribute('aria-label', p === 'hear' ? '말하기 끝내기' : '마이크 켜고 답하기'); }
   function anger(v) { mood.style.setProperty('--v', v / 100); mood.querySelector('b').textContent = v; if (!job) cast.c.set(v <= 45 ? 1 : 0); redraw(); }
   function audio() { VoicePlay.unlock(); var A = window.AudioContext || window.webkitAudioContext; if (!ctx && A) ctx = new A(); if (ctx && ctx.state === 'suspended') ctx.resume(); }
@@ -96,7 +98,7 @@
       else set('idle', e.message === 'many' ? '잠시 후 다시 이용해 주세요' : '연결이 원활하지 않습니다', '마이크를 누르면 이어서 말할 수 있습니다');
     }
   }
-  function fresh() { run++; hush(); log = []; opened = false; cast.s.showT = 0; cast.s.set(0); if (job) cast.c.set(0); anger(X.start || 80); say(NC, D[cur][2][0]); redraw(); }
+  function fresh() { run++; hush(); log = []; opened = false; cast.s.showT = 0; face(0); cast.s.set(0); if (job) cast.c.set(0); anger(X.start || 80); say(NC, D[cur][2][0]); redraw(); }
   mic.onclick = function () {
     audio(); if (phase === 'hear') { if (stopListen) stopListen(); return; } if (phase === 'wait') return;
     // 고객이 말하는 중이거나 이미 말을 건 뒤라면 바로 답할 수 있다
@@ -106,15 +108,15 @@
     audio(); fresh(); var id = run, d = D[cur][2], A = X.steps || [80, 80, 88, 74, 62, 50, 36]; cast.s.showT = 1; redraw();
     set('talk', '예시 대화를 들려 드립니다');
     for (var n = 0; n < d.length; n++) {
-      var me = n % 2; cast.s.set(job ? +(n > 1) : me); anger(A[n]); say(me ? NS : NC, d[n], me ? 'me' : ''); redraw();
+      var me = n % 2; cast.s.set(job ? +(n > 1) : me); anger(A[n]); say(me ? NS : NC, d[n], me ? 'me' : ''); redraw(); face(me);
       await play(me ? 's' : 'c', clip(n), d[n], id); if (id !== run) return; await new Promise(function (r) { setTimeout(r, 250); }); if (id !== run) return;
     }
     if (!job) cast.s.set(0);
-    set('idle', '이제 직접 답해 보세요', '마이크를 누르면 ' + WHO + (job ? ' 질문합니다' : ' 말을 겁니다'));
+    face(0); set('idle', '이제 직접 답해 보세요', '마이크를 누르면 ' + WHO + (job ? ' 질문합니다' : ' 말을 겁니다'));
   };
   async function pick(i, focus) {
     cur = i; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; }); if (focus) tabs[i].focus();
-    box.setAttribute('aria-labelledby', 'tab' + i); $('cName').textContent = D[i][0]; $('cUse').textContent = D[i][1]; audio(); fresh(); var id = run; if (cast.bg) { cast.bg(BG[i]).catch(function () { }); cast.who(WOMAN[i]).catch(function () { }); }
+    box.setAttribute('aria-labelledby', 'tab' + i); $('cName').textContent = D[i][0]; $('cUse').textContent = D[i][1]; ex.hidden = D[i][2].length < 2; audio(); fresh(); var id = run; if (cast.bg) { cast.bg(BG[i]).catch(function () { }); cast.who(WOMAN[i]).catch(function () { }); }
     set('talk', WHO + ' 말하고 있습니다', '마이크를 누르고 바로 답해 보세요'); await play('c', clip(0), D[i][2][0], id); if (id !== run) return;
     opened = true; set('idle', '이제 답해 보세요', '마이크를 누르고 말씀하세요');
   }
@@ -123,7 +125,7 @@
   set('idle', '직접 답해 보세요', '마이크를 누르면 ' + WHO + (job ? ' 질문합니다' : ' 말을 겁니다'));
 
   // 직업 마을에서 들어온 경우: 고른 직업을 바로 보여 준다
-  var jobN = +(location.search.match(/[?&]job=(\d)/) || [])[1]; if (jobN && D[jobN]) { cur = jobN; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === cur); t.tabIndex = n === cur ? 0 : -1; }); box.setAttribute('aria-labelledby', 'tab' + cur); $('cName').textContent = D[cur][0]; $('cUse').textContent = D[cur][1]; say(NC, D[cur][2][0]); cast.ready.then(function () { cast.bg(BG[cur]); cast.who(WOMAN[cur]); }).catch(function () { }); }
+  var jobN = +(location.search.match(/[?&]job=(\d+)/) || [])[1]; if (jobN && D[jobN]) { cur = jobN; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === cur); t.tabIndex = n === cur ? 0 : -1; }); box.setAttribute('aria-labelledby', 'tab' + cur); $('cName').textContent = D[cur][0]; $('cUse').textContent = D[cur][1]; ex.hidden = D[cur][2].length < 2; say(NC, D[cur][2][0]); cast.ready.then(function () { cast.bg(BG[cur]); cast.who(WOMAN[cur]); }).catch(function () { }); }
 
   // 훈련 화면 예시: 호텔 프런트
   var duo = $('duo'), scr = $('scrA'); if (!duo) return;
@@ -134,9 +136,9 @@
     [14.4, 0, 1, '직원', '아이가 아픈데 이동부터 말씀드렸네요. 우선 라운지로 모시고 체온계를 가져오겠습니다.', 62, 5, [90, 88, 84, 86]],
     [20.6, 1, 0, 'AI 고객', '그럼 아이부터 눕힐 수 있게 해 주세요.', 38, 2.8, [94, 90, 86, 92]]], n = -1;
   function step(i) {
-    if (i === n) return; n = i; var s = S[i], c = $('duoCap'); var me = s[3] === NS; d2.c.set(s[1]); d2.s.set(s[2]); d2[me ? 's' : 'c'].say(s[6]); d2[me ? 'c' : 's'].say(0); c.className = 'cap ' + (me ? 'me' : ''); c.firstElementChild.textContent = s[3]; c.lastElementChild.textContent = s[4];
+    if (i === n) return; n = i; var s = S[i], c = $('duoCap'); var me = s[3] === NS; d2.c.set(s[1]); d2.s.set(s[2]); d2[me ? 's' : 'c'].say(s[6]); d2[me ? 'c' : 's'].say(0); c.className = 'cap ' + (me ? 'me' : ''); c.firstElementChild.textContent = s[3]; c.lastElementChild.textContent = s[4]; var f = duo.parentNode.querySelector('.cand'); if (f) f.classList.toggle('talk', me);
     [].forEach.call(scr.querySelectorAll('.bars i'), function (b, k) { b.style.setProperty('--v', s[7][k] / 100); b.previousElementSibling.lastElementChild.textContent = s[7][k]; }); scr.querySelector('.ang b').textContent = s[5]; scr.querySelector('.ang i').style.setProperty('--v', s[5] / 100);
   }
-  var d2 = new BizCast(duo, { cast: X.cast, w: X.duoW === undefined ? 1 : X.duoW, bg: X.duoBg || 'bg-hotel', lost: function () { duo.parentNode.classList.add('nogl'); }, layout: function (W, H) { var h = Math.min(H * .84, W * .72); return { bg: [.5, .5], c: [.27, h], s: [.75, h] }; }, tick: function (dt, t) { t %= 25; for (var i = S.length - 1; t < S[i][0];) i--; step(i); } });
+  var d2 = new BizCast(duo, { cast: X.cast, w: X.duoW === undefined ? 1 : X.duoW, bg: X.duoBg || 'bg-hotel', lost: function () { duo.parentNode.classList.add('nogl'); }, layout: function (W, H) { var h = Math.min(H * .84, W * .72); return { bg: [.5, .5], c: [.27, h], s: X.photo ? null : [.75, h] }; }, tick: function (dt, t) { t %= 25; for (var i = S.length - 1; t < S[i][0];) i--; step(i); } });
   d2.ready.then(function () { if (!d2.playing) { step(3); d2.draw(); } }).catch(function () { duo.parentNode.classList.add('nogl'); step(1); });
 })();

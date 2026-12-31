@@ -84,10 +84,12 @@
     return new Float32Array([f.l || LASH[i], f.open, 0, 0].concat(xs(e[0], o), xs(e[2], o), eight(e[0], o), eight(e[1], o), eight(e[2], o), eight(e[3], o), xs(m[0], o), [0, 0], eight(m[0], o), eight(m[1] || m[0], o)));
   });
   var VS = 'attribute vec2 p;uniform vec4 box;varying vec2 v;void main(){v=vec2(p.x,1.-p.y);gl_Position=vec4(box.xy+p*box.zw,0.,1.);}';
-  var FS = 'precision highp float;varying vec2 v;uniform sampler2D a,b;uniform float mode,one,pk,mixv,blink,open,ang,nod,lean,breath,alpha;uniform vec2 sz,piv,gz;uniform vec4 ex;uniform vec4 fa[15],fb[15];vec3 ink;float cov;vec3 gap;' +
+  var FS = 'precision highp float;varying vec2 v;uniform sampler2D a,b;uniform float mode,one,pk,mixv,blink,open,ang,nod,lean,breath,alpha;uniform vec2 sz,piv,gz;uniform vec4 ex;uniform vec4 fa[15],fb[15];vec3 ink;float cov,lid,lsh,lash;vec2 lp;vec3 gap;' +
     'float crv(float s,vec4 a,vec4 b){s*=7.;float r=mix(a.x,a.y,clamp(s,0.,1.));r=mix(r,a.z,clamp(s-1.,0.,1.));r=mix(r,a.w,clamp(s-2.,0.,1.));r=mix(r,b.x,clamp(s-3.,0.,1.));r=mix(r,b.y,clamp(s-4.,0.,1.));r=mix(r,b.z,clamp(s-5.,0.,1.));return mix(r,b.w,clamp(s-6.,0.,1.));}' +
-    // 눈: 윗눈꺼풀이 속눈썹을 끌고 내려온다
-    'void eye(float l,inout vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.||blink<.01)return;float T=crv(s,t,u),g=l*min(1.,blink*4.),q=(crv(s,c,d)-T)*blink,y=p.y-T,h=5.+l*1.6,e=l+1.5;if(y>-h&&y<q){if(y>q-e)p.y=T+y-q+g;else p.y=T-h+(y+h)*(h-1.5)/(h+q-e);}}' +
+    // 눈: 눈두덩 피부색으로 눈꺼풀을 새로 그려 내리고, 끝에 속눈썹 선을 부드럽게 얹는다
+    'void eye(float l,vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<=0.||s>=1.||blink<.01)return;float T=crv(s,t,u),B=crv(s,c,d),w=pow(4.*s*(1.-s),.55),q=(B-T+1.6)*blink,y=p.y-T,h=l+3.5;if(y<-h-3.||y>q+2.)return;' +
+    'float e=smoothstep(0.,.1,s)*smoothstep(1.,.9,s);lid=smoothstep(-h-3.,-h+3.,y)*(1.-smoothstep(q-.9,q+.5,y))*e*smoothstep(0.,.3,blink);lp=vec2(p.x,B+11.+4.*clamp((q-y)/(q+h),0.,1.));lsh=.95-.07*smoothstep(q-9.,q,y)-.09*exp(-pow((y+h*.4)/1.6,2.));' +
+    'float k=1.+1.1*w;lash=(1.-smoothstep(k*.45,k*.45+1.1,abs(y-q+k*.4)))*smoothstep(0.,.04,s)*smoothstep(1.,.96,s)*smoothstep(.05,.35,blink)*.88;}' +
     // 벌린 입 그림: 아랫입술과 턱이 올라와 다문다
     'void shut(inout vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),m=max(0.,crv(s,c,d)-T),q=m*open,y=p.y-T,R=30.;if(y>q&&y<m+R)p.y=T+m+(y-q)*R/(m+R-q);float e=1.-smoothstep(0.,1.3,abs(y-q));cov=e*.62*smoothstep(0.,3.,m)*(1.-open);ink=vec3(.3,.1,.08);}' +
     // 다문 입 그림: 입술선 사이를 벌린다
@@ -102,7 +104,7 @@
     'void life(inout vec2 p,vec4 F[15]){float l=(F[1].x+F[1].y)*.5,r=(F[1].z+F[1].w)*.5,yl=F[3].x,yr=F[7].x;vec2 m=vec2((l+r)*.5,(yl+yr)*.5);float D=max(70.,r-l);p-=ex.xy*dome(p,m+vec2(0.,12.),vec2(1.3,1.55)*D);' +
     'vec2 b=vec2(.5,.42)*D;p.y+=ex.z*(dome(p,vec2(l,yl-22.),b)+dome(p,vec2(r,yr-22.),b));vec2 k=vec2(.44,.42)*D;p.y+=ex.w*(dome(p,vec2(l-.06*D,yl+.66*D),k)+dome(p,vec2(r+.06*D,yr+.66*D),k));' +
     'gaze(p,F[1].x,F[1].y,F[2],F[3],F[4],F[5]);gaze(p,F[1].z,F[1].w,F[6],F[7],F[8],F[9]);}' +
-    'vec4 look(sampler2D x,vec4 F[15],vec2 p){cov=0.;ink=vec3(0.);life(p,F);eye(F[0].x,p,F[1].x,F[1].y,F[2],F[3],F[4],F[5]);eye(F[0].x,p,F[1].z,F[1].w,F[6],F[7],F[8],F[9]);if(F[0].y>.5)shut(p,F[10].x,F[10].y,F[11],F[12],F[13],F[14]);else if(one>.5)talk(p,F[10].x,F[10].y,F[11],F[12]);else part(p,F[10].x,F[10].y,F[11],F[12]);if(p.x<0.||p.y<0.||p.x>sz.x||p.y>sz.y)return vec4(0.);vec4 c=texture2D(x,p/sz);return vec4(mix(c.rgb,ink*c.a,cov),c.a);}' +
+    'vec4 look(sampler2D x,vec4 F[15],vec2 p){cov=lid=lash=0.;lsh=1.;lp=vec2(0.);ink=vec3(0.);life(p,F);eye(F[0].x,p,F[1].x,F[1].y,F[2],F[3],F[4],F[5]);eye(F[0].x,p,F[1].z,F[1].w,F[6],F[7],F[8],F[9]);if(F[0].y>.5)shut(p,F[10].x,F[10].y,F[11],F[12],F[13],F[14]);else if(one>.5)talk(p,F[10].x,F[10].y,F[11],F[12]);else part(p,F[10].x,F[10].y,F[11],F[12]);if(p.x<0.||p.y<0.||p.x>sz.x||p.y>sz.y)return vec4(0.);vec4 c=texture2D(x,p/sz);if(lid>0.){vec3 k=(texture2D(x,lp/sz).rgb*2.+texture2D(x,(lp+vec2(4.,0.))/sz).rgb+texture2D(x,(lp-vec2(4.,0.))/sz).rgb)*.25;c.rgb=mix(c.rgb,k*lsh,lid);}c.rgb=mix(c.rgb,vec3(.2,.11,.09),lash);return vec4(mix(c.rgb,ink*c.a,cov),c.a);}' +
     'vec2 rot(vec2 p,vec2 o,float r){p-=o;float c=cos(r),s=sin(r);return o+vec2(c*p.x+s*p.y,c*p.y-s*p.x);}' +
     'void main(){if(mode<.5){gl_FragColor=vec4(mix(texture2D(a,v).rgb,texture2D(b,v).rgb,mixv),1.);return;}' +
     'vec2 p=rot(v*sz,vec2(piv.x,sz.y),lean);p.y-=breath*(1.-p.y/sz.y);float w=1.-smoothstep(piv.y-75.,piv.y+55.,p.y);p=rot(p,piv,ang*w);p.y-=nod*w;' +

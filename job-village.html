@@ -21,28 +21,31 @@ body{font:600 19px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-ser
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:4px solid var(--deep);outline-offset:3px}
 #view,#v3,#mist,#room,#ui{position:fixed;inset:0;width:100%;height:100vh;height:100dvh}#view{display:block;opacity:0;transition:opacity .6s}.ready #view{opacity:1}
-#v3{opacity:0;touch-action:pan-y;cursor:grab;transition:opacity .6s}#v3:active{cursor:grabbing}.three #v3{opacity:1}.three #view{visibility:hidden}#mist{background:#FFFBF1;opacity:0;pointer-events:none}#ui{pointer-events:none}#ui>*{pointer-events:auto}
+#v3{opacity:0;touch-action:none;cursor:grab;transition:opacity .6s}#v3:active{cursor:grabbing}.three #v3{opacity:1}.three #view{visibility:hidden}.three.walk #view{visibility:visible;opacity:1;transition:none}.walk #v3{visibility:hidden}#mist{background:#FFFBF1;opacity:0;pointer-events:none}#ui{pointer-events:none}#ui>*{pointer-events:auto}
 #room{opacity:0;visibility:hidden}#rm{width:100%;height:100%;display:block}
 .nogl #ui{background:url(/images/village/town.webp) 50% 50%/contain no-repeat}
 .logo{position:absolute;left:28px;top:20px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}.logo img{border-radius:11px}
-.head{position:absolute;left:28px;bottom:32px;max-width:420px;transition:opacity .35s,transform .35s}.head h1{font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.2;letter-spacing:-.035em;font-weight:800}.head p{margin-top:10px;font-size:1.08rem}
+.head{position:absolute;left:0;right:0;top:20px;text-align:center;pointer-events:none!important;transition:opacity .35s,transform .35s}.head h1{font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.2;letter-spacing:-.035em;font-weight:800}.head p{margin-top:10px;font-size:1.08rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;font-size:1.08rem}.btn:hover{background:var(--deep)}.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#D9F3F1}.btn.m{background:var(--mint);color:var(--ink)}.btn.m:hover{background:#45CFCB}
-.head .btn{margin-top:18px}
 #jobs{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}#jobs button{position:absolute;left:0;top:0;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 100%));pointer-events:auto;min-height:46px;padding:0 18px;border-radius:14px;background:#fff;font-weight:800;white-space:nowrap;box-shadow:0 8px 24px rgba(8,70,72,.16)}
 #jobs button::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
 #jobs button:first-child{background:var(--mint);min-height:54px;font-size:1.15rem}#jobs button:first-child::after{border-top-color:var(--mint)}#jobs button:hover{background:#D9F3F1}#jobs button:first-child:hover{background:#45CFCB}
 #jobs .done{padding-right:46px}#jobs .done::before{content:"";position:absolute;right:12px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7 13.500l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .in .head,.in #jobs{opacity:0;visibility:hidden;transform:translateY(12px)}.in #jobs{transform:none}
 #home{position:absolute;right:28px;top:18px;opacity:0;visibility:hidden}.in .logo{background:#fff;border-radius:16px;padding:4px 16px 4px 4px;left:24px;top:16px}.in #home{opacity:1;visibility:visible}
-#done{position:absolute;left:6%;top:50%;transform:translateY(-50%);width:min(440px,86%);background:#fff;border-radius:26px;padding:30px 32px;box-shadow:0 20px 60px rgba(8,50,52,.22)}#done h2{font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.25;letter-spacing:-.03em;font-weight:800}#done p{margin:10px 0 20px}
-#modes{display:none;gap:10px}.crew #modes{display:grid}.crew #cta{display:none}#modes a{min-height:54px;padding:0 20px;border-radius:14px;background:#F4EBDD;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between}#modes a::after{content:"";width:9px;height:9px;border:solid var(--deep);border-width:3px 3px 0 0;transform:rotate(45deg)}#modes a:hover{background:var(--mint)}
+#done{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center;background:#fff;border-radius:26px;padding:22px 30px 26px;box-shadow:0 20px 60px rgba(8,50,52,.22)}#done h2{font-size:clamp(1.5rem,2.1vw,1.9rem);line-height:1.25;letter-spacing:-.03em;font-weight:800}#done p{margin:4px 0 16px}
+.modes{display:none;gap:10px}.ko .modes.k,.en .modes.e{display:flex}#lang{display:inline-flex;gap:4px;padding:4px;border-radius:16px;background:#E3F5F3;margin-bottom:14px}#lang button{min-height:46px;padding:0 22px;border-radius:12px;font-weight:800}#lang [aria-pressed=true]{background:var(--ink);color:#fff}.modes a{min-height:54px;padding:0 20px;border-radius:14px;background:#E3F5F3;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between;gap:14px}.modes a::after{content:"";width:9px;height:9px;border:solid var(--deep);border-width:3px 3px 0 0;transform:rotate(45deg)}.modes a:hover{background:var(--mint)}
 @media(max-width:860px),(max-aspect-ratio:6/5){
  .logo{left:16px;top:14px}#home{right:14px;top:10px;min-height:48px;padding:0 16px;font-size:1rem}
- .head{left:16px;right:16px;bottom:auto;top:72px;max-width:none}.head h1{font-size:1.75rem}.head p{font-size:1.02rem;margin-top:4px}.head .btn{display:none}
+ .head{left:16px;right:16px;top:72px}.head h1{font-size:1.75rem}.head p{font-size:1.02rem;margin-top:4px}
  #jobs{inset:auto 12px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}#jobs button{position:relative;transform:none;min-height:54px;padding:0 10px;font-size:1.02rem}#jobs button::after{display:none}#jobs button:first-child{grid-column:1/-1;font-size:1.12rem}#jobs button:last-child{grid-column:1/-1}
- #done{left:12px;right:12px;width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;padding:20px}#done p{margin:6px 0 14px}#modes{grid-template-columns:1fr 1fr;gap:8px}#modes a{font-size:1.02rem;padding:0 14px;min-height:50px}#modes a:last-child{grid-column:1/-1}#done .btn{width:100%}
+ #done{left:12px;right:12px;width:auto;max-width:none;bottom:max(12px,env(safe-area-inset-bottom));transform:none;padding:20px}#done p{margin:6px 0 14px}.ko .modes.k,.en .modes.e{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes a{font-size:1.02rem;padding:0 14px;min-height:50px}.modes a:last-child{grid-column:1/-1}#done .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#more{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);transition:opacity .3s}.in #more,.leave #more,.leave .head{opacity:0;visibility:hidden}
+#mist{background:#EAF8F6}
+#all{margin:auto;border:0;border-radius:28px;padding:30px;width:min(760px,calc(100% - 28px));max-height:86dvh;overflow:auto;color:inherit;background:#fff;box-shadow:0 30px 80px rgba(8,50,52,.35)}#all::backdrop{background:rgba(10,60,62,.45)}#all h2{font-size:1.7rem;letter-spacing:-.03em;font-weight:800}#all div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}#all div a{min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;background:#E3F5F3;font-weight:800;padding:8px}#all div a:hover{background:var(--mint)}
+@media(max-width:860px),(max-aspect-ratio:6/5){#more{left:12px;right:12px;width:auto;transform:none;min-height:50px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 262px)}#all{padding:22px 16px}#all div{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -50,15 +53,19 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <canvas id="view" role="img" aria-label="공항과 호텔, 카페, 병원, 면세점, 공공기관이 있는 작은 섬 마을"></canvas>
 <canvas id="v3" role="img" aria-label="비행기와 사람, 자동차가 움직이는 3D 직업 마을"></canvas>
 <div id="mist"></div>
-<div id="room"><canvas id="rm" role="img"></canvas><div id="done"><h2>면접관이<br>기다리고 있습니다</h2><p>연습할 면접을 고르고 말로 답해 보세요.</p><div id="modes" aria-label="면접 연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></div><a class="btn m" id="cta" href="/smalltalk">승무원 면접 시작하기</a></div></div>
+<div id="room"><canvas id="rm" role="img"></canvas><div id="done"><h2>면접관이 기다리고 있습니다</h2><p>연습할 면접을 고르고 말로 답해 보세요.</p><div id="lang" role="group" aria-label="면접 언어"><button type="button" data-l="en" aria-pressed="true">영어 면접</button><button type="button" data-l="ko" aria-pressed="false">한국어 면접</button></div>
+<div class="modes k" aria-label="한국어 면접 고르기"><a href="/interview-practice?type=interview">실무면접</a><a href="/interview-practice?type=executive">임원면접</a><a href="/video-practice?mode=domestic&amp;lang=ko">영상면접</a><a href="/discussion-practice-ko">토론면접</a><a href="/roleplay-practice-ko">롤플레이</a></div>
+<div class="modes e" aria-label="영어 면접 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></div></div></div>
 <div id="ui">
   <a class="logo" href="/career-education"><img src="/images/talkhearsal-mark.svg" alt="" width="44" height="44">면접톡</a>
   <nav id="jobs" aria-label="직업 고르기"></nav>
-  <div class="head"><h1>어떤 일을<br>해 보고 싶으세요?</h1><p>직업을 누르면 일터 안으로 들어갑니다.</p><button class="btn" id="follow" type="button">승무원 길 따라가기</button></div>
+  <div class="head"><h1>어떤 일을 해 보고 싶으세요?</h1><p>휠을 굴리거나 밀고 당기면 가까이 볼 수 있습니다. 직업을 누르면 면접이 시작됩니다.</p></div>
+  <button class="btn" id="more" type="button">더 많은 직업 보기</button>
   <button class="btn w" id="home" type="button">마을로 돌아가기</button>
 </div>
+<dialog id="all" aria-labelledby="all-t"><h2 id="all-t">면접을 볼 직업을 골라 주세요</h2><div><a href="/job-interview?job=0">항공사 승무원</a><a href="/job-interview?job=1">호텔 프런트</a><a href="/job-interview?job=2">면세점·의류 판매</a><a href="/job-interview?job=3">병원 코디네이터</a><a href="/job-interview?job=4">카페·외식 매니저</a><a href="/job-interview?job=5">공공기관 민원 담당</a><a href="/job-interview?job=6">은행 창구 상담</a><a href="/job-interview?job=7">고객센터 상담</a><a href="/job-interview?job=8">공항 지상직</a><a href="/job-interview?job=9">크루즈 승무원</a></div><form method="dialog"><button class="btn w" style="background:#E3F5F3">닫기</button></form></dialog>
 <script src="/js/voice-play.js?v=1"></script>
-<script src="/js/biz-cast.js?v=14"></script>
-<script src="/js/village.js?v=5"></script>
+<script src="/js/biz-cast.js?v=18"></script>
+<script src="/js/village.js?v=8"></script>
 </body>
 </html>

@@ -13,14 +13,14 @@
     if (i === cur) return; cur = i; var s = S[i];
     [[bubC, s[3]], [bubS, s[4]]].forEach(function (b) { if (b[1]) b[0].lastElementChild.textContent = b[1]; b[0].classList.toggle('on', !!b[1]); });
     meter.style.setProperty('--v', s[5] / 100); meter.querySelector('b').textContent = s[5];
-    cast.c.set(s[1]); cast.s.set(s[2]); cast[s[3] ? 'c' : 's'].say(s[6]); cast[s[3] ? 's' : 'c'].say(0);
+    cast.c.set(s[1]); cast.s.set(s[2]); cast[s[3] ? 'c' : 's'].say(s[6]); cast[s[3] ? 's' : 'c'].say(0); if (X.photo) hero.querySelector('.cand').classList.toggle('talk', !!s[4]);
   }
   function fallback() { hero.classList.remove('ready'); hero.classList.add('nogl'); scene(1); if (pause) pause.hidden = true; }
   cast = new BizCast(cv, {
     cast: X.cast, w: X.w, bg: X.bg || 'cafe', lost: fallback,
     layout: function (W, H) {
       var n = W < 860, h = n ? Math.min(H * .47, W * .72) : Math.min(H * .76, W * .44);
-      return { bg: [n ? X.bx || .3 : .5, .5], c: [n ? .22 : .53, h], s: [n ? .75 : .835, h] };
+      return { bg: [n ? X.bx || .3 : .5, .5], c: [n ? .24 : X.photo ? .55 : .53, h], s: X.photo ? null : [n ? .75 : .835, h] };
     },
     tick: function (dt, t) { t %= LOOP; var i = 0; for (var n = 0; n < S.length; n++) if (t >= S[n][0]) i = n; scene(i); }
   });

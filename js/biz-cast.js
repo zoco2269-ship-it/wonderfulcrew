@@ -84,7 +84,7 @@
     return new Float32Array([f.l || LASH[i], f.open, 0, 0].concat(xs(e[0], o), xs(e[2], o), eight(e[0], o), eight(e[1], o), eight(e[2], o), eight(e[3], o), xs(m[0], o), [0, 0], eight(m[0], o), eight(m[1] || m[0], o)));
   });
   var VS = 'attribute vec2 p;uniform vec4 box;varying vec2 v;void main(){v=vec2(p.x,1.-p.y);gl_Position=vec4(box.xy+p*box.zw,0.,1.);}';
-  var FS = 'precision highp float;varying vec2 v;uniform sampler2D a,b;uniform float mode,one,pk,mixv,blink,open,ang,nod,lean,breath,alpha;uniform vec2 sz,piv;uniform vec4 fa[15],fb[15];vec3 ink;float cov;vec3 gap;' +
+  var FS = 'precision highp float;varying vec2 v;uniform sampler2D a,b;uniform float mode,one,pk,mixv,blink,open,ang,nod,lean,breath,alpha;uniform vec2 sz,piv,gz;uniform vec4 ex;uniform vec4 fa[15],fb[15];vec3 ink;float cov;vec3 gap;' +
     'float crv(float s,vec4 a,vec4 b){s*=7.;float r=mix(a.x,a.y,clamp(s,0.,1.));r=mix(r,a.z,clamp(s-1.,0.,1.));r=mix(r,a.w,clamp(s-2.,0.,1.));r=mix(r,b.x,clamp(s-3.,0.,1.));r=mix(r,b.y,clamp(s-4.,0.,1.));r=mix(r,b.z,clamp(s-5.,0.,1.));return mix(r,b.w,clamp(s-6.,0.,1.));}' +
     // 눈: 윗눈꺼풀이 속눈썹을 끌고 내려온다
     'void eye(float l,inout vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.||blink<.01)return;float T=crv(s,t,u),g=l*min(1.,blink*4.),q=(crv(s,c,d)-T)*blink,y=p.y-T,h=5.+l*1.6,e=l+1.5;if(y>-h&&y<q){if(y>q-e)p.y=T+y-q+g;else p.y=T-h+(y+h)*(h-1.5)/(h+q-e);}}' +
@@ -96,10 +96,16 @@
     'void talk(inout vec2 p,float x0,float x1,vec4 t,vec4 u){float c0=(x0+x1)*.5,hw=(x1-x0)*.5,Y=crv(.5,t,u);vec2 d=vec2((p.x-c0)/(hw*1.9),(p.y-Y)/46.);float g=max(0.,1.-dot(d,d));p.x=c0+(p.x-c0)*(1.+pk*g*g);' +
     'float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),q=open*17.*pow(4.*s*(1.-s),.75),y=p.y-T;if(y<=0.||y>95.)return;if(y<q){gap=vec3(s,y,smoothstep(0.,1.2,y)*smoothstep(0.,1.4,q-y));p.y=T+(y<q*.5?0.:.6);return;}' +
     'float a1=20.+q,a2=57.+q*.4;p.y=T+(y<a1?y-q:y<a2?20.+(y-a1)*37./(a2-a1):57.+(y-a2)*38./(95.-a2));}' +
-    'vec4 look(sampler2D x,vec4 F[15],vec2 p){cov=0.;ink=vec3(0.);eye(F[0].x,p,F[1].x,F[1].y,F[2],F[3],F[4],F[5]);eye(F[0].x,p,F[1].z,F[1].w,F[6],F[7],F[8],F[9]);if(F[0].y>.5)shut(p,F[10].x,F[10].y,F[11],F[12],F[13],F[14]);else if(one>.5)talk(p,F[10].x,F[10].y,F[11],F[12]);else part(p,F[10].x,F[10].y,F[11],F[12]);if(p.x<0.||p.y<0.||p.x>sz.x||p.y>sz.y)return vec4(0.);vec4 c=texture2D(x,p/sz);return vec4(mix(c.rgb,ink*c.a,cov),c.a);}' +
+    // 얼굴 전체의 표정: 고개를 돌리면 가운데(코·눈)가 가장자리보다 더 움직이고, 눈썹·볼·눈동자가 말을 따라간다
+    'float dome(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;float q=max(0.,1.-dot(d,d));return q*q;}' +
+    'void gaze(inout vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<=0.||s>=1.)return;float T=crv(s,t,u),B=crv(s,c,d),h=(p.y-T)/max(1.,B-T);if(h<=0.||h>=1.)return;float w=sin(s*3.1416)*pow(4.*h*(1.-h),.4);p-=gz*w;}' +
+    'void life(inout vec2 p,vec4 F[15]){float l=(F[1].x+F[1].y)*.5,r=(F[1].z+F[1].w)*.5,yl=F[3].x,yr=F[7].x;vec2 m=vec2((l+r)*.5,(yl+yr)*.5);float D=max(70.,r-l);p-=ex.xy*dome(p,m+vec2(0.,12.),vec2(1.3,1.55)*D);' +
+    'vec2 b=vec2(.5,.42)*D;p.y+=ex.z*(dome(p,vec2(l,yl-22.),b)+dome(p,vec2(r,yr-22.),b));vec2 k=vec2(.44,.42)*D;p.y+=ex.w*(dome(p,vec2(l-.06*D,yl+.66*D),k)+dome(p,vec2(r+.06*D,yr+.66*D),k));' +
+    'gaze(p,F[1].x,F[1].y,F[2],F[3],F[4],F[5]);gaze(p,F[1].z,F[1].w,F[6],F[7],F[8],F[9]);}' +
+    'vec4 look(sampler2D x,vec4 F[15],vec2 p){cov=0.;ink=vec3(0.);life(p,F);eye(F[0].x,p,F[1].x,F[1].y,F[2],F[3],F[4],F[5]);eye(F[0].x,p,F[1].z,F[1].w,F[6],F[7],F[8],F[9]);if(F[0].y>.5)shut(p,F[10].x,F[10].y,F[11],F[12],F[13],F[14]);else if(one>.5)talk(p,F[10].x,F[10].y,F[11],F[12]);else part(p,F[10].x,F[10].y,F[11],F[12]);if(p.x<0.||p.y<0.||p.x>sz.x||p.y>sz.y)return vec4(0.);vec4 c=texture2D(x,p/sz);return vec4(mix(c.rgb,ink*c.a,cov),c.a);}' +
     'vec2 rot(vec2 p,vec2 o,float r){p-=o;float c=cos(r),s=sin(r);return o+vec2(c*p.x+s*p.y,c*p.y-s*p.x);}' +
     'void main(){if(mode<.5){gl_FragColor=vec4(mix(texture2D(a,v).rgb,texture2D(b,v).rgb,mixv),1.);return;}' +
-    'vec2 p=rot(v*sz,vec2(piv.x,sz.y),lean);p.y-=breath*(1.-p.y/sz.y);float w=1.-smoothstep(piv.y-55.,piv.y+45.,p.y);p=rot(p,piv,ang*w);p.y-=nod*w;' +
+    'vec2 p=rot(v*sz,vec2(piv.x,sz.y),lean);p.y-=breath*(1.-p.y/sz.y);float w=1.-smoothstep(piv.y-75.,piv.y+55.,p.y);p=rot(p,piv,ang*w);p.y-=nod*w;' +
     'gap=vec3(0.);vec4 c=look(a,fa,p);if(one>.5){if(gap.z>0.){float s=.5+(gap.x-.5)*.86,T=crv(s,fb[11],fb[12]),m=crv(s,fb[13],fb[14])-T;vec3 i=texture2D(b,vec2(mix(fb[10].x,fb[10].y,s),T+1.5+min(gap.y,max(0.,m-3.5)))/sz).rgb;c.rgb=mix(c.rgb,i*(.72+.28*smoothstep(0.,5.,gap.y)),gap.z);}}else if(mixv>.004)c=mix(c,look(b,fb,p),mixv);gl_FragColor=c*alpha;}';
 
   function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp' + (/^(bg-|cafe|recruiter)/.test(n) ? '?v=3' : ''); })); }
@@ -108,6 +114,7 @@
   // 배우 한 명. pose 0/1 = 고객(화남/만족) 또는 직원(듣기/말하기)
   function Actor(who) {
     this.p = who.p; this.sz = who.sz; this.piv = who.piv; this.t = who.t; this.one = !!who.one; this.still = !!who.still; this.pk = this.pw = this.pt = 0;
+    this.f = [0, 0, 0, 0, 0, 0]; this.ft = [0, 0, 0, 0, 0, 0]; this.br = this.gt = this.loud = 0;
     this.pose = 0; this.mix = 0; this.open = 0; this.level = null; this.left = 0; this.syl = 0; this.want = 0; this.next = rnd(1.5, 3); this.bl = -1;
     this.a = this.at = this.av = this.n = this.nt = this.nv = this.l = 0; this.beat = 0; this.show = this.showT = 1;
   }
@@ -124,14 +131,22 @@
     if ((this.pt -= dt) <= 0) { this.pt = rnd(.16, .34); this.pw = talk && this.one ? rnd(-.03, .2) : 0; } if (!talk) this.pw = 0; this.pk += (this.pw - this.pk) * Math.min(1, dt * 10);
     // 고개: 말할 때는 강조하듯, 들을 때는 천천히. 스프링으로 부드럽게
     this.beat -= dt;
-    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; if (this.still) this.at = this.nt = 0; }
+    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; if (this.still) { this.at *= .62; this.nt *= .7; }
+      // 고개를 좌우·위아래로 아주 조금 돌린다. 말할 때는 더 자주
+      this.ft[0] = talk ? rnd(-5, 5) : rnd(-2, 2); this.ft[1] = talk ? rnd(-3, 2.5) : rnd(-1, 1.5); }
     var k = talk ? 38 : 16, c = 2 * Math.sqrt(k);
     this.av += ((this.at - this.a) * k - this.av * c) * dt; this.a += this.av * dt;
     this.nv += ((this.nt - this.n) * k - this.nv * c) * dt; this.n += this.nv * dt;
-    this.l += ((talk && !this.still ? .011 : 0) - this.l) * Math.min(1, dt * 2.5);
-    if (this.bl >= 0) { this.bl += dt; if (this.bl > .2) { this.bl = -1; this.next = rnd(2.2, 4.8); } } else if ((this.next -= dt) <= 0) this.bl = 0;
+    this.l += ((talk ? this.still ? .005 : .011 : 0) - this.l) * Math.min(1, dt * 2.5);
+    // 힘주어 말하는 순간 눈썹이 올라가고, 웃는 볼은 입을 따라 움직인다. 눈동자는 가끔 살짝 움직였다 돌아온다
+    this.loud += (this.open - this.loud) * Math.min(1, dt * 3);
+    if ((this.br -= dt) <= 0) { this.br = talk ? rnd(.35, .9) : rnd(1.6, 3.2); this.ft[2] = talk ? (Math.random() < .55 ? rnd(2.5, 5.5) : rnd(-.6, 1)) : (Math.random() < .3 ? 2.5 : 0); }
+    this.ft[3] = talk ? 1.2 + this.loud * 3.6 : 1.4 + Math.sin(t * .7) * .8;
+    if ((this.gt -= dt) <= 0) { var away = Math.random() < .35; this.gt = away ? rnd(.3, .6) : rnd(.9, 2.2); this.ft[4] = away ? rnd(-2.6, 2.6) : 0; this.ft[5] = away ? rnd(-1, .8) : 0; }
+    for (var i = 0; i < 6; i++) this.f[i] += (this.ft[i] - this.f[i]) * Math.min(1, dt * [4, 4, 8, 6, 26, 26][i]);
+    if (this.bl >= 0) { this.bl += dt; if (this.bl > .2) { this.bl = -1; this.next = Math.random() < .15 ? .12 : rnd(1.6, 4.2); } } else if ((this.next -= dt) <= 0) this.bl = 0;
     this.blink = this.bl < 0 ? 0 : Math.sin(Math.min(1, this.bl / .2) * Math.PI); this.blink = Math.min(1, this.blink * 1.35);
-    this.breath = this.still ? 0 : Math.sin(t * 1.5 + this.sz[0]) * 1.6;
+    this.breath = Math.sin(t * 1.5 + this.sz[0]) * 1.8;
   };
 
   var fr = 0; function fresh() { if (fr) return; fr = 1; var s = document.body.style; s.opacity = '.999'; requestAnimationFrame(function () { requestAnimationFrame(function () { s.opacity = ''; fr = 0; }); }); }
@@ -147,7 +162,7 @@
     function init() {
       P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P);
       if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error('link'); gl.useProgram(P);
-      'box a b mode fa fb mixv blink open ang nod lean breath alpha sz piv one pk'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
+      'box a b mode fa fb mixv blink open ang nod lean breath alpha sz piv one pk ex gz'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
       var l = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.uniform1i(U.a, 0); gl.uniform1i(U.b, 1);
@@ -165,7 +180,7 @@
     function actor(o, pos, tx) {
       if (!pos || o.show < .01) return; var h = pos[1], w = h * o.sz[0] / 864, e = 1 - Math.pow(1 - o.show, 3);
       box(W * pos[0] - w * o.piv[0] / o.sz[0] + (1 - e) * W * .12, H - h + 8, w, h);
-      gl.uniform1f(U.mode, 1); gl.uniform4fv(U.fa, poses[o.p[0]]); gl.uniform4fv(U.fb, poses[o.p[1]]); gl.uniform1f(U.mixv, o.mix); gl.uniform1f(U.one, o.one ? 1 : 0); gl.uniform1f(U.pk, o.pk); gl.uniform1f(U.blink, o.blink || 0); gl.uniform1f(U.open, o.open); gl.uniform1f(U.ang, o.a); gl.uniform1f(U.nod, o.n);
+      gl.uniform1f(U.mode, 1); gl.uniform4fv(U.fa, poses[o.p[0]]); gl.uniform4fv(U.fb, poses[o.p[1]]); gl.uniform1f(U.mixv, o.mix); gl.uniform1f(U.one, o.one ? 1 : 0); gl.uniform1f(U.pk, o.pk); gl.uniform4f(U.ex, o.f[0], o.f[1], o.f[2], o.f[3]); gl.uniform2f(U.gz, o.f[4], o.f[5]); gl.uniform1f(U.blink, o.blink || 0); gl.uniform1f(U.open, o.open); gl.uniform1f(U.ang, o.a); gl.uniform1f(U.nod, o.n);
       gl.uniform1f(U.lean, o === self.c ? o.l : -o.l); gl.uniform1f(U.breath, o.breath || 0); gl.uniform1f(U.alpha, e); gl.uniform2f(U.sz, o.sz[0], o.sz[1]); gl.uniform2f(U.piv, o.piv[0], o.piv[1]); quad(tx[0], tx[1]);
     }
     function draw() {

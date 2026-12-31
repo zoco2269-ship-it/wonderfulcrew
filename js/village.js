@@ -3,7 +3,7 @@
   var $ = function (i) { return document.getElementById(i); }, cv = $('view'), track = $('track'), body = document.body, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var A = '/images/village/', W0 = 1536, H0 = 864;
   // z: 다가갈 곳(그림 px), K: 얼마나 가까이, d: 통로를 걸어가는 거리
-  var CREW = [{ n: 'town', z: [1010, 395], K: 3.4, len: 1.7 }, { n: 'apron', z: [585, 405], K: 4, len: 1.3 }, { n: 'door', z: [768, 335], K: 3.6, len: 1.3 }, { n: 'cabin', z: [768, 325], K: 1.9, d: .05, len: 2.2 }];
+  var CREW = [{ n: 'town', z: [1010, 395], K: 3.4, len: 1.7 }, { n: 'apron', z: [585, 405], K: 4, len: 1.3 }, { n: 'door', z: [768, 335], K: 3.6, len: 1.3 }, { n: 'cabin', z: [768, 325], K: 1.9, d: .05, len: 1.5 }];
   var JOB = [
     { id: 'crew', name: '항공사 승무원', at: [1010, 205], path: CREW, cast: 'crew', bg: 'bg-openday', go: '/smalltalk', cta: '승무원 면접 시작하기' },
     { id: 'job1', name: '호텔 프런트', at: [370, 235], z: [440, 395], bg: 'bg-hotel', tab: 1 },
@@ -12,12 +12,12 @@
     { id: 'job4', name: '카페 매니저', at: [600, 445], z: [590, 575], bg: 'cafe', tab: 4 },
     { id: 'job5', name: '공공기관 민원', at: [748, 112], z: [752, 205], bg: 'bg-public', tab: 5 }];
   JOB.forEach(function (j) { if (!j.path) { j.path = [{ n: 'town', z: j.z, K: 5.5, len: 1.7 }]; j.cast = 'job'; j.go = '/career-education?job=' + j.tab + '#case'; j.cta = j.name + ' 면접 해 보기'; } });
-  var OV = .34, ROOM = .7, job = JOB[0], p = 0, W = 1, H = 1, D = 1, tex = {}, gl, U = {}, need = true, v3 = null, t0 = performance.now(), mist = $('mist'), room = null, roomJob = null, pax = null, auto = 0, mx = 0, my = 0, sx = 0, sy = 0;
+  var OV = .34, ROOM = .7, job = JOB[0], p = 0, W = 1, H = 1, D = 1, tex = {}, gl, U = {}, need = true, v3 = null, t0 = performance.now(), mist = $('mist'), room = null, roomJob = null, auto = 0, mx = 0, my = 0, sx = 0, sy = 0;
 
   // ── 이름표
   var nav = $('jobs'); JOB.forEach(function (j) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = j.name; b.dataset.id = j.id; var done = 0; try { done = localStorage.getItem('wc_village_' + j.id); } catch (e) { }
-    if (done) { b.classList.add('done'); b.setAttribute('aria-label', j.name + ', 면접 연습을 마쳤습니다'); } b.onclick = function () { choose(j); travel(j === JOB[0] ? 'pax' : 'end'); }; j.b = b; nav.appendChild(b);
+    if (done) { b.classList.add('done'); b.setAttribute('aria-label', j.name + ', 면접 연습을 마쳤습니다'); } b.onclick = function () { choose(j); travel('end'); }; j.b = b; nav.appendChild(b);
   });
 
   // ── 시간표
@@ -73,42 +73,29 @@
     room = new BizCast(c, { cast: job.cast, bg: job.bg, scroll: 'live', layout: function (W, H) { var n = W < 760; return { bg: [n ? .35 : .5, .5], c: [n ? .5 : .66, n ? Math.min(H * .66, W * 1.35) : Math.min(H * .84, W * .7)], s: null }; } });
     room.s.show = room.s.showT = 0; room.ready.catch(function () { $('room').classList.add('nogl'); });
   }
-  // ── 승객 한 명 응대
-  function openPax() { if (pax) return; pax = new BizCast($('px'), { cast: 'biz', bg: 'bg-airline', scroll: 'live', layout: function (W, H) { return { bg: [.4, .5], c: [.46, Math.min(H * .98, W * 1.05)], s: null }; } }); pax.s.show = pax.s.showT = 0; pax.ready.catch(function () { }); }
-  function say(text, clip, mood) {
-    $('paxSay').textContent = text; if (!pax) return; pax.c.set(mood); var sec = text.length * .13;
-    if (!clip) return; if (!window.VoicePlay) return pax.c.say(sec);
-    VoicePlay.play(clip, function (lv) { pax.c.level = function () { var s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; }).then(function () { pax.c.level = null; }, function () { pax.c.level = null; pax.c.say(sec); });
-  }
-  $('ansA').onclick = function () { VoicePlay.unlock(); say('네, 사실 비행기가 무서워서요. 밖이 안 보이면 숨이 막혀요. 그렇게 물어봐 주셔서 고맙습니다.', '/audio/village/ok.mp3', 1); $('pax').classList.add('ok'); $('next').focus({ preventScroll: true }); };
-  $('ansB').onclick = function () { VoicePlay.unlock(); say('그 말만 하면 끝인가요? 저는 밖이 안 보이면 숨이 막힌다고요!', '/audio/village/no.mp3', 0); $('ansB').hidden = true; };
-  $('next').onclick = function () { travel('end'); };
-
   // ── 움직임: 스크롤이 곧 카메라. 버튼은 스크롤을 대신 해 준다
-  function paxAt() { var g = CREW[3]; return g.s + g.len * .5; }
   function travel(to) {
-    if (window.VoicePlay) VoicePlay.unlock(); cancelAnimationFrame(auto); var end = to === 'pax' ? paxAt() : to === 'end' ? job.end : 0, from = scrollY / innerHeight, dist = Math.abs(end - from), ms = to === 'home' ? 1400 : dist * 1500, t0 = 0;
-    if (still) { scrollTo(0, end * innerHeight); return arrive(to); }
-    function f(t) { t0 = t0 || t; var x = Math.min(1, (t - t0) / ms), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; scrollTo(0, (from + (end - from) * e) * innerHeight); if (x < 1) auto = requestAnimationFrame(f); else arrive(to); } auto = requestAnimationFrame(f);
+    if (window.VoicePlay) VoicePlay.unlock(); cancelAnimationFrame(auto); var end = to === 'end' ? job.end : 0, from = scrollY / innerHeight, dist = Math.abs(end - from), ms = to === 'home' ? 1400 : Math.min(5600, dist * 1500), t0 = 0;
+    if (still) { scrollTo(0, end * innerHeight); return; }
+    function f(t) { t0 = t0 || t; var x = Math.min(1, (t - t0) / ms), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; scrollTo(0, (from + (end - from) * e) * innerHeight); if (x < 1) auto = requestAnimationFrame(f); } auto = requestAnimationFrame(f);
   }
-  function arrive(to) { if (to === 'pax') say('저기요, 창가 자리로 예약했는데 왜 통로 자리예요?', '/audio/biz/4-0.mp3?v=3', 0); }
   ['wheel', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, function (x) { if (e !== 'keydown' || /Arrow|Page|Home|End|^ $/.test(x.key)) cancelAnimationFrame(auto); }, { passive: true }); });
-  $('follow').onclick = function () { choose(JOB[0]); travel('pax'); };
+  $('follow').onclick = function () { choose(JOB[0]); travel('end'); };
   $('home').onclick = function () { travel('home'); };
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !still) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   function size() { var r = cv.getBoundingClientRect(); W = r.width; H = r.height; D = Math.min(devicePixelRatio || 1, 1.75); cv.width = Math.round(W * D); cv.height = Math.round(H * D); gl.viewport(0, 0, cv.width, cv.height); if (v3) v3.size(W, H, Math.min(D, 1.3)); need = true; }
-  function loop() {
-    requestAnimationFrame(loop); if (document.hidden) return; var q = scrollY / innerHeight;
-    p += (q - p) * .18; if (Math.abs(q - p) < .0005) p = q; else need = true; sx += (mx - sx) * .06; sy += (my - sy) * .06; if (Math.abs(mx - sx) + Math.abs(my - sy) > .002 && p < job.path[0].e) need = true;
+  var last = 0;
+  function loop(now) {
+    requestAnimationFrame(loop); if (document.hidden) return; var q = scrollY / innerHeight, dt = Math.min(250, (now || 0) - last); last = now || 0;
+    p += (q - p) * (1 - Math.exp(-dt / 84)); if (Math.abs(q - p) < .0005) p = q; else need = true; sx += (mx - sx) * .06; sy += (my - sy) * .06; if (Math.abs(mx - sx) + Math.abs(my - sy) > .002 && p < job.path[0].e) need = true;
     if (v3 && !still && !(roomJob === job && roomFade() > .99)) need = true;
     if (!need) return; need = false;
     var r = roomFade(), far = p > .25; body.classList.toggle('in', far); body.classList.toggle('end', r > .85);
     if (p > .15 && !v3) job.path.forEach(function (g) { load(g.n); }); if (p > job.rs - .9) openRoom();
-    var c3 = job === JOB[0] && CREW[3], t = c3 ? (p - c3.s) / c3.len : -1, show = t > .34 && t < .72; if (job === JOB[0] && p > CREW[2].s) openPax(); $('pax').classList.toggle('on', show); $('pax').inert = !show;
     $('room').style.opacity = roomJob === job ? r : 0; $('room').style.visibility = r > .01 && roomJob === job ? 'visible' : 'hidden'; $('done').inert = r < .85; nav.inert = far; draw();
   }
   function roomFade() { return ss(job.rs + .2, job.rs + ROOM - .12, p); }
-  choose(JOB[0]); $('pax').inert = true;
+  choose(JOB[0]);
   if (!start()) { body.classList.add('nogl'); JOB.forEach(function (j) { j.b.onclick = function () { location.href = j.go; }; }); $('follow').onclick = JOB[0].b.onclick; return; }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0);
   // 3D 마을을 먼저 준비하고, 안 되는 기기에서는 그림 마을을 보여 준다

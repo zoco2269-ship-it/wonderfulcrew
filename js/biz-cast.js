@@ -108,7 +108,7 @@
     'vec2 p=rot(v*sz,vec2(piv.x,sz.y),lean);p.y-=breath*(1.-p.y/sz.y);float w=1.-smoothstep(piv.y-75.,piv.y+55.,p.y);p=rot(p,piv,ang*w);p.y-=nod*w;' +
     'gap=vec3(0.);vec4 c=look(a,fa,p);if(one>.5){if(gap.z>0.){float s=.5+(gap.x-.5)*.86,T=crv(s,fb[11],fb[12]),m=crv(s,fb[13],fb[14])-T;vec3 i=texture2D(b,vec2(mix(fb[10].x,fb[10].y,s),T+1.5+min(gap.y,max(0.,m-3.5)))/sz).rgb;c.rgb=mix(c.rgb,i*(.72+.28*smoothstep(0.,5.,gap.y)),gap.z);}}else if(mixv>.004)c=mix(c,look(b,fb,p),mixv);gl_FragColor=c*alpha;}';
 
-  function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp' + (/^(bg-|cafe|recruiter)/.test(n) ? '?v=4' : ''); })); }
+  function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp' + (/^(bg-|cafe|recruiter)/.test(n) ? '?v=5' : ''); })); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   // 배우 한 명. pose 0/1 = 고객(화남/만족) 또는 직원(듣기/말하기)

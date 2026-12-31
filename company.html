@@ -21,7 +21,7 @@
 {"@context":"https://schema.org","@type":"Organization","name":"원더풀크루","alternateName":"WonderfulCrew","brand":{"@type":"Brand","name":"응대톡","alternateName":"ServiceTalk","logo":"https://www.wonderfulcrew.com/images/talkhearsal-512.png"},"url":"https://www.wonderfulcrew.com","logo":"https://www.wonderfulcrew.com/images/icon-512.png","email":"wonderfulcrew1@gmail.com","description":"기업 맞춤 서비스 교육을 AI 실전 훈련으로 제작하는 기업"}
 </script>
 <style>
-:root{color-scheme:light;--mint:#1FBBB8;--deep:#0A6E71;--ink:#0C2F30;--sub:#2B4849;--line:#E3D9C8;--pale:#F8F2E8;--soft:#EFE3CF;--coral:#F2654F}
+:root{color-scheme:light;--mint:#1FBBB8;--deep:#0A6E71;--ink:#0C2F30;--sub:#2B4849;--line:#CFE3E1;--pale:#EEF8F7;--coral:#F2654F}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{font:20px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
@@ -39,7 +39,7 @@ nav{display:flex;gap:34px;font-weight:600;font-size:1.12rem}nav a:hover{color:va
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-family:inherit;font-size:1.08rem;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--deep)}.bar .btn{min-height:46px;padding:0 20px;font-size:1rem;border-radius:12px}
 .btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:var(--pale)}
-.hero{position:relative;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:600px;max-height:940px;background:#E4D3B7 url(/images/biz3d/cafe.webp?v=4) 50% 50%/cover;overflow:hidden}
+.hero{position:relative;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:600px;max-height:940px;background:#46B9B2 url(/images/biz3d/cafe.webp?v=5) 50% 50%/cover;overflow:hidden}
 #stage{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.ready #stage{opacity:1}
 .nogl::after{content:"";position:absolute;inset:0;background:url(/images/biz3d/customer-upset.webp) 56% 100%/auto 74% no-repeat,url(/images/biz3d/staff-speak.webp) 98% 100%/auto 74% no-repeat}
 .copy{position:absolute;z-index:2;left:max(32px,calc((100% - 1240px)/2 + 32px));top:50%;transform:translateY(-54%);width:min(40%,520px)}
@@ -55,7 +55,7 @@ nav{display:flex;gap:34px;font-weight:600;font-size:1.12rem}nav a:hover{color:va
 #meter i{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
 #meter i::before{content:"";display:block;height:100%;background:var(--coral);transform-origin:0 0;transform:scaleX(var(--v));transition:transform 1.2s}
 #pause{position:absolute;z-index:3;right:max(32px,calc((100% - 1240px)/2 + 32px));bottom:24px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:rgba(255,255,255,.88);font-weight:600;font-size:1rem;cursor:pointer}
-.first{background:var(--soft);padding:0;overflow:hidden}.first .in{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;min-height:400px}.first h2{align-self:center;padding:64px 0;font-size:clamp(2rem,4.1vw,3.5rem);line-height:1.35}.first em{font-style:normal;color:#fff;background:var(--deep);border-radius:.22em;padding:0 .18em;font-variant-numeric:tabular-nums}.first img{width:330px;flex:none;margin:36px 0 -40px}
+.first{background:var(--mint);padding:0;overflow:hidden}.first .in{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;min-height:400px}.first h2{align-self:center;padding:64px 0;font-size:clamp(2rem,4.1vw,3.5rem);line-height:1.35}.first em{font-style:normal;color:#fff;background:var(--deep);border-radius:.22em;padding:0 .18em;font-variant-numeric:tabular-nums}.first img{width:330px;flex:none;margin:36px 0 -40px}
 .roll{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;justify-content:center;font-size:clamp(1.35rem,2.7vw,2.1rem);font-weight:800;letter-spacing:-.03em;padding-top:76px;padding-bottom:76px}
 .roll div{height:1.9em;overflow:hidden;background:var(--pale);border-radius:16px;color:var(--deep)}
 .roll li{height:1.9em;line-height:1.9em;padding:0 28px;white-space:nowrap}
@@ -66,8 +66,8 @@ nav{display:flex;gap:34px;font-weight:600;font-size:1.12rem}nav a:hover{color:va
 .tabs button{border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px 8px 16px;cursor:pointer;font-weight:700;font-size:1.2rem;line-height:1.4;transition:border-color .2s}
 .tabs img{width:100%;mix-blend-mode:multiply;transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
 .tabs button:hover img{transform:translateY(-6px) scale(1.04)}.tabs [aria-selected=true]{border-color:var(--mint)}.tabs [aria-selected=true] img{transform:translateY(-4px) scale(1.06)}
-.case{display:grid;grid-template-columns:1.6fr 1fr;margin-top:16px;border-radius:28px;overflow:hidden;background:var(--soft)}
-.live{position:relative;min-height:600px;overflow:hidden;background:#EADCC4 url(/images/biz3d/customer-upset.webp) 50% 100%/auto 84% no-repeat}.live canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.live.nogl canvas,.nogl .live canvas{display:none}
+.case{display:grid;grid-template-columns:1.6fr 1fr;margin-top:16px;border-radius:28px;overflow:hidden;background:var(--mint)}
+.live{position:relative;min-height:600px;overflow:hidden;background:#BFE9E6 url(/images/biz3d/customer-upset.webp) 50% 100%/auto 84% no-repeat}.live canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.live.nogl canvas,.nogl .live canvas{display:none}
 .cap{position:absolute;left:24px;right:24px;bottom:24px;background:#fff;border-radius:20px;padding:16px 24px;font-size:1.35rem;font-weight:600;line-height:1.5;box-shadow:0 14px 40px rgba(4,60,62,.22)}
 .cap b{display:block;font-size:1.1rem;color:#B93E2A}.cap.me{background:#CFF1EF}.cap.me b,.cap.coach b{color:var(--deep)}.cap.coach{border:3px solid var(--mint)}
 .mood,.ang{--v:.8;font-weight:600;font-size:1.1rem}.mood{position:absolute;left:24px;top:24px;width:250px;background:#fff;border-radius:14px;padding:10px 18px 14px}
@@ -84,14 +84,14 @@ nav{display:flex;gap:34px;font-weight:600;font-size:1.12rem}nav a:hover{color:va
 .app{display:grid;grid-template-columns:1.7fr 1fr;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(6,80,82,.2);transform:rotateY(calc(var(--k,0)*var(--d,-16deg))) rotateX(calc(var(--k,0)*8deg));will-change:transform}.scr.r .app{--d:16deg}
 .app .live{min-height:470px}.app .cap{font-size:1.2rem;padding:12px 18px;left:16px;right:16px;bottom:16px}.side{padding:26px;display:flex;flex-direction:column;gap:18px;justify-content:center}h4{font-size:1.35rem;font-weight:800}
 .bars{display:grid;gap:14px;font-weight:600;font-size:1.12rem}.ang{border-top:1px solid var(--line);padding-top:16px}
-.rep{grid-template-columns:1fr 1.15fr}.score{position:relative;background:var(--soft);min-height:330px;overflow:hidden}.score img{position:absolute;width:auto;max-width:none;height:98%;right:-34%;bottom:-3%}
+.rep{grid-template-columns:1fr 1.15fr}.score{position:relative;background:var(--mint);min-height:330px;overflow:hidden}.score img{position:absolute;width:auto;max-width:none;height:98%;right:-34%;bottom:-3%}
 .ring{position:absolute;left:18px;top:18px;width:122px;height:122px;border-radius:50%;background:radial-gradient(#fff 61%,transparent 62%),conic-gradient(var(--ink) 88%,rgba(255,255,255,.55) 0);display:grid;place-content:center;text-align:center;line-height:1.1}.ring b{font-size:2.3rem}.ring span{font-weight:700;font-size:1.05rem}
 .curve,.app .tip{grid-column:1/-1}.curve{padding:22px 26px;background:#DFF5F3}.curve div{display:flex;align-items:center;gap:14px;margin-top:8px}.curve img{width:84px;height:84px;border-radius:50%;background:#fff;object-fit:cover}.curve svg{flex:1;height:76px}.curve path{fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .app .tip{margin:0;padding:20px 26px;color:var(--ink);font-weight:600;font-size:1.2rem}.tip b{display:block;color:var(--deep)}
 .scr p{margin-top:12px;color:var(--ink);font-size:1.25rem}
 .scr li{margin-top:12px;font-weight:600;padding-left:30px;position:relative}.scr li::before{content:"";position:absolute;left:4px;top:.5em;width:12px;height:7px;border:solid var(--mint);border-width:0 0 3px 3px;transform:rotate(-45deg)}.scr ul{margin-top:18px}
 .flow ol{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;counter-reset:s}
-.flow li{counter-increment:s;padding:28px;border-radius:20px;background:var(--pale)}.flow li:last-child{background:var(--soft)}
+.flow li{counter-increment:s;padding:28px;border-radius:20px;background:var(--pale)}.flow li:last-child{background:var(--mint)}
 .flow li::before{content:counter(s);display:block;font-size:2.4rem;font-weight:800;color:var(--deep);line-height:1.1;margin-bottom:28px}.flow li:last-child::before{color:var(--ink)}
 .flow b{display:block;font-size:1.5rem}
 #about{padding-top:0}
@@ -103,7 +103,7 @@ nav{display:flex;gap:34px;font-weight:600;font-size:1.12rem}nav a:hover{color:va
 details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;font-weight:700;font-size:1.35rem;padding:22px 44px 22px 0;position:relative}summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:8px;top:30px;width:10px;height:10px;border:solid var(--deep);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}details[open] summary::after{transform:rotate(225deg);top:36px}
 details p{padding:0 44px 24px 0;color:var(--sub)}
-.ask{background:var(--soft)}.ask .in{display:grid;grid-template-columns:1fr 1.4fr;gap:72px}.ask .lead{color:var(--ink)}
+.ask{background:var(--mint)}.ask .in{display:grid;grid-template-columns:1fr 1.4fr;gap:72px}.ask .lead{color:var(--ink)}
 .ask .mail{display:inline-block;margin-top:20px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border-radius:24px;padding:36px}
 .full{grid-column:1/-1}label{display:block;font-weight:700;margin-bottom:6px;font-size:1.15rem}
@@ -121,7 +121,7 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
  .nogl::after{background-size:auto 40%,auto 40%;background-position:0 100%,100% 100%}
  .first .in{flex-direction:column;align-items:stretch;gap:0}.first h2{padding:56px 0 8px;font-size:clamp(1.55rem,7vw,2.4rem)}.first img{width:240px;margin:12px auto -30px}
  .roll{grid-template-columns:minmax(0,1fr);gap:10px;padding:56px 20px;text-align:center}.roll li{padding:0 8px}
- .lead{font-size:1.3rem}.live{min-height:0;background:var(--soft)}.live canvas{position:static;height:96vw;max-height:560px}.cap,.app .cap{position:static;margin:12px;padding:12px 16px;font-size:1.2rem;min-height:8.2em}.app .cap{min-height:7.4em}.live.nogl,.nogl .live{padding-top:80vw;background:#EADCC4 url(/images/biz3d/customer-upset.webp) 50% 0/auto 80vw no-repeat}.mood{left:12px;top:12px;width:210px}#mic{margin:64px 0 58px;width:128px;height:128px}#cHint{min-height:0}.call .btn{margin-top:20px}
+ .lead{font-size:1.3rem}.live{min-height:0;background:var(--mint)}.live canvas{position:static;height:96vw;max-height:560px}.cap,.app .cap{position:static;margin:12px;padding:12px 16px;font-size:1.2rem;min-height:8.2em}.app .cap{min-height:7.4em}.live.nogl,.nogl .live{padding-top:80vw;background:#BFE9E6 url(/images/biz3d/customer-upset.webp) 50% 0/auto 80vw no-repeat}.mood{left:12px;top:12px;width:210px}#mic{margin:64px 0 58px;width:128px;height:128px}#cHint{min-height:0}.call .btn{margin-top:20px}
  .app,.rep{grid-template-columns:minmax(0,1fr)}.app .live{min-height:0}.app .live canvas{height:80vw;max-height:500px}.score{min-height:300px}.score img{right:-6%}.side{padding:22px 18px}.curve,.app .tip{padding:18px}.curve img{width:64px;height:64px}.scr{margin-top:52px}.rec{grid-template-columns:1fr;gap:0}form{grid-template-columns:minmax(0,1fr);padding:24px 18px}
 }
 @media(max-width:480px){.tabs{grid-template-columns:1fr 1fr}.flow li{padding:20px 16px}.flow li::before{margin-bottom:12px}}
@@ -224,7 +224,7 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
   addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(tilt);},{passive:true});tilt();
 })();
 </script>
-<script src="/js/biz-cast.js?v=14"></script>
+<script src="/js/biz-cast.js?v=15"></script>
 <script src="/js/company-hero.js?v=6"></script>
 <script>window.BIZ_TALK=[["프랜차이즈 · 외식","신입 교육, 전 매장 응대 품질 관리",["주문한 지 25분이나 지났는데 음식이 다 식어서 나왔어요!","25분을 기다리셨는데 식은 음식을 드렸네요. 정말 죄송합니다. 바로 새로 준비하겠습니다.","또 기다리라고요? 됐어요. 오늘 어머니 생신인데 다 망쳤어요.","어머님 생신이셨군요. 제일 먼저 조리해서 7분 안에 제가 직접 가져오겠습니다. 어머님 드실 따뜻한 국부터 올려도 될까요?","7분이요? 이번엔 정말 맞는 거죠?","네, 제가 주방 앞에서 지켜보고, 늦어지면 먼저 와서 말씀드리겠습니다.","그럼 국부터 주세요. 어머니가 시장하세요."]],["호텔 · 리조트","프런트와 객실 응대, 외국어 접객",["예약 확정 메일까지 받았는데 방이 없다니요?","확정 메일까지 받으셨으니 저희 잘못입니다. 걸어서 3분 거리의 동급 호텔에 객실을 잡아 두었습니다.","이 시간에 또 짐을 끌고 나가라고요? 아이가 열이 있단 말이에요!","아이가 아픈데 제가 이동부터 말씀드렸네요. 우선 조용한 라운지로 모시고, 체온계와 물을 가져오겠습니다.","그다음은요? 밤새 거기 있으라는 건 아니잖아요.","차량은 문 앞에 세워 두고, 체크인은 제가 대신 마치겠습니다. 아이를 안고 바로 방으로 들어가시면 됩니다.","그럼 아이부터 눕힐 수 있게 해 주세요."]],["면세점 · 리테일","상담과 판매 응대, 불만 회복",["어제 산 건데 왜 환불이 안 된다는 거예요?","어제 사셨는데 안 된다는 말부터 들으셨군요. 어떤 점이 맞지 않으셨는지 여쭤봐도 될까요?","포장 뜯으면 안 된다면서요. 그런 말은 살 때 하셨어야죠!","맞습니다. 결제하실 때 저희가 분명히 말씀드렸어야 했습니다. 혹시 선물로 준비하신 건가요?","네, 장모님 선물인데 색이 너무 어둡대요. 내일이면 출국이고요.","그럼 오늘 안에 해결해야겠네요. 환불은 점장과 지금 확인하고, 그동안 밝은 색을 보여 드리겠습니다. 5분만 주시겠어요?","5분이요. 그럼 밝은 걸로 먼저 보여 주세요."]],["의료기관","접수와 안내, 보호자 응대",["한 시간째 기다리는데 도대체 언제 들어가요?","한 시간이나 기다리셨지요. 앞에 두 분 계시고, 20분쯤 더 걸릴 것 같습니다.","아까도 20분이라고 했어요. 아무도 말을 안 해 주잖아요!","안내가 틀렸는데 다시 말씀드리지 않은 건 저희 잘못입니다. 기다리시는 동안 많이 불편하셨나요?","아픈 것보다, 오늘 검사 결과 듣는 날이라 그래요.","결과를 앞두고 한 시간은 훨씬 길게 느껴지셨겠어요. 조용한 자리로 모시고, 10분마다 제가 직접 순서를 알려 드리겠습니다.","네, 이번에는 꼭 와서 말해 주세요."]],["항공 · 크루즈","객실 서비스, 영어 응대",["창가 자리로 예약했는데 왜 통로 자리예요?","창가를 예약하셨는데 통로 자리라 당황하셨겠어요. 탑승권을 먼저 봐도 될까요?","봐서 뭐 해요. 어차피 만석이라고 할 거잖아요!","네, 지금은 만석입니다. 그래도 탑승이 끝나면 빈자리가 생기기도 해서, 그때 제일 먼저 확인하겠습니다. 창가가 꼭 필요한 이유가 있으세요?","비행기가 무서워서요. 밖이 안 보이면 숨이 막혀요.","말씀해 주셔서 감사합니다. 이륙 전에 다시 와서 살펴 드리고, 자리가 없으면 창가 손님께 제가 조심스럽게 여쭤보겠습니다.","그럼 이륙하기 전에 꼭 한번 들러 주세요."]],["공공기관","민원 담당자 교육",["서류를 또 떼 오라고요? 벌써 세 번째예요.","세 번이나 걸음하셨군요. 처음부터 한 번에 안내해 드렸어야 했는데, 죄송합니다.","죄송하다는 말도 세 번째예요. 오늘도 반차 내고 왔다고요!","그럼 오늘 끝내겠습니다. 빠진 서류는 한 가지이고, 1층 발급기에서 바로 떼실 수 있습니다.","떼 왔는데 또 딴소리하면요?","필요한 서류와 제 이름을 지금 적어 드리겠습니다. 다녀오시면 번호표 없이 저한테 바로 오세요.","이름 적어 주세요. 이번이 진짜 마지막이에요."]]];</script>
 <script src="/js/voice-play.js?v=1"></script>

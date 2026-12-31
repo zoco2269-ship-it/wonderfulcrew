@@ -71,7 +71,7 @@
   ];
   var CAST = {
     biz: { c: { p: [0, 1], sz: [768, 864], piv: [285, 405], t: ['customer-upset', 'customer-happy'] }, s: { one: 1, p: [2, 3], sz: [848, 864], piv: [395, 405], t: ['staff-listen', 'staff-speak'] }, cw: { p: [10, 11], sz: [768, 864], piv: [400, 395], t: ['customer-w-upset', 'customer-w-happy'] } },
-    job: { c: { one: 1, p: [4, 5], sz: [768, 864], piv: [385, 380], t: ['interviewer-listen', 'interviewer-speak'] }, s: { p: [7, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-confident', 'applicant-confident'] }, sw: { p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] } },
+    job: { c: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [7, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-confident', 'applicant-confident'] }, sw: { p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] } },
     crew: { c: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } }
   };
   function at(p, x) { for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
@@ -102,7 +102,7 @@
     'vec2 p=rot(v*sz,vec2(piv.x,sz.y),lean);p.y-=breath*(1.-p.y/sz.y);float w=1.-smoothstep(piv.y-55.,piv.y+45.,p.y);p=rot(p,piv,ang*w);p.y-=nod*w;' +
     'gap=vec3(0.);vec4 c=look(a,fa,p);if(one>.5){if(gap.z>0.){float s=.5+(gap.x-.5)*.86,T=crv(s,fb[11],fb[12]),m=crv(s,fb[13],fb[14])-T;vec3 i=texture2D(b,vec2(mix(fb[10].x,fb[10].y,s),T+1.5+min(gap.y,max(0.,m-3.5)))/sz).rgb;c.rgb=mix(c.rgb,i*(.72+.28*smoothstep(0.,5.,gap.y)),gap.z);}}else if(mixv>.004)c=mix(c,look(b,fb,p),mixv);gl_FragColor=c*alpha;}';
 
-  function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp' + (n === 'bg-room' ? '?v=2' : ''); })); }
+  function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp' + (/^(bg-|cafe|recruiter)/.test(n) ? '?v=3' : ''); })); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   // 배우 한 명. pose 0/1 = 고객(화남/만족) 또는 직원(듣기/말하기)

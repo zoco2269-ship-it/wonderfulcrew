@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>직업 마을 | 일터로 들어가 보는 면접 연습 - 톡허설</title>
+<title>직업 마을 | 일터로 들어가 보는 면접 연습 - 면접톡</title>
 <meta name="description" content="마을에서 직업을 고르면 일터 안으로 들어가 손님을 만나고, 3D 면접관과 바로 면접을 연습합니다.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.wonderfulcrew.com/job-village">
@@ -11,7 +11,8 @@
 <meta property="og:image" content="https://www.wonderfulcrew.com/images/village/town.webp">
 <meta name="theme-color" content="#1FBBB8">
 <link rel="icon" type="image/svg+xml" href="/images/talkhearsal-mark.svg">
-<link rel="preload" as="image" href="/images/village/town.webp">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 :root{color-scheme:light;--mint:#1FBBB8;--deep:#0A6E71;--ink:#0C2F30;--wood:#E3B27A;--coral:#F2654F}
@@ -19,8 +20,8 @@
 body{font:600 19px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:#E6F3E9;word-break:keep-all}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:4px solid var(--deep);outline-offset:3px}
-#view,#room,#ui{position:fixed;inset:0;width:100%;height:100vh;height:100dvh}#view{display:block;opacity:0;transition:opacity .6s}.ready #view{opacity:1}
-#ui{pointer-events:none}#ui>*{pointer-events:auto}
+#view,#v3,#mist,#room,#ui{position:fixed;inset:0;width:100%;height:100vh;height:100dvh}#view{display:block;opacity:0;transition:opacity .6s}.ready #view{opacity:1}
+#v3{opacity:0;touch-action:pan-y;cursor:grab;transition:opacity .6s}#v3:active{cursor:grabbing}.three #v3{opacity:1}.three #view{visibility:hidden}#mist{background:#FFFBF1;opacity:0;pointer-events:none}#ui{pointer-events:none}#ui>*{pointer-events:auto}
 #room{opacity:0;visibility:hidden}#rm{width:100%;height:100%;display:block}
 .nogl #ui{background:url(/images/village/town.webp) 50% 50%/contain no-repeat}
 .logo{position:absolute;left:28px;top:20px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}.logo img{border-radius:11px}
@@ -38,12 +39,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 #pax .t{padding:8px 16px 8px 0}#pax b{color:var(--deep)}#paxSay{font-size:1.4rem;font-weight:800;line-height:1.4;margin-top:2px;min-height:2.8em}.ans{display:grid;gap:10px;margin-top:14px}.ans button{text-align:left;padding:13px 20px;border-radius:14px;background:#E4F6F4;font-weight:700}.ans button:hover{background:#C9EDEA}
 .ans [hidden]{display:none}#next{display:none;margin-top:14px}#pax.ok .ans{display:none}#pax.ok #next{display:inline-flex}
 #done{position:absolute;left:6%;top:50%;transform:translateY(-50%);width:min(440px,86%);background:#fff;border-radius:26px;padding:30px 32px;box-shadow:0 20px 60px rgba(8,50,52,.22)}#done h2{font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.25;letter-spacing:-.03em;font-weight:800}#done p{margin:10px 0 20px}
+#modes{display:none;gap:10px}.crew #modes{display:grid}.crew #cta{display:none}#modes a{min-height:54px;padding:0 20px;border-radius:14px;background:#F4EBDD;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:space-between}#modes a::after{content:"";width:9px;height:9px;border:solid var(--deep);border-width:3px 3px 0 0;transform:rotate(45deg)}#modes a:hover{background:var(--mint)}
 @media(max-width:860px),(max-aspect-ratio:6/5){
  .logo{left:16px;top:14px}#home{right:14px;top:10px;min-height:48px;padding:0 16px;font-size:1rem}
  .head{left:16px;right:16px;bottom:auto;top:72px;max-width:none}.head h1{font-size:1.75rem}.head p{font-size:1.02rem;margin-top:4px}.head .btn{display:none}
  #jobs{inset:auto 12px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}#jobs button{position:relative;transform:none;min-height:54px;padding:0 10px;font-size:1.02rem}#jobs button::after{display:none}#jobs button:first-child{grid-column:1/-1;font-size:1.12rem}#jobs button:last-child{grid-column:1/-1}
  #pax{grid-template-columns:1fr;gap:10px;bottom:max(12px,env(safe-area-inset-bottom));padding:12px;width:calc(100% - 24px)}#px{height:min(230px,28vh)}#pax .t{padding:0 8px 8px}#paxSay{font-size:1.15rem}.ans button{font-size:1rem;padding:11px 16px}
- #done{left:12px;right:12px;width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;padding:20px}#done p{margin:6px 0 14px}#done .btn{width:100%}
+ #done{left:12px;right:12px;width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;padding:20px}#done p{margin:6px 0 14px}#modes{grid-template-columns:1fr 1fr;gap:8px}#modes a{font-size:1.02rem;padding:0 14px;min-height:50px}#modes a:last-child{grid-column:1/-1}#done .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -51,9 +53,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <body>
 <div id="track"></div>
 <canvas id="view" role="img" aria-label="공항과 호텔, 카페, 병원, 면세점, 공공기관이 있는 작은 섬 마을"></canvas>
-<div id="room"><canvas id="rm" role="img"></canvas><div id="done"><h2>면접관이<br>기다리고 있습니다</h2><p>눈을 맞추고, 말로 인사해 보세요.</p><a class="btn m" id="cta" href="/smalltalk">승무원 면접 시작하기</a></div></div>
+<canvas id="v3" role="img" aria-label="비행기와 사람, 자동차가 움직이는 3D 직업 마을"></canvas>
+<div id="mist"></div>
+<div id="room"><canvas id="rm" role="img"></canvas><div id="done"><h2>면접관이<br>기다리고 있습니다</h2><p>연습할 면접을 고르고 말로 답해 보세요.</p><div id="modes" aria-label="면접 연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></div><a class="btn m" id="cta" href="/smalltalk">승무원 면접 시작하기</a></div></div>
 <div id="ui">
-  <a class="logo" href="/career-education"><img src="/images/talkhearsal-mark.svg" alt="" width="44" height="44">톡허설</a>
+  <a class="logo" href="/career-education"><img src="/images/talkhearsal-mark.svg" alt="" width="44" height="44">면접톡</a>
   <nav id="jobs" aria-label="직업 고르기"></nav>
   <div class="head"><h1>어떤 일을<br>해 보고 싶으세요?</h1><p>직업을 누르면 일터 안으로 들어갑니다.</p><button class="btn" id="follow" type="button">승무원 길 따라가기</button></div>
   <button class="btn w" id="home" type="button">마을로 돌아가기</button>
@@ -61,7 +65,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
     <div class="ans"><button id="ansA" type="button">통로 자리라 당황하셨겠어요. 창가가 꼭 필요한 이유가 있으세요?</button><button id="ansB" type="button">죄송하지만 지금은 만석이라 어렵습니다.</button></div><button class="btn m" id="next" type="button">면접관 만나러 가기</button></div></section>
 </div>
 <script src="/js/voice-play.js?v=1"></script>
-<script src="/js/biz-cast.js?v=10"></script>
-<script src="/js/village.js?v=2"></script>
+<script src="/js/biz-cast.js?v=11"></script>
+<script src="/js/village.js?v=4"></script>
 </body>
 </html>

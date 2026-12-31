@@ -48,7 +48,7 @@ module.exports = async function(req, res) {
   const selectedGender = gender || 'female';
   const voiceConfig = voiceMap[selectedLang] || voiceMap['en-GB'];
   // 기업 페이지 직원·코치용 밝고 젊은 목소리 (Puck 은 남자, style 을 보낸 요청에만 적용)
-  const styled = selectedLang === 'ko-KR' && ['Leda', 'Zephyr', 'Aoede', 'Puck'].includes(style) ? 'ko-KR-Chirp3-HD-' + style : '';
+  const styled = ['ko-KR', 'en-GB', 'en-US'].includes(selectedLang) && ['Leda', 'Zephyr', 'Aoede', 'Puck'].includes(style) ? selectedLang + '-Chirp3-HD-' + style : '';
   const voiceName = styled || (selectedGender === 'male' ? voiceConfig.male : voiceConfig.female);
   const langCode = voiceConfig.lang || selectedLang;
   const trimmedText = text.substring(0, 1000);

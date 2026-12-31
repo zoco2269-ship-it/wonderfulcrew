@@ -117,12 +117,15 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice"},{"@type":"ListItem","position":3,"name":"Final Interview","item":"https://www.wonderfulcrew.com/final-en"}]}
 </script>
-<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1A2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"></head>
-<body>
-<nav>
-  <a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a>
+<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1A2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=1">
+</head>
+<body class="stage">
+<nav class="top">
+  <a href="/practice-foreign-en" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">InterviewTalk</a>
   <a href="#" class="nav-back" onclick="goBack();return false;">← Back</a>
 </nav>
+<nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en">Discussion</a><a href="/roleplay-practice-en">Role-play</a><a href="/final-en" aria-current="page">Final interview</a></nav>
 
 <!-- SETUP -->
 <div class="setup" id="setup">
@@ -131,8 +134,8 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 
   <div style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:10px;letter-spacing:0.06em;text-align:left;">Choose Your Interviewer</div>
   <div class="avatar-grid" id="avatar-grid">
-    <div class="avatar-opt sel" data-avatar="male" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="images/man-interviewer.png" alt="Male">Male Interviewer</div>
-    <div class="avatar-opt" data-avatar="female" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="images/woman-interviewer.png" alt="Female">Female Interviewer</div>
+    <div class="avatar-opt sel" data-avatar="male" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-man.webp" alt="Male">Male Interviewer</div>
+    <div class="avatar-opt" data-avatar="female" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-woman.webp" alt="Female">Female Interviewer</div>
   </div>
 
   <div class="setup-grid" style="grid-template-columns:1fr 1fr;">
@@ -807,5 +810,7 @@ function nextQuestion(){
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=3"></script>
+<script src="/js/biz-cast.js?v=19"></script>
+<script src="/js/stage.js?v=1"></script>
 </body>
 </html>

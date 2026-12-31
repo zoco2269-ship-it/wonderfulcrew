@@ -126,12 +126,15 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <style>body.wcembed nav,body.wcembed header,body.wcembed footer{display:none!important}body.wcembed{padding:0!important}body.wcembed .wrap{max-width:none!important;padding:12px!important;margin:0!important}</style>
 <script>try{if(new URLSearchParams(location.search).get('embed')==='1'){document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('wcembed');});}}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=1">
 </head>
-<body>
-<nav>
-  <a href="practice-foreign.html" class="nav-logo">Wonderful<span>Crew</span></a>
+<body class="stage">
+<nav class="top">
+  <a href="/practice-foreign" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">면접톡</a>
   <a href="#" class="nav-back" onclick="goBack();return false;">← 돌아가기</a>
 </nav>
+<nav class="modes" aria-label="연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final" aria-current="page">파이널면접</a></nav>
 
 <!-- SETUP -->
 <div class="setup" id="setup">
@@ -140,8 +143,8 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 
   <div style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:10px;letter-spacing:0.06em;text-align:left;">면접관 선택</div>
   <div class="avatar-grid" id="avatar-grid">
-    <div class="avatar-opt sel" data-avatar="male" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="images/man-interviewer.png" alt="남성">남성 면접관</div>
-    <div class="avatar-opt" data-avatar="female" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="images/woman-interviewer.png" alt="여성">여성 면접관</div>
+    <div class="avatar-opt sel" data-avatar="male" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-man.webp" alt="남성">남성 면접관</div>
+    <div class="avatar-opt" data-avatar="female" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-woman.webp" alt="여성">여성 면접관</div>
   </div>
 
   <div class="setup-grid" style="grid-template-columns:1fr 1fr;">
@@ -817,5 +820,7 @@ function nextQuestion(){
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=3"></script>
+<script src="/js/biz-cast.js?v=19"></script>
+<script src="/js/stage.js?v=1"></script>
 </body>
 </html>

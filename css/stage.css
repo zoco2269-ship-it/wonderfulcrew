@@ -1,0 +1,93 @@
+/* 면접톡 연습 화면 공통: 민트·우드 톤 (롤플레이, 파이널, 비디오면접, 디스커션) */
+:root{color-scheme:light;--mint:#1FBBB8;--deep:#0A6E71;--ink:#0C2F30;--pale:#FBF5EA;--line:#E9DDC8;--wood:#D9A66B;--coral:#F2654F;--gold:#0A6E71;--gold-light:#0A6E71;--gold-pale:#E9DDC8;--navy:#0C2F30;--navy-dark:#FBF5EA;--cream:#FBF5EA;--text-dark:#0C2F30;--text-mid:#0C2F30;--text-muted:#355253}
+body.stage{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;background:var(--pale);color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.stage :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.stage>nav{border-bottom:4px solid var(--mint);background:#fff;backdrop-filter:none}
+.stage>nav.top{height:64px;padding:0 24px}
+.stage .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.03em;color:var(--ink)}.stage .logo img{width:42px;height:42px}
+.stage .nav-back{font-size:18px;font-weight:700;padding:10px 0;color:var(--ink)}.stage .nav-back:hover{color:var(--deep)}
+.modes{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}.modes a{flex:none;min-height:46px;display:flex;align-items:center;padding:0 20px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:18px}.modes a:hover{background:#F0E3CF}.modes [aria-current]{background:var(--ink);color:#fff}
+.stage-on .modes,.wcembed .modes{display:none}
+
+/* 고르는 화면: 3D 면접관 + 흰 카드 */
+.stage-hero{position:relative;margin:12px 16px 16px;border-radius:28px;overflow:hidden;background:#BFE9E6;min-height:max(600px,calc(100vh - 150px));display:grid;align-items:center;padding:28px 36px}.stage-hero[hidden]{display:none}
+.stage-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .setup{position:relative;z-index:1;margin:0;width:min(520px,48%);max-width:none;padding:26px 30px;background:#fff;border-radius:24px;box-shadow:0 14px 40px rgba(4,60,62,.2);text-align:left;overflow:visible;max-height:none}
+.stage .setup h1{font:800 36px/1.2 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.03em;color:var(--ink);margin-bottom:8px}.stage .setup h1 em{color:var(--deep)}
+.stage .setup p{font-size:18px;line-height:1.55;font-weight:600;color:var(--ink);margin-bottom:16px}
+.stage .setup-label,.stage .setup>div[style*="0.78rem"]{font-size:17px!important;font-weight:700!important;letter-spacing:0!important;color:var(--deep)!important;margin-bottom:6px!important}
+.stage .avatar-grid{display:grid;grid-template-columns:1fr 1fr!important;gap:12px;max-width:none!important;margin:0 0 16px!important}
+.stage .avatar-opt{display:flex;flex-direction:column;align-items:center;padding:12px 8px;border:3px solid var(--line);border-radius:18px;background:#fff;font-size:17px;font-weight:700;color:var(--ink)}
+.stage .avatar-opt:hover{background:var(--pale);border-color:var(--wood);color:var(--ink)}.stage .avatar-opt.sel{border-color:var(--mint);background:#E4F7F5;color:var(--ink)}
+.stage .avatar-opt img{width:92px!important;height:92px!important;border:0!important;margin-bottom:6px!important}
+.stage .setup-grid{gap:12px;max-width:none!important;margin:0 0 18px!important}
+.stage .setup-select{min-height:52px;padding:0 12px;background:#fff;border:2px solid var(--line);border-radius:14px;color:var(--ink);font-size:17px;font-weight:600}.stage .setup-select option{background:#fff;color:var(--ink)}
+.stage .toggle-row{justify-content:flex-start;margin-bottom:16px}.stage .toggle-row label{font-size:17px;font-weight:600;color:var(--ink)}.stage .toggle-row input{accent-color:var(--mint);width:22px;height:22px}
+.stage .btn-start{width:100%;min-height:56px;padding:0 24px!important;border-radius:14px!important;background:var(--mint);color:var(--ink);font-size:20px!important;font-weight:800;letter-spacing:0}.stage .btn-start:hover{background:#3CCBC8;transform:none;box-shadow:none}
+
+/* 면접 화면 */
+.stage .interview.active{position:fixed;inset:64px 0 0;height:auto!important;z-index:60;background:var(--pale);padding:12px 16px;gap:10px}
+.stage-on{overflow:hidden!important}
+.stage .q-banner{padding:12px 22px;background:#fff;border:0;border-radius:20px;text-align:center;flex:none}
+.stage .q-banner .label{font-size:17px!important;letter-spacing:0;text-transform:none;font-weight:700;color:var(--deep)}.stage .q-banner .question{font-size:21px!important;font-weight:700;line-height:1.4!important;color:var(--ink)}
+.stage .video-area{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:14px;padding:0;flex:1 1 300px;min-height:200px;align-items:stretch}
+.stage .card-frame{width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto;border:0;border-radius:26px;background:#D6F4F2}
+.stage .card-frame.speaking{animation:none;box-shadow:inset 0 0 0 4px var(--mint)}.stage .card-frame.speaking::after{content:"";position:absolute;inset:0;border:4px solid var(--mint);border-radius:26px;pointer-events:none}
+.stage .avatar-display{position:relative;background:#BFE9E6}.stage:not(.stage-flat) .avatar-display:has(>.stage-cv) #avatar-img:not(.med-avatar-img),.stage:not(.stage-flat) .avatar-display:has(>.stage-cv) .avatar-face{display:none!important}
+.avatar-display:has(>.med-avatar-img)>.stage-cv,.stage-flat .stage-cv{display:none!important}
+.stage #cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .cam-placeholder{color:var(--deep);font-size:19px;font-weight:700}
+.stage .card-label{left:14px;right:auto;top:14px;bottom:auto;z-index:2;display:flex;align-items:center;gap:10px;padding:5px 16px;border-radius:12px;background:#fff}
+.stage .card-label .name{font:800 18px/1.4 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink)}.stage .card-label .role{font-size:16px;font-weight:600;letter-spacing:0;color:var(--deep)}
+.stage .waveform{height:26px;display:none}.stage .waveform.active{display:flex}.stage .waveform .bar{width:5px;background:var(--mint);opacity:1}
+.stage .transcript-bar{padding:12px 22px;border:0;border-radius:18px;background:#D6F4F2;font-size:19px!important;font-weight:600;line-height:1.45;color:var(--ink);max-height:22vh;overflow-y:auto}.stage .transcript-bar:empty{display:none}
+.stage .feedback-panel{flex:0 1 auto;padding:16px 22px;border-radius:18px;background:#fff;font-size:19px;line-height:1.6;color:var(--ink);max-height:42vh;overflow-y:auto}
+.stage .feedback-panel *{color:inherit!important;font-family:inherit!important}.stage .feedback-panel b{color:var(--deep)!important}.stage .feedback-panel [style*="font-size:0.6"],.stage .feedback-panel [style*="font-size:0.7"]{font-size:16px!important;letter-spacing:0!important}.stage .feedback-panel [style*="font-size:0.8"],.stage .feedback-panel [style*="font-size:0.9"]{font-size:18px!important}
+.stage .feedback-panel div[style*="border-left"]{border-left:0!important;border-radius:16px!important;background:var(--pale)!important}
+.stage .feedback-panel [style*="height:96px"]{background:var(--line)!important}.stage .feedback-panel circle[stroke^="rgba"]{stroke:var(--line)}
+.stage .feedback-panel [style*="#C9A84C"][style*="height:"],.stage .feedback-panel [style*="background:#C9A84C"]{background:#F0C27F!important}.stage .feedback-panel [style*="background:#2E7D32"]{background:#6FD3BE!important}.stage .feedback-panel [style*="background:#5B86C5"]{background:#A9D3E8!important}.stage .feedback-panel [style*="background:#7A8FB5"]{background:#CBD8DC!important}
+.stage .controls{padding:4px 0 2px;background:none;border:0;gap:10px}
+.stage .ctrl-btn{min-height:54px;padding:0 24px!important;border-radius:14px;border:2px solid transparent!important;font-size:18px!important;font-weight:800;color:var(--ink)!important}
+.stage .ctrl-btn.primary{background:var(--mint)}.stage .ctrl-btn.primary:hover{background:#3CCBC8}.stage .ctrl-btn.secondary{background:#fff!important;border-color:var(--wood)!important}.stage .ctrl-btn.secondary:hover:not(:disabled){background:#F0E3CF!important}.stage .ctrl-btn.danger{background:var(--coral);color:#3A0F07!important}
+.stage #wc-face-coach{background:#fff!important;border:0!important;border-radius:18px!important;font-family:inherit!important}.stage #wc-face-coach span,.stage #wcfc-msg{color:var(--ink)!important}.stage #wc-face-coach #wcfc-pill{color:#0d3320!important}.stage #wc-face-coach div[style*="rgba(255,255,255,0.16)"]{background:var(--line)!important}
+
+/* 글 화면 (비디오면접, 디스커션) */
+.stage .nav-logo,.stage .nav-logo span{color:var(--ink)}.stage .nav-links a{color:var(--ink)}.stage .nav-links a:hover{color:var(--deep)}
+.stage .nav-cta,.stage>nav a[href*="login"]{background:var(--mint)!important;color:var(--ink)!important;border-radius:14px!important;letter-spacing:0!important;font-weight:800!important}
+.stage .nav-dropdown-menu a:hover{background:#E4F7F5!important;border-left-color:var(--mint)}
+.stage-page{padding-top:72px}
+.stage .hero{position:relative;overflow:hidden;margin:12px 16px 0;border-radius:28px;min-height:420px;padding:44px 4%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;background:#BFE9E6;color:var(--ink)}
+.stage .hero-card{position:relative;z-index:1;width:min(540px,48%);padding:28px 32px;background:#fff;border-radius:24px;box-shadow:0 14px 40px rgba(4,60,62,.2)}
+.stage .hero .label{font:700 18px/1.4 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:8px}
+.stage .hero h1{font:800 clamp(34px,4vw,52px)/1.18 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.03em;color:var(--ink)}.stage .hero h1 em{color:var(--ink);font-weight:800}
+.stage .hero p{margin:10px 0 0!important;color:var(--ink)!important;font-size:18px!important;font-weight:600;line-height:1.55}
+.stage .hero-card>div[style*="inline-block"]{background:var(--ink)!important;border-radius:12px!important;letter-spacing:0!important;font-size:17px!important}
+.stage-page section:not(.seo-tips){padding:36px 5% 50px}
+.stage .info-box,.stage .q-card,.stage .score-card{background:#fff;border:0;border-radius:24px;box-shadow:0 6px 24px rgba(4,60,62,.08);font-family:inherit}
+.stage .info-box h3,.stage .score-title{font:800 24px/1.3 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.stage .info-box p,.stage .info-box li{font-family:inherit;font-size:18px;line-height:1.7}.stage .info-box li strong{color:var(--deep)}
+.stage #vp-mode{min-height:54px;border:2px solid var(--line)!important;border-radius:14px!important;font-size:18px!important;color:var(--ink)!important}
+.stage .q-num{font:700 18px/1.4 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:0}.stage .q-text{font-size:24px;font-weight:800}.stage .q-hint{font-size:18px;color:var(--ink)}
+.stage .cam-box{max-width:720px;border-radius:22px;background:#D6F4F2}.stage .btn-row{justify-content:center;gap:10px}
+.stage .btn-row .btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:14px;font-size:18px;font-weight:800;letter-spacing:0;color:var(--ink);background:var(--mint)}.stage .btn-row .btn[style*="display:none"],.stage .btn-row .btn[style*="display: none"]{display:none}.stage .btn-row .btn-outline{background:#fff;border:2px solid var(--wood)}.stage .btn-row .btn.recording{background:var(--coral);color:#3A0F07}.stage .btn-row .btn:hover{filter:brightness(1.05)}
+.stage .transcript{border:0;border-radius:18px;background:#E4F7F5;font-size:18px;padding:14px 20px}.stage .transcript:empty::before{font-size:18px;color:var(--ink)}
+.stage #fb-content{font-size:18px!important}
+.stage .airline-label .code{background:var(--ink)!important;color:#fff!important;font:800 17px/1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;height:32px;border-radius:10px;letter-spacing:0}.stage .airline-label .name{font:800 24px/1.3 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.stage .airline-label .tag{font-size:16px;letter-spacing:0;background:#D6F4F2;color:var(--ink)}
+.stage .hub-card{border:0;border-radius:22px;padding:24px 26px;box-shadow:0 6px 24px rgba(4,60,62,.08)}.stage .hub-card:hover{background:#E4F7F5;box-shadow:0 10px 28px rgba(4,60,62,.14)}.stage .hub-title{font:800 22px/1.3 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.stage .hub-desc{font-family:inherit;font-size:18px}.stage .hub-arrow{color:var(--deep);font-size:24px}
+.stage footer{background:var(--ink);color:#fff;font-size:16px}.stage footer span{font-size:16px!important;color:#E4F7F5!important}
+.seo-tips{background:var(--pale)!important;border:0!important}.seo-tips details{background:#fff!important;border:0!important}.seo-tips summary,.seo-tips h2{font-family:inherit!important;color:var(--ink)!important;font-weight:800!important}.seo-tips details>div{font-size:18px!important;color:var(--ink)!important}.seo-tips a{color:var(--deep)!important}.seo-tips p[style*="border-left"]{border-left:0!important;background:var(--pale)!important}
+
+@media(max-width:860px){
+ .stage>nav.top{height:56px;padding:0 16px}
+ .stage-hero{margin:8px;border-radius:20px;padding:44vh 10px 10px;min-height:0;display:block}.stage-hero .stage-cv{height:48vh}
+ .stage .setup{width:auto;padding:18px;border-radius:20px}.stage .setup h1{font-size:28px}.stage .setup p{font-size:17px;margin-bottom:12px}.stage .avatar-opt img{width:72px!important;height:72px!important}
+ .stage .setup-grid{grid-template-columns:1fr 1fr!important}.stage .setup-select{font-size:16px;padding:0 6px}
+ .stage .interview.active{inset:56px 0 0;padding:8px;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ .stage .q-banner{padding:8px 14px;border-radius:16px}.stage .q-banner .question{font-size:17px!important}.stage .q-banner .label{font-size:15px!important}
+ .stage .video-area{gap:8px}.stage .card-frame,.stage .card-frame.speaking::after{border-radius:18px}.stage .card-label{left:8px;top:8px;padding:2px 10px;gap:6px;flex-wrap:wrap;right:8px;width:fit-content}.stage #interviewer-card .role{display:none}.stage .card-label .name{font-size:16px}.stage .card-label .role{font-size:15px}
+ .stage .transcript-bar{padding:8px 14px!important;font-size:17px!important;border-radius:14px}.stage .feedback-panel{padding:12px 14px;font-size:17px;max-height:34vh;border-radius:14px}.stage .feedback-panel>div[style*="180px 1fr"],.stage .feedback-panel>div[style*="1fr 1fr"]{grid-template-columns:minmax(0,1fr)!important}
+ .stage .controls{position:static;gap:8px!important;padding:0!important;background:none}.stage .ctrl-btn{min-height:50px;padding:0 6px!important;font-size:16px!important}
+ .stage .hero{margin:8px 8px 0;min-height:0;padding:20px 18px;border-radius:20px}.stage .hero-card{width:100%;padding:20px;border-radius:20px}.stage .hero:has(canvas){padding:44vh 10px 10px}.stage .hero canvas{height:48vh}.stage-page{padding-top:118px}
+ .stage .q-card,.stage .info-box{padding:20px 18px}.stage .q-text{font-size:21px}.stage .btn-row .btn{flex:1 1 45%;justify-content:center;padding:0 10px;font-size:17px}
+}
+.stage>nav.modes{position:static;flex-wrap:nowrap!important;height:auto;justify-content:flex-start;padding:12px 16px 0;background:none;border:0}.stage-on>nav.modes,.wcembed>nav.modes{display:none!important}.stage .transcript-bar,.stage .waveform,.stage .controls{flex:none}
+.stage-page .wrap>div[style*="46,125,50"]{background:#D6F4F2!important;border:0!important;border-radius:16px!important;color:var(--ink)!important;font-size:18px!important}.stage-page .wrap>div>div[style*="0.86rem"]{font-size:18px!important}

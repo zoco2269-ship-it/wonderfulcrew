@@ -67,11 +67,17 @@
     { o: [250, 200], open: 1, l: 4.5,
       e: [[[440, 268], [455, 205], [485, 165], [525, 145], [580, 150], [640, 180], [715, 225]], [[440, 278], [480, 296], [520, 303], [580, 300], [630, 285], [680, 247], [715, 227]],
         [[65, 180], [85, 148], [115, 130], [145, 135], [180, 155], [210, 195], [230, 272]], [[65, 205], [90, 250], [120, 272], [150, 281], [190, 277], [230, 274]]],
-      m: [[[192, 572], [230, 582], [270, 587], [320, 590], [370, 590], [420, 587], [478, 580]], [[192, 574], [215, 610], [245, 645], [280, 662], [320, 667], [370, 655], [430, 625], [478, 583]]] }
+      m: [[[192, 572], [230, 582], [270, 587], [320, 590], [370, 590], [420, 587], [478, 580]], [[192, 574], [215, 610], [245, 645], [280, 662], [320, 667], [370, 655], [430, 625], [478, 583]]] },
+    // 남자 면접관(정면)
+    { o: [285, 140], open: 0, l: 3,
+      e: [[[130, 272], [150, 245], [175, 225], [205, 215], [235, 215], [265, 228], [290, 258], [312, 298]], [[130, 274], [150, 288], [180, 308], [225, 316], [270, 312], [312, 300]],
+        [[487, 296], [505, 258], [530, 230], [560, 216], [595, 216], [630, 230], [650, 250], [665, 272]], [[487, 298], [530, 312], [570, 316], [615, 308], [645, 290], [665, 274]]],
+      m: [[[228, 576], [265, 596], [310, 610], [360, 617], [400, 619], [440, 617], [490, 608], [535, 592], [566, 574]]] }
   ];
   var CAST = {
     biz: { c: { p: [0, 1], sz: [768, 864], piv: [285, 405], t: ['customer-upset', 'customer-happy'] }, s: { one: 1, p: [2, 3], sz: [848, 864], piv: [395, 405], t: ['staff-listen', 'staff-speak'] }, cw: { p: [10, 11], sz: [768, 864], piv: [400, 395], t: ['customer-w-upset', 'customer-w-happy'] } },
     job: { c: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [7, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-confident', 'applicant-confident'] }, sw: { p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] } },
+    duo: { c: { one: 1, still: 1, p: [14, 9], sz: [768, 864], piv: [385, 385], t: ['recruiter-m', 'recruiter-speak'] }, cw: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } },
     crew: { c: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } }
   };
   function at(p, x) { for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
@@ -156,7 +162,7 @@
   // opt: bg 배경 이름, layout(W,H) → {bg:[x비율,y비율], c:[중심x비율,높이px], s:[...]}, tick(dt,t)
   window.BizCast = function (cv, opt) {
     var gl = cv.getContext('webgl', { antialias: true }), self = this;
-    var who = CAST[opt.cast || 'biz']; this.c = new Actor(opt.w && who.cw || who.c); this.s = new Actor(opt.w && who.sw || who.s); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var who = CAST[opt.cast || 'biz']; this.c = new Actor(opt.w && who.cw ? Object.assign({}, who.c, who.cw) : who.c); this.s = new Actor(opt.w && who.sw || who.s); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!gl) { this.ready = Promise.reject(Error('webgl')); return; }
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }
     var P, U = {}, T = {}, W, H, clock = 0, last = 0, seen = true, raf = 0, bg = [null, null], bm = 0;

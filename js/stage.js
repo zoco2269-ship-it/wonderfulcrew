@@ -1,0 +1,48 @@
+// 롤플레이·파이널: 고른 면접관을 3D 인물로 보여 주고 목소리에 맞춰 입을 움직인다 (기존 연습 스크립트는 그대로 두고 화면만 얹음)
+(function () {
+  var now = document.querySelector('.modes [aria-current]'); if (now) now.parentNode.scrollLeft = now.offsetLeft - (innerWidth - now.offsetWidth) / 2;
+  // 비디오면접·디스커션 첫 화면: 정면을 보는 면접관이 가만히 서 있다
+  var top = document.querySelector('.hero[data-cast]');
+  if (top && window.BizCast) {
+    var tc = document.createElement('canvas'), two = top.dataset.cast === 'two'; tc.className = 'stage-cv'; tc.setAttribute('aria-hidden', 'true'); top.prepend(tc);
+    var tk = window.__cast = new BizCast(tc, { cast: 'duo', w: !two, bg: top.dataset.bg, lost: function () { tc.remove(); }, layout: function (W, H) { var n = W < 760, h = n ? Math.min(H * .98, W * (two ? .82 : 1.2)) : H * .96; return { bg: [n ? .3 : .5, .5], c: [two ? n ? .29 : .66 : n ? .5 : .76, h], s: two ? [n ? .72 : .87, h] : null }; } });
+    if (!two) tk.s.show = tk.s.showT = 0; tk.ready.catch(function () { tc.remove(); });
+  }
+  var $ = function (i) { return document.getElementById(i); }, setup = $('setup'), room = $('interview'); if (!setup || !room || !window.BizCast) return;
+  var disp = document.querySelector('#interviewer-card .avatar-display'), hero = document.createElement('section'), cv = document.createElement('canvas');
+  hero.className = 'stage-hero'; cv.className = 'stage-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', document.documentElement.lang === 'en' ? '3D interviewer facing you' : '정면을 보는 3D 면접관');
+  setup.before(hero); hero.append(cv, setup);
+  function woman() { var s = document.querySelector('.avatar-opt.sel'); return !!s && /woman/.test(s.dataset.img); }
+  var place = $('s-setting'), ROOM = { flight: 'bg-airline', hotel: 'bg-hotel', restaurant: 'cafe', cafe: 'cafe', cruise: 'bg-hotel' };
+  function scene() { return place ? ROOM[place.value] || 'bg-hospital' : 'bg-room'; }
+
+  // 지금 나오는 소리를 따로 풀어 크기만 읽는다. 재생 길은 건드리지 않는다
+  var cur = null, env = null;
+  function decode(a) {
+    env = null; var m = /base64,(.+)$/.exec(a.src || ''), O = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!m || !O) return;
+    try {
+      var b = atob(m[1]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      new O(1, 1, 44100).decodeAudioData(u.buffer, function (d) {
+        var x = d.getChannelData(0), n = Math.round(d.sampleRate / 50), e = [], top = .01; for (var i = 0; i < x.length; i += n) { var s = 0, c = 0; for (var j = i; j < i + n && j < x.length; j += 3) { s += x[j] * x[j]; c++; } s = Math.sqrt(s / c); e.push(s); top = Math.max(top, s); }
+        if (cur === a) env = e.map(function (v) { return Math.min(1, Math.max(0, v / top - .06) * 1.7); });
+      }, function () { });
+    } catch (e) { }
+  }
+  function level() { return env[Math.round(cur.currentTime * 50)] || 0; }
+  function listen() {
+    var a = window._gcTtsAudio; if (a !== cur) { cur = a; if (a) decode(a); }
+    var on = a && !a.paused && !a.ended && a.currentTime > 0, syn = !on && window.speechSynthesis && speechSynthesis.speaking && room.classList.contains('active');
+    cast.c.level = on && env ? level : null; if (on && !env || syn) cast.c.left = Math.max(cast.c.left, .3); else if (!on) cast.c.left = 0;
+  }
+  function lost() { document.body.classList.add('stage-flat'); }
+  var cast = window.__cast = new BizCast(cv, {
+    cast: 'duo', w: woman(), bg: scene(), tick: listen, lost: lost,
+    layout: function (W, H) { var on = room.classList.contains('active'), n = W < 760; return on ? { bg: [.5, .5], c: [.5, Math.min(H * .97, W * 1.95)], s: null } : { bg: [n ? .3 : .5, .5], c: [n ? .5 : .72, n ? H * .98 : Math.min(H * .92, W * .7)], s: null }; }
+  });
+  cast.s.show = cast.s.showT = 0; cast.ready.catch(lost);
+  function look() { cast.who(woman()); }
+  document.querySelectorAll('.avatar-opt').forEach(function (o) { o.tabIndex = 0; o.setAttribute('role', 'button'); o.addEventListener('click', look); o.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.click(); } }); });
+  if (place) place.addEventListener('change', function () { cast.bg(scene()); });
+  function move() { var on = room.classList.contains('active'); document.body.classList.toggle('stage-on', on); hero.hidden = on; (on ? disp : hero).prepend(cv); cast.go(); }
+  new MutationObserver(move).observe(room, { attributes: true, attributeFilter: ['class'] }); if (room.classList.contains('active')) move();
+})();

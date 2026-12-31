@@ -355,7 +355,7 @@ function initFaceMesh(videoEl){
       }
     });
     faceInterval=setInterval(function(){
-      if(faceActive&&videoEl.readyState>=2)try{faceMeshInstance.send({image:videoEl});}catch(e){}
+      if(faceActive&&!window._fmBusy&&videoEl.readyState>=2){window._fmBusy=true;try{Promise.resolve(faceMeshInstance.send({image:videoEl})).catch(function(){}).then(function(){window._fmBusy=false;});}catch(e){window._fmBusy=false;}}
     },500);
   }catch(e){}
 }

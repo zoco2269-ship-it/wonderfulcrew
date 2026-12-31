@@ -444,7 +444,7 @@ function initFaceMesh(videoEl){
         if(Math.abs(eyeL.y-eyeR.y)>0.02)faceStats.headTiltFrames++;
       }
     });
-    setInterval(function(){if(faceAnalysisActive&&videoEl.readyState>=2)try{faceMeshInstance.send({image:videoEl});}catch(e){}},500);
+    setInterval(function(){if(faceAnalysisActive&&!window._fmBusy&&videoEl.readyState>=2){window._fmBusy=true;try{Promise.resolve(faceMeshInstance.send({image:videoEl})).catch(function(){}).then(function(){window._fmBusy=false;});}catch(e){window._fmBusy=false;}}},500);
   }catch(e){}
 }
 function getFaceReport(){

@@ -137,8 +137,10 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 </script>
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=1">
 </head>
-<body>
+<body class="stage stage-page">
 
 <nav>
   <a href="practice-foreign.html" class="nav-logo">Wonderful<span>Crew</span></a>
@@ -156,12 +158,13 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
     <a href="login.html" style="display:inline-flex;align-items:center;padding:9px 20px;border-radius:24px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;font-family:inherit;font-size:0.82rem;font-weight:600;text-decoration:none;">로그인</a>
   </div>
 </nav>
+<nav class="modes" aria-label="연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub" aria-current="page">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></nav>
 
-<div class="hero">
+<div class="hero" data-cast="two" data-bg="bg-room"><div class="hero-card">
   <div class="label">Discussion Practice</div>
   <h1>디스커션 <em>연습</em></h1>
   <p>항공사마다 디스커션 형식이 달라요.<br>본인 지원 항공사에 맞는 유형을 골라서 실전처럼 연습하세요.</p>
-</div>
+</div></div>
 
 <section><div class="wrap">
 
@@ -252,5 +255,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
   </details>
 </section>
 <footer>© 2026 WonderfulCrew. Premium Cabin Crew Coaching.<br><span style="font-size:0.72rem;color:rgba(255,255,255,0.35);">사업자등록번호 : 441-87-03214 | 통신판매업번호 : 제 2024-서울마포-3057 호</span></footer>
+<script src="/js/biz-cast.js?v=19"></script>
+<script src="/js/stage.js?v=1"></script>
 </body>
 </html>

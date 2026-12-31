@@ -159,13 +159,16 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 </script>
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=1">
 </head>
-<body>
+<body class="stage">
 
-<nav>
-  <a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a>
+<nav class="top">
+  <a href="/practice-foreign-en" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">InterviewTalk</a>
   <a href="#" class="nav-back" onclick="goBack();return false;">← Back</a>
 </nav>
+<nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en">Discussion</a><a href="/roleplay-practice-en" aria-current="page">Role-play</a><a href="/final-en">Final interview</a></nav>
 <script>
 function goBack(){
   var interview=document.getElementById('interview');
@@ -196,8 +199,8 @@ window.addEventListener('popstate',function(){
 
   <div style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:10px;letter-spacing:0.06em;">Choose Interviewer</div>
   <div class="avatar-grid" style="grid-template-columns:1fr 1fr;max-width:300px;margin:0 auto 20px;" id="avatar-grid">
-    <div class="avatar-opt sel" data-avatar="👨🏻" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="images/man-interviewer.png" alt="Male" style="width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 8px;border:2px solid rgba(201,168,76,0.3);">Male Interviewer</div>
-    <div class="avatar-opt" data-avatar="👩🏻" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="images/woman-interviewer.png" alt="Female" style="width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 8px;border:2px solid rgba(201,168,76,0.3);">Female Interviewer</div>
+    <div class="avatar-opt sel" data-avatar="👨🏻" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-man.webp" alt="Male" style="width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 8px;border:2px solid rgba(201,168,76,0.3);">Male Interviewer</div>
+    <div class="avatar-opt" data-avatar="👩🏻" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-woman.webp" alt="Female" style="width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 8px;border:2px solid rgba(201,168,76,0.3);">Female Interviewer</div>
   </div>
 
   <div class="setup-grid" style="grid-template-columns:1fr 1fr;max-width:440px;margin:0 auto 24px;">
@@ -505,9 +508,9 @@ var SCENARIO_SETS={
   ]
 };
 // All three medical modes share the same scenario pool
-SCENARIO_SETS_EN['medical-watch']=SCENARIO_SETS_EN.medical;
-SCENARIO_SETS_EN['medical-doctor']=SCENARIO_SETS_EN.medical;
-SCENARIO_SETS_EN['medical-patient']=SCENARIO_SETS_EN.medical;
+SCENARIO_SETS['medical-watch']=SCENARIO_SETS.medical;
+SCENARIO_SETS['medical-doctor']=SCENARIO_SETS.medical;
+SCENARIO_SETS['medical-patient']=SCENARIO_SETS.medical;
 
 // Learning-focus meta per mode (shown as an educational card after the demo)
 var MEDICAL_MODE_META={
@@ -672,7 +675,7 @@ function initFaceMesh(videoEl){
         if(Math.abs(eyeL.y-eyeR.y)>0.02)faceStats.headTiltFrames++;
       }
     });
-    setInterval(function(){if(faceAnalysisActive&&videoEl.readyState>=2)try{faceMeshInstance.send({image:videoEl});}catch(e){}},500);
+    setInterval(function(){if(faceAnalysisActive&&!window._fmBusy&&videoEl.readyState>=2){window._fmBusy=true;try{Promise.resolve(faceMeshInstance.send({image:videoEl})).catch(function(){}).then(function(){window._fmBusy=false;});}catch(e){window._fmBusy=false;}}},500);
   }catch(e){}
 }
 function getFaceReport(){
@@ -1497,5 +1500,7 @@ function r(){return Math.floor(Math.random()*36)+50;}
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=3"></script>
+<script src="/js/biz-cast.js?v=19"></script>
+<script src="/js/stage.js?v=1"></script>
 </body>
 </html>

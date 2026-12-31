@@ -94,8 +94,10 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice"},{"@type":"ListItem","position":3,"name":"Discussion Hub","item":"https://www.wonderfulcrew.com/discussion-hub-en"}]}
 </script>
-<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1A2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"></head>
-<body>
+<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1A2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=1">
+</head>
+<body class="stage stage-page">
 
 <nav>
   <a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a>
@@ -114,12 +116,13 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
     <a href="discussion-hub.html" style="display:inline-flex;align-items:center;padding:7px 14px;border-radius:20px;border:1px solid var(--gold-pale);color:var(--text-mid);font-size:0.78rem;font-weight:600;text-decoration:none;">KO</a>
   </div>
 </nav>
+<nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en" aria-current="page">Discussion</a><a href="/roleplay-practice-en">Role-play</a><a href="/final-en">Final interview</a></nav>
 
-<div class="hero">
+<div class="hero" data-cast="two" data-bg="bg-room"><div class="hero-card">
   <div class="label">Discussion Practice</div>
   <h1>Group Discussion <em>Hub</em></h1>
   <p>Each airline has its own discussion format.<br>Pick the format that matches the airline you are applying to and rehearse in real conditions.</p>
-</div>
+</div></div>
 
 <section><div class="wrap">
 
@@ -210,5 +213,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
   </details>
 </section>
 <footer>© 2026 WonderfulCrew. Premium Cabin Crew Coaching.</footer>
+<script src="/js/biz-cast.js?v=19"></script>
+<script src="/js/stage.js?v=1"></script>
 </body>
 </html>

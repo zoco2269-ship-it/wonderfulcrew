@@ -37,11 +37,12 @@ function call(handler, body) {
 const VOICE = 'Leda', NO_THINK = { type: 'disabled' }; // 바로 대답하도록 생각 단계는 끈다
 const voice = (text, gender, style) => text ? call(tts, { text, lang: 'ko-KR', gender, style }).then(r => r.audioContent, () => null) : null;
 
-// 대답을 정해진 모양으로 받는다. 모양이 어긋나거나 잠깐 실패하면 한 번만 다시 묻는다
+// 대답을 정해진 모양으로 받는다. 모양이 없이 말만 오면 그 말을 그대로 쓰고, 실패하면 한 번만 다시 묻는다
 async function answer(body) {
   for (let k = 0; ; k++) {
     try {
-      const r = await call(ai, body), o = JSON.parse(((r.content && r.content[0] && r.content[0].text) || '').match(/\{[\s\S]*\}/)[0]);
+      const r = await call(ai, body), t = ((r.content && r.content[0] && r.content[0].text) || '').trim(), m = t.match(/\{[\s\S]*\}/);
+      const o = m ? JSON.parse(m[0]) : { reply: /[{}]/.test(t) ? '' : t.replace(/^(고객|면접관)\s*:\s*/, '').replace(/^["“”]+|["“”]+$/g, '') };
       if (!String(o.reply || '').trim()) throw Error('empty reply');
       return o;
     } catch (e) { if (k) throw e; console.warn('[biz-talk] retry', e && e.message); }
@@ -59,7 +60,7 @@ module.exports = async function (req, res) {
   const turn = (log.length + 1) / 2, clean = s => String(s || '').replace(/\s+/g, ' ').slice(0, 220);
   const talk = [A + scene[1]].concat(log.map((t, i) => (i % 2 ? A : B) + clean(t))).join('\n');
   try {
-    const msg = { role: 'user', content: '<대화>\n' + talk + '\n</대화>' };
+    const msg = { role: 'user', content: '<대화>\n' + talk + '\n</대화>' + (b.coach ? '' : '\n\n정해진 JSON 한 줄로만 출력하세요.') };
     if (b.coach) {
       const c = await call(ai, { prompt_key: job ? 'job_coach_ko' : 'biz_coach_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2] }, messages: [msg] }), coach = clean(c.content && c.content[0] && c.content[0].text);
       if (!coach) throw Error('empty coach');

@@ -6,6 +6,7 @@ const ROUTES = {
   "/api/image-check": () => import("./api/image-check.js"),
   "/api/photo-finish": () => import("./api/photo-finish.js"),
   "/api/ai": () => import("./api/ai.js"),
+  "/api/biz-talk": () => import("./api/biz-talk.js"),
   "/api/tts": () => import("./api/tts.js"),
   "/api/stt": () => import("./api/stt.js"),
   "/api/news": () => import("./api/news.js"),

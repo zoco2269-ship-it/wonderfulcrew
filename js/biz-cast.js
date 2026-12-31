@@ -1,0 +1,129 @@
+// 3D 캐릭터 연기 엔진 (WebGL, 외부 라이브러리 없음): 입모양·눈깜빡임·고개를 그림 위에서 따로 움직인다
+(function () {
+  var B = '/images/biz3d/', cache = {};
+  // 얼굴 좌표: 800px 확대 격자 기준 [x,y] → 그림 px 로 변환 (ox,oy + v/4)
+  var FACE = [
+    { o: [320, 160], open: 1,
+      e: [[[185, 268], [225, 232], [270, 210], [310, 198], [345, 205], [356, 250]], [[185, 268], [215, 282], [260, 290], [310, 293], [345, 282], [356, 252]],
+        [[480, 208], [500, 165], [530, 140], [558, 132], [576, 160]], [[480, 210], [500, 224], [530, 239], [552, 238], [576, 200]]],
+      m: [[[328, 638], [360, 592], [395, 562], [450, 550], [500, 541], [536, 530], [552, 540]], [[328, 640], [360, 656], [420, 660], [480, 656], [520, 640], [544, 592], [552, 545]]] },
+    { o: [320, 160], open: 0,
+      e: [[[175, 250], [210, 215], [260, 185], [300, 177], [335, 190], [350, 235]], [[175, 250], [210, 262], [260, 270], [300, 273], [335, 263], [350, 237]],
+        [[480, 215], [500, 165], [530, 140], [555, 132], [578, 160]], [[480, 217], [500, 232], [530, 239], [560, 229], [578, 190]]],
+      m: [[[265, 487], [310, 507], [360, 520], [410, 525], [470, 525], [520, 512], [555, 490]]] },
+    { o: [270, 170], open: 0,
+      e: [[[505, 312], [525, 268], [560, 225], [600, 222], [650, 240], [700, 280], [755, 305]], [[505, 314], [530, 337], [560, 347], [620, 358], [660, 351], [700, 326], [755, 307]],
+        [[228, 170], [242, 128], [270, 115], [300, 140], [325, 200], [338, 270]], [[228, 185], [245, 242], [275, 257], [310, 267], [338, 276]]],
+      m: [[[262, 555], [300, 590], [340, 612], [390, 620], [440, 622], [492, 618]]] },
+    { o: [270, 170], open: 1,
+      e: [[[495, 325], [520, 270], [555, 232], [600, 235], [650, 255], [700, 290], [750, 312]], [[495, 327], [525, 347], [560, 366], [610, 371], [650, 366], [700, 337], [750, 316]],
+        [[214, 180], [235, 145], [265, 138], [295, 165], [315, 220], [325, 285]], [[214, 187], [235, 232], [265, 259], [300, 276], [325, 287]]],
+      m: [[[262, 570], [290, 585], [330, 600], [380, 612], [430, 620], [480, 622], [518, 615]], [[262, 572], [275, 602], [300, 627], [340, 647], [400, 657], [440, 653], [480, 636], [518, 617]]] }
+  ];
+  function at(p, x) { for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
+  function lit(p, o) { var x0 = p[0][0], x1 = p[p.length - 1][0], v = []; for (var i = 0; i < 8; i++) v.push((o[1] + at(p, x0 + (x1 - x0) * i / 7) / 4).toFixed(2)); return 'vec4(' + v.slice(0, 4) + '),vec4(' + v.slice(4) + ')'; }
+  function xs(p, o) { return (o[0] + p[0][0] / 4).toFixed(2) + ',' + (o[0] + p[p.length - 1][0] / 4).toFixed(2); }
+  var poses = FACE.map(function (f, i) {
+    var e = f.e, m = f.m;
+    return 'if(k==' + i + '){eye(' + (i < 2 ? '1.5' : '4.5') + ',p,' + xs(e[0], f.o) + ',' + lit(e[0], f.o) + ',' + lit(e[1], f.o) + ');eye(' + (i < 2 ? '1.5' : '4.5') + ',p,' + xs(e[2], f.o) + ',' + lit(e[2], f.o) + ',' + lit(e[3], f.o) + ');' +
+      (f.open ? 'shut(p,' + xs(m[0], f.o) + ',' + lit(m[0], f.o) + ',' + lit(m[1], f.o) + ');' : 'part(p,' + xs(m[0], f.o) + ',' + lit(m[0], f.o) + ');') + '}';
+  }).join('');
+  var VS = 'attribute vec2 p;uniform vec4 box;varying vec2 v;void main(){v=vec2(p.x,1.-p.y);gl_Position=vec4(box.xy+p*box.zw,0.,1.);}';
+  var FS = 'precision highp float;varying vec2 v;uniform sampler2D a,b;uniform int pa,pb;uniform float mixv,blink,open,ang,nod,lean,breath,alpha;uniform vec2 sz,piv;vec3 ink;float cov;' +
+    'float crv(float s,vec4 a,vec4 b){s*=7.;float r=mix(a.x,a.y,clamp(s,0.,1.));r=mix(r,a.z,clamp(s-1.,0.,1.));r=mix(r,a.w,clamp(s-2.,0.,1.));r=mix(r,b.x,clamp(s-3.,0.,1.));r=mix(r,b.y,clamp(s-4.,0.,1.));r=mix(r,b.z,clamp(s-5.,0.,1.));return mix(r,b.w,clamp(s-6.,0.,1.));}' +
+    // 눈: 윗눈꺼풀이 속눈썹을 끌고 내려온다
+    'void eye(float l,inout vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.||blink<.01)return;float T=crv(s,t,u),g=l*min(1.,blink*4.),q=(crv(s,c,d)-T)*blink,y=p.y-T,h=5.+l*1.6,e=l+1.5;if(y>-h&&y<q){if(y>q-e)p.y=T+y-q+g;else p.y=T-h+(y+h)*(h-1.5)/(h+q-e);}}' +
+    // 벌린 입 그림: 아랫입술과 턱이 올라와 다문다
+    'void shut(inout vec2 p,float x0,float x1,vec4 t,vec4 u,vec4 c,vec4 d){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),m=max(0.,crv(s,c,d)-T),q=m*open,y=p.y-T,R=30.;if(y>q&&y<m+R)p.y=T+m+(y-q)*R/(m+R-q);float e=1.-smoothstep(0.,1.3,abs(y-q));cov=e*.62*smoothstep(0.,3.,m)*(1.-open);ink=vec3(.3,.1,.08);}' +
+    // 다문 입 그림: 입술선 사이를 벌린다
+    'void part(inout vec2 p,float x0,float x1,vec4 t,vec4 u){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),q=open*13.*pow(max(0.,4.*s*(1.-s)),.7),y=p.y-T,R=32.;if(y>0.&&y<R){if(y<q){cov=smoothstep(0.,1.,y)*smoothstep(0.,1.,q-y);ink=mix(vec3(.9,.87,.84),vec3(.3,.08,.08),smoothstep(-.5,.5,y-min(3.2,q*.32)));ink=mix(ink,vec3(.78,.36,.34),smoothstep(7.5,9.5,y));}p.y=T+max(0.,y-q)*R/(R-q);}}' +
+    'vec4 look(sampler2D x,int k,vec2 p){cov=0.;ink=vec3(0.);' + poses + 'if(p.x<0.||p.y<0.||p.x>sz.x||p.y>sz.y)return vec4(0.);vec4 c=texture2D(x,p/sz);return vec4(mix(c.rgb,ink*c.a,cov),c.a);}' +
+    'vec2 rot(vec2 p,vec2 o,float r){p-=o;float c=cos(r),s=sin(r);return o+vec2(c*p.x+s*p.y,c*p.y-s*p.x);}' +
+    'void main(){if(pa<0){gl_FragColor=vec4(mix(texture2D(a,v).rgb,texture2D(b,v).rgb,mixv),1.);return;}' +
+    'vec2 p=rot(v*sz,vec2(piv.x,sz.y),lean);p.y-=breath*(1.-p.y/sz.y);float w=1.-smoothstep(piv.y-55.,piv.y+45.,p.y);p=rot(p,piv,ang*w);p.y-=nod*w;' +
+    'vec4 c=look(a,pa,p);if(mixv>.004)c=mix(c,look(b,pb,p),mixv);gl_FragColor=c*alpha;}';
+
+  function img(n) { return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = B + n + '.webp'; })); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  // 배우 한 명. pose 0/1 = 고객(화남/만족) 또는 직원(듣기/말하기)
+  function Actor(who) {
+    this.p = who === 'c' ? [0, 1] : [2, 3]; this.sz = who === 'c' ? [768, 864] : [848, 864]; this.piv = who === 'c' ? [285, 405] : [395, 405];
+    this.pose = 0; this.mix = 0; this.open = 0; this.level = null; this.left = 0; this.syl = 0; this.want = 0; this.next = rnd(1.5, 3); this.bl = -1;
+    this.a = this.at = this.av = this.n = this.nt = this.nv = this.l = 0; this.beat = 0; this.show = this.showT = 1;
+  }
+  Actor.prototype.say = function (sec) { this.left = sec; this.syl = 0; this.beat = 0; };
+  Actor.prototype.set = function (p) { if (p !== this.pose) { this.pose = p; this.bl = 0; } };
+  Actor.prototype.step = function (dt, t) {
+    var talk = this.level || this.left > 0;
+    this.mix += Math.sign(this.pose - this.mix) * Math.min(Math.abs(this.pose - this.mix), dt / .2);
+    this.show += Math.sign(this.showT - this.show) * Math.min(Math.abs(this.showT - this.show), dt / .45);
+    if (this.level) this.want = this.level();
+    else if (this.left > 0) { this.left -= dt; this.syl -= dt; if (this.syl <= 0) { this.syl = rnd(.09, .17); this.want = this.want > .45 ? rnd(.05, .3) : Math.random() < .1 ? 0 : rnd(.55, 1); if (this.left <= .12) this.want = 0; } }
+    else this.want = 0;
+    this.open += (this.want - this.open) * Math.min(1, dt * 20);
+    // 고개: 말할 때는 강조하듯, 들을 때는 천천히. 스프링으로 부드럽게
+    this.beat -= dt;
+    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; }
+    var k = talk ? 38 : 16, c = 2 * Math.sqrt(k);
+    this.av += ((this.at - this.a) * k - this.av * c) * dt; this.a += this.av * dt;
+    this.nv += ((this.nt - this.n) * k - this.nv * c) * dt; this.n += this.nv * dt;
+    this.l += ((talk ? .011 : 0) - this.l) * Math.min(1, dt * 2.5);
+    if (this.bl >= 0) { this.bl += dt; if (this.bl > .2) { this.bl = -1; this.next = rnd(2.2, 4.8); } } else if ((this.next -= dt) <= 0) this.bl = 0;
+    this.blink = this.bl < 0 ? 0 : Math.sin(Math.min(1, this.bl / .2) * Math.PI); this.blink = Math.min(1, this.blink * 1.35);
+    this.breath = Math.sin(t * 1.5 + this.sz[0]) * 1.6;
+  };
+
+  // opt: bg 배경 이름, layout(W,H) → {bg:[x비율,y비율], c:[중심x비율,높이px], s:[...]}, tick(dt,t)
+  window.BizCast = function (cv, opt) {
+    var gl = cv.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'low-power' }), self = this;
+    this.c = new Actor('c'); this.s = new Actor('s'); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!gl) { this.ready = Promise.reject(Error('webgl')); return; }
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }
+    var P, U = {}, T = {}, W, H, clock = 0, last = 0, seen = true, raf = 0, bg = [null, null], bm = 0;
+    function init() {
+      P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P);
+      if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error('link'); gl.useProgram(P);
+      'box a b pa pb mixv blink open ang nod lean breath alpha sz piv'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+      var l = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.uniform1i(U.a, 0); gl.uniform1i(U.b, 1);
+    }
+    function tex(n) {
+      return T[n] ? Promise.resolve(T[n]) : img(n).then(function (im) {
+        var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k[0], k[1]); });
+        return T[n] = x;
+      });
+    }
+    function size() { var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = Math.max(1, Math.round(W * d)); cv.height = Math.max(1, Math.round(H * d)); gl.viewport(0, 0, cv.width, cv.height); }
+    function box(x, y, w, h) { gl.uniform4f(U.box, x / W * 2 - 1, 1 - (y + h) / H * 2, w / W * 2, h / H * 2); }
+    function quad(a, b) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    function actor(o, pos, tx) {
+      if (!pos || o.show < .01) return; var h = pos[1], w = h * o.sz[0] / 864, e = 1 - Math.pow(1 - o.show, 3);
+      box(W * pos[0] - w * o.piv[0] / o.sz[0] + (1 - e) * W * .12, H - h + 8, w, h);
+      gl.uniform1i(U.pa, o.p[0]); gl.uniform1i(U.pb, o.p[1]); gl.uniform1f(U.mixv, o.mix); gl.uniform1f(U.blink, o.blink || 0); gl.uniform1f(U.open, o.open); gl.uniform1f(U.ang, o.a); gl.uniform1f(U.nod, o.n);
+      gl.uniform1f(U.lean, o === self.c ? o.l : -o.l); gl.uniform1f(U.breath, o.breath || 0); gl.uniform1f(U.alpha, e); gl.uniform2f(U.sz, o.sz[0], o.sz[1]); gl.uniform2f(U.piv, o.piv[0], o.piv[1]); quad(tx[0], tx[1]);
+    }
+    function draw() {
+      if (!bg[1] || !W) return; var L = opt.layout(W, H), k = Math.max(W / 1536, H / 864), w = 1536 * k, h = 864 * k;
+      gl.uniform1i(U.pa, -1); gl.uniform1f(U.mixv, bm); box((W - w) * L.bg[0], (H - h) * L.bg[1], w, h); quad(bg[0] || bg[1], bg[1]);
+      actor(self.c, L.c, [T['customer-upset'], T['customer-happy']]); actor(self.s, L.s, [T['staff-listen'], T['staff-speak']]);
+    }
+    function tick(now) {
+      raf = 0; var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt; bm = Math.min(1, bm + dt / .4);
+      if (opt.tick) opt.tick(dt, clock); self.c.step(dt, clock); self.s.step(dt, clock); draw(); go();
+    }
+    function go() { if (!raf && self.playing && seen && !document.hidden) raf = requestAnimationFrame(tick); }
+    this.go = function () { last = performance.now(); go(); };
+    this.draw = function () { bm = 1; [self.c, self.s].forEach(function (o) { o.mix = o.pose; o.show = o.showT; }); draw(); };
+    this.bg = function (n) { return tex(n).then(function (x) { bg = [bg[1], x]; bm = bg[0] ? 0 : 1; if (!self.playing) self.draw(); }); };
+    try { init(); } catch (e) { this.ready = Promise.reject(e); return; }
+    this.ready = Promise.all(['customer-upset', 'customer-happy', 'staff-listen', 'staff-speak'].map(tex).concat(this.bg(opt.bg))).then(function () {
+      size(); self.draw(); new ResizeObserver(function () { size(); draw(); }).observe(cv);
+      new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; self.go(); }).observe(cv);
+      document.addEventListener('visibilitychange', self.go); self.go();
+    });
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.playing = false; if (opt.lost) opt.lost(); });
+  };
+})();

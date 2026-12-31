@@ -39,7 +39,7 @@
     function native() {
       return new Promise(function (ok, no) {
         var r = new SR(), text = '', t = 0, over = false; r.lang = 'ko-KR'; r.interimResults = true; r.continuous = !phone;
-        function fin(cancel) { if (over) return; over = true; clearTimeout(t); stopListen = null; try { r.stop(); } catch (e) { } ok(cancel === true ? null : text.trim()); }
+        function fin(cancel) { if (over) return; over = true; clearTimeout(t); stopListen = null; try { r.stop(); } catch (e) { } if (cancel !== true && !text) listen.rec = true; ok(cancel === true ? null : text.trim()); }
         function wait(ms) { clearTimeout(t); t = setTimeout(fin, ms); }
         stopListen = fin; wait(9000);
         r.onresult = function (e) { if (over || id !== run) return; text = ''; for (var i = 0; i < e.results.length; i++) text += e.results[i][0].transcript + ' '; level = .9; say('나', text.trim(), 'me'); wait(1500); if (text.length > 210) fin(); };

@@ -20,6 +20,7 @@ const JOBS = [
   ['카페·외식 매장 매니저', '동료가 손님께 퉁명스럽게 말하는 걸 봤습니다. 어떻게 하시겠어요?'],
   ['공공기관 민원 담당', '규정으로는 안 되는 일을 민원인이 눈물로 부탁합니다. 어떻게 하시겠어요?']
 ];
+const WOMAN = [1, 0, 0, 1, 0, 1]; // 화면의 고객 성별과 목소리를 맞춘다 (js/biz-talk.js 와 같은 순서)
 const MAX = 5, hits = new Map();
 function limited(ip) {
   const now = Date.now(), a = (hits.get(ip) || []).filter(t => now - t < 600000);
@@ -71,7 +72,7 @@ module.exports = async function (req, res) {
     const o = await answer({ prompt_key: 'biz_customer_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2], turn, max: MAX }, messages: [msg] }), // 한두 마디로는 풀리지 않는다
       anger = Math.max([60, 42, 20][turn - 1] || 5, Math.min(100, Math.round(+o.anger) || 60)), end = turn >= MAX || (turn >= 3 && anger <= 30);
     const reply = clean(o.reply);
-    res.status(200).json({ reply, anger, end, audio: await voice(reply, 'male') });
+    res.status(200).json({ reply, anger, end, audio: await (WOMAN[b.scene] ? voice(reply, 'female', 'Zephyr') : voice(reply, 'male')) });
   } catch (e) {
     console.error('[biz-talk]', e && e.message);
     res.status(502).json({ error: 'reply failed' });

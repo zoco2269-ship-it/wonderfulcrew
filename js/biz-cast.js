@@ -49,11 +49,29 @@
         [[132, 180], [160, 200], [192, 232], [240, 244], [288, 244], [328, 246]],
         [[506, 264], [536, 224], [568, 196], [600, 186], [640, 190], [680, 216], [708, 236]],
         [[506, 266], [536, 276], [592, 286], [640, 280], [676, 260], [708, 244]]],
-      m: [[[220, 496], [264, 513], [320, 525], [384, 534], [448, 540], [504, 546], [540, 538]], [[220, 498], [248, 544], [280, 576], [320, 600], [376, 616], [424, 612], [464, 596], [504, 568], [540, 539]]] }
+      m: [[[220, 496], [264, 513], [320, 525], [384, 534], [448, 540], [504, 546], [540, 538]], [[220, 498], [248, 544], [280, 576], [320, 600], [376, 616], [424, 612], [464, 596], [504, 568], [540, 539]]] },
+    // 여성 고객 화남/만족
+    { o: [365, 150], open: 1, l: 3.5,
+      e: [[[108, 236], [140, 212], [180, 184], [220, 172], [260, 170], [295, 185], [320, 235]], [[108, 238], [140, 262], [180, 277], [230, 280], [280, 274], [320, 245]],
+        [[475, 238], [485, 195], [505, 160], [535, 138], [565, 138], [590, 165]], [[475, 240], [505, 242], [545, 240], [570, 225], [590, 190]]],
+      m: [[[312, 570], [345, 548], [370, 543], [400, 528], [440, 526], [489, 518]], [[312, 574], [340, 583], [400, 586], [440, 582], [470, 570], [489, 522]]] },
+    { o: [365, 150], open: 0, l: 3.5,
+      e: [[[115, 240], [145, 212], [190, 182], [240, 172], [280, 180], [305, 200], [320, 255]], [[115, 242], [150, 262], [200, 280], [250, 285], [290, 277], [320, 257]],
+        [[470, 250], [485, 205], [505, 170], [535, 145], [565, 145], [590, 170]], [[470, 252], [500, 250], [540, 250], [565, 235], [590, 195]]],
+      m: [[[262, 516], [300, 530], [350, 543], [400, 547], [440, 544], [480, 530], [498, 516]]] },
+    // 여성 지원자 긴장/자신감
+    { o: [250, 200], open: 0, l: 4.5,
+      e: [[[440, 265], [455, 200], [485, 158], [525, 143], [580, 148], [640, 180], [715, 225]], [[440, 275], [480, 294], [520, 302], [580, 300], [630, 283], [680, 245], [715, 227]],
+        [[65, 175], [85, 145], [115, 130], [145, 132], [180, 150], [210, 190], [230, 270]], [[65, 200], [85, 245], [120, 274], [150, 281], [190, 277], [230, 272]]],
+      m: [[[203, 602], [240, 600], [290, 606], [330, 605], [380, 613], [435, 623]]] },
+    { o: [250, 200], open: 1, l: 4.5,
+      e: [[[440, 268], [455, 205], [485, 165], [525, 145], [580, 150], [640, 180], [715, 225]], [[440, 278], [480, 296], [520, 303], [580, 300], [630, 285], [680, 247], [715, 227]],
+        [[65, 180], [85, 148], [115, 130], [145, 135], [180, 155], [210, 195], [230, 272]], [[65, 205], [90, 250], [120, 272], [150, 281], [190, 277], [230, 274]]],
+      m: [[[192, 572], [230, 582], [270, 587], [320, 590], [370, 590], [420, 587], [478, 580]], [[192, 574], [215, 610], [245, 645], [280, 662], [320, 667], [370, 655], [430, 625], [478, 583]]] }
   ];
   var CAST = {
-    biz: { c: { p: [0, 1], sz: [768, 864], piv: [285, 405], t: ['customer-upset', 'customer-happy'] }, s: { p: [2, 3], sz: [848, 864], piv: [395, 405], t: ['staff-listen', 'staff-speak'] } },
-    job: { c: { p: [4, 5], sz: [768, 864], piv: [385, 380], t: ['interviewer-listen', 'interviewer-speak'] }, s: { p: [6, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-nervous', 'applicant-confident'] } },
+    biz: { c: { p: [0, 1], sz: [768, 864], piv: [285, 405], t: ['customer-upset', 'customer-happy'] }, s: { p: [2, 3], sz: [848, 864], piv: [395, 405], t: ['staff-listen', 'staff-speak'] }, cw: { p: [10, 11], sz: [768, 864], piv: [400, 395], t: ['customer-w-upset', 'customer-w-happy'] } },
+    job: { c: { p: [4, 5], sz: [768, 864], piv: [385, 380], t: ['interviewer-listen', 'interviewer-speak'] }, s: { p: [6, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-nervous', 'applicant-confident'] }, sw: { p: [12, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-nervous', 'applicant-w-confident'] } },
     crew: { c: { p: [8, 9], al: [-23, -3.3, -.146], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } }
   };
   function at(p, x) { for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
@@ -115,7 +133,7 @@
   // opt: bg 배경 이름, layout(W,H) → {bg:[x비율,y비율], c:[중심x비율,높이px], s:[...]}, tick(dt,t)
   window.BizCast = function (cv, opt) {
     var gl = cv.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'low-power' }), self = this;
-    var who = CAST[opt.cast || 'biz']; this.c = new Actor(who.c); this.s = new Actor(who.s); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var who = CAST[opt.cast || 'biz']; this.c = new Actor(opt.w && who.cw || who.c); this.s = new Actor(opt.w && who.sw || who.s); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!gl) { this.ready = Promise.reject(Error('webgl')); return; }
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }
     var P, U = {}, T = {}, W, H, clock = 0, last = 0, seen = true, raf = 0, bg = [null, null], bm = 0;
@@ -153,6 +171,11 @@
       if (opt.tick) opt.tick(dt, clock); self.c.step(dt, clock); self.s.step(dt, clock); draw(); go();
     }
     function go() { if (!raf && self.playing && seen && !document.hidden) raf = requestAnimationFrame(tick); }
+    // 같은 역할의 남녀를 바꾼다 (그림을 다 받은 뒤 바꿔서 빈 화면이 나오지 않게)
+    this.who = function (woman) {
+      var k = who.cw ? 'c' : 's', x = woman && who[k + 'w'] || who[k], o = self[k]; self.asked = x; if (o.t === x.t) return Promise.resolve();
+      return Promise.all(x.t.map(tex)).then(function () { if (self.asked !== x) return; o.p = x.p; o.sz = x.sz; o.piv = x.piv; o.t = x.t; if (!self.playing) self.draw(); });
+    };
     this.go = function () { last = performance.now(); go(); };
     this.draw = function () { bm = 1; [self.c, self.s].forEach(function (o) { o.mix = o.pose; o.show = o.showT; }); draw(); };
     this.bg = function (n) { return tex(n).then(function (x) { bg = [bg[1], x]; bm = bg[0] ? 0 : 1; if (!self.playing) self.draw(); }); };

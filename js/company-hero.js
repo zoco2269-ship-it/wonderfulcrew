@@ -17,7 +17,7 @@
   }
   function fallback() { hero.classList.remove('ready'); hero.classList.add('nogl'); scene(1); if (pause) pause.hidden = true; }
   cast = new BizCast(cv, {
-    cast: X.cast, bg: X.bg || 'cafe', lost: fallback,
+    cast: X.cast, w: X.w, bg: X.bg || 'cafe', lost: fallback,
     layout: function (W, H) {
       var n = W < 860, h = n ? Math.min(H * .47, W * .72) : Math.min(H * .76, W * .44);
       return { bg: [n ? X.bx || .3 : .5, .5], c: [n ? .22 : .53, h], s: [n ? .75 : .835, h] };

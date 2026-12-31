@@ -2,14 +2,14 @@
 (function () {
   var $ = function (i) { return document.getElementById(i); }, box = $('case'), cv = $('talk'); if (!box || !cv) return;
   var X = window.TALK_OPT || {}, job = X.cast === 'job', WHO = job ? '면접관이' : '고객이', NC = job ? 'AI 면접관' : 'AI 고객', NS = job ? '지원자' : '직원', D = window.BIZ_TALK, tabs = [].slice.call(document.querySelectorAll('.tabs button')), BG = X.bg || ['cafe', 'bg-hotel', 'bg-retail', 'bg-hospital', 'bg-airline', 'bg-public'];
-  var cap = $('cap'), state = $('cState'), hint = $('cHint'), mic = $('mic'), ex = $('ex'), mood = $('mood'), cur = 0, run = 0, log = [], opened = false, phase = 'idle', level = 0, stopListen = null, ctx = null;
+  var cap = $('cap'), state = $('cState'), hint = $('cHint'), mic = $('mic'), ex = $('ex'), mood = $('mood'), WOMAN = X.woman || [1, 0, 0, 1, 0, 1], cur = 0, run = 0, log = [], opened = false, phase = 'idle', level = 0, stopListen = null, ctx = null;
   var cast = new BizCast(cv, {
-    cast: X.cast, bg: BG[0], lost: function () { box.classList.add('nogl'); }, tick: function () { mic.style.setProperty('--l', level.toFixed(2)); if (phase === 'hear') level += ((Math.random() * .5 + .15) - level) * .12; },
+    cast: X.cast, w: WOMAN[0], bg: BG[0], lost: function () { box.classList.add('nogl'); }, tick: function () { mic.style.setProperty('--l', level.toFixed(2)); if (phase === 'hear') level += ((Math.random() * .5 + .15) - level) * .12; },
     layout: function (W, H) { var h = Math.min(H * .86, W * .78), two = cast && cast.s.showT; return { bg: [.5, .5], c: [slide(two ? .3 : .44), h], s: [.77, h] }; }
   });
   var sx = .44; function slide(to) { sx += (to - sx) * .08; if (!cast || !cast.playing) sx = to; return sx; }
   cast.s.show = cast.s.showT = 0; cast.ready.catch(function () { box.classList.add('nogl'); });
-  function clip(n) { return (X.audio || '/audio/biz/') + cur + '-' + n + '.mp3?v=1'; }
+  function clip(n) { return (X.audio || '/audio/biz/') + cur + '-' + n + '.mp3?v=2'; }
   function redraw() { if (!cast.playing && cast.draw) cast.draw(); }
   function say(who, text, cls) { cap.className = 'cap ' + (cls || ''); cap.firstElementChild.textContent = who; cap.lastElementChild.textContent = text; }
   function set(p, s, h) { phase = p; box.dataset.p = p; state.textContent = s; hint.textContent = h || ''; mic.setAttribute('aria-label', p === 'hear' ? '말하기 끝내기' : '마이크 켜고 답하기'); }
@@ -114,7 +114,7 @@
   };
   async function pick(i, focus) {
     cur = i; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; }); if (focus) tabs[i].focus();
-    box.setAttribute('aria-labelledby', 'tab' + i); $('cName').textContent = D[i][0]; $('cUse').textContent = D[i][1]; audio(); fresh(); var id = run; if (cast.bg) cast.bg(BG[i]).catch(function () { });
+    box.setAttribute('aria-labelledby', 'tab' + i); $('cName').textContent = D[i][0]; $('cUse').textContent = D[i][1]; audio(); fresh(); var id = run; if (cast.bg) { cast.bg(BG[i]).catch(function () { }); cast.who(WOMAN[i]).catch(function () { }); }
     set('talk', WHO + ' 말하고 있습니다', '마이크를 누르고 바로 답해 보세요'); await play('c', clip(0), D[i][2][0], id); if (id !== run) return;
     opened = true; set('idle', '이제 답해 보세요', '마이크를 누르고 말씀하세요');
   }
@@ -134,6 +134,6 @@
     if (i === n) return; n = i; var s = S[i], c = $('duoCap'); var me = s[3] === NS; d2.c.set(s[1]); d2.s.set(s[2]); d2[me ? 's' : 'c'].say(s[6]); d2[me ? 'c' : 's'].say(0); c.className = 'cap ' + (me ? 'me' : ''); c.firstElementChild.textContent = s[3]; c.lastElementChild.textContent = s[4];
     [].forEach.call(scr.querySelectorAll('.bars i'), function (b, k) { b.style.setProperty('--v', s[7][k] / 100); b.previousElementSibling.lastElementChild.textContent = s[7][k]; }); scr.querySelector('.ang b').textContent = s[5]; scr.querySelector('.ang i').style.setProperty('--v', s[5] / 100);
   }
-  var d2 = new BizCast(duo, { cast: X.cast, bg: X.duoBg || 'bg-hotel', lost: function () { duo.parentNode.classList.add('nogl'); }, layout: function (W, H) { var h = Math.min(H * .84, W * .72); return { bg: [.5, .5], c: [.27, h], s: [.75, h] }; }, tick: function (dt, t) { t %= 25; for (var i = S.length - 1; t < S[i][0];) i--; step(i); } });
+  var d2 = new BizCast(duo, { cast: X.cast, w: X.duoW === undefined ? 1 : X.duoW, bg: X.duoBg || 'bg-hotel', lost: function () { duo.parentNode.classList.add('nogl'); }, layout: function (W, H) { var h = Math.min(H * .84, W * .72); return { bg: [.5, .5], c: [.27, h], s: [.75, h] }; }, tick: function (dt, t) { t %= 25; for (var i = S.length - 1; t < S[i][0];) i--; step(i); } });
   d2.ready.then(function () { if (!d2.playing) { step(3); d2.draw(); } }).catch(function () { duo.parentNode.classList.add('nogl'); step(1); });
 })();

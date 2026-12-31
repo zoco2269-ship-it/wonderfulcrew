@@ -36,6 +36,17 @@ function call(handler, body) {
 const VOICE = 'Leda', NO_THINK = { type: 'disabled' }; // 바로 대답하도록 생각 단계는 끈다
 const voice = (text, gender, style) => text ? call(tts, { text, lang: 'ko-KR', gender, style }).then(r => r.audioContent, () => null) : null;
 
+// 대답을 정해진 모양으로 받는다. 모양이 어긋나거나 잠깐 실패하면 한 번만 다시 묻는다
+async function answer(body) {
+  for (let k = 0; ; k++) {
+    try {
+      const r = await call(ai, body), o = JSON.parse(((r.content && r.content[0] && r.content[0].text) || '').match(/\{[\s\S]*\}/)[0]);
+      if (!String(o.reply || '').trim()) throw Error('empty reply');
+      return o;
+    } catch (e) { if (k) throw e; console.warn('[biz-talk] retry', e && e.message); }
+  }
+}
+
 module.exports = async function (req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const h = req.headers || {}, b = req.body || {};
@@ -54,17 +65,12 @@ module.exports = async function (req, res) {
       return res.status(200).json({ coach, audio: await voice(coach, 'female', job ? 'Zephyr' : VOICE) });
     }
     if (job) {
-      const q = await call(ai, { prompt_key: 'job_interviewer_ko', thinking: NO_THINK, vars: { place: scene[0], turn, last: turn >= 4 ? '지금이 마지막입니다. 질문하지 말고, 지원자의 말 중 인상에 남은 것 하나를 짚으며 면접을 마칩니다.' : '이어지는 질문을 하나만 합니다.' }, messages: [msg] });
-      const j = JSON.parse(((q.content && q.content[0] && q.content[0].text) || '').match(/\{[\s\S]*\}/)[0]), say = clean(j.reply);
-      if (!say) throw Error('empty reply');
+      const j = await answer({ prompt_key: turn >= 4 ? 'job_close_ko' : 'job_interviewer_ko', thinking: NO_THINK, vars: { place: scene[0], turn }, messages: [msg] }), say = clean(j.reply);
       return res.status(200).json({ reply: say, anger: Math.max(5, Math.min(98, Math.round(+j.interest) || 40)), end: turn >= 4, audio: await voice(say, 'female', 'Zephyr') });
     }
-    const r = await call(ai, { prompt_key: 'biz_customer_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2], turn, max: MAX }, messages: [msg] });
-    const raw = (r.content && r.content[0] && r.content[0].text) || '', m = raw.match(/\{[\s\S]*\}/);
-    const o = JSON.parse(m[0]), // 한두 마디로는 풀리지 않는다
+    const o = await answer({ prompt_key: 'biz_customer_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2], turn, max: MAX }, messages: [msg] }), // 한두 마디로는 풀리지 않는다
       anger = Math.max([60, 42, 20][turn - 1] || 5, Math.min(100, Math.round(+o.anger) || 60)), end = turn >= MAX || (turn >= 3 && anger <= 30);
     const reply = clean(o.reply);
-    if (!reply) throw Error('empty reply');
     res.status(200).json({ reply, anger, end, audio: await voice(reply, 'male') });
   } catch (e) {
     console.error('[biz-talk]', e && e.message);

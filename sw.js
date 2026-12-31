@@ -1,5 +1,5 @@
 // WonderfulCrew Service Worker — Push + Offline shell cache
-const CACHE_NAME = 'wc-v6';
+const CACHE_NAME = 'wc-v7';
 const APP_SHELL = [
   '/practice-foreign.html',
   '/practice-foreign-en.html',

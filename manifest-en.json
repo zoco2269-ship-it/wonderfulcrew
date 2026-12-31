@@ -9,7 +9,7 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1A2340",
+  "background_color": "#FFFFFF",
   "theme_color": "#1A2340",
   "categories": ["education", "lifestyle", "productivity"],
   "icons": [

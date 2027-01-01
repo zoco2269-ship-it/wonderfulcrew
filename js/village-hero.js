@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s), hero = $('#vhero'), cv = $('#vh-cv'), 
 const ss = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 // 날아가는 길: 문(door)을 지나 일터 안을 보며 걷다가 면접관(rs)을 만난다
 const CREW = { door: 3.2, rs: 4.44, end: 5.14, ms: 6200 }, OTHER = { door: 1.75, rs: 3.15, end: 3.85, ms: 5400 };
+if (EN) { CREW.ms = 3900; OTHER.ms = 3500; }
 const ROOMS = [['항공사 승무원', 'bg-openday', 0, 'Cabin crew'], ['호텔 프런트', 'bg-hotel', 1, 'Hotel front desk'], ['면세점 판매', 'bg-retail', 2, 'Duty-free'], ['병원 코디네이터', 'bg-hospital', 3, 'Hospital'], ['카페 매니저', 'cafe', 4, 'Café manager'], ['공공기관 민원', 'bg-public', 5, 'Public service'], ['크루즈 승무원', 'bg-cruise', 9, 'Cruise crew']].map(r => EN ? [r[3], r[1], r[2]] : r);
 const MODES = EN ? [['Small talk', '/smalltalk-en'], ['Video interview', '/video-practice-en'], ['Discussion', '/discussion-hub-en'], ['Role-play', '/roleplay-practice-en'], ['Final interview', '/final-en']] : [['스몰톡', '/smalltalk'], ['비디오면접', '/video-practice'], ['디스커션', '/discussion-hub'], ['롤플레이', '/roleplay-practice'], ['파이널면접', '/final']];
 const HOME = [['일반 면접', '/interview-practice?type=interview'], ['비디오면접', '/video-practice?mode=domestic&lang=ko'], ['디스커션', '/discussion-practice-ko'], ['롤플레이', '/roleplay-practice-ko'], ['임원면접', '/interview-practice?type=executive']];
@@ -106,4 +107,4 @@ const go = () => import('/js/village3d.js?v=9').then(m => {
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); seen = false; if (fl) reset(); hero.classList.remove('on'); });
 }).catch(e => console.warn('[3d]', e && e.message));
 const all = $('#all'), more = $('#vh-more'); if (all && more) { more.onclick = () => all.showModal(); all.onclick = e => { if (e.target === all) all.close(); }; }
-if (document.readyState === 'complete') setTimeout(go, 100); else addEventListener('load', () => setTimeout(go, 100));
+requestAnimationFrame(() => setTimeout(go, 0)); // 아래쪽 사진을 기다리지 않고 바로 시작

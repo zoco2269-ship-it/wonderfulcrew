@@ -4,10 +4,12 @@
   // 랜딩 iframe 데모 임베드: ?embed=1이면 프로필 게이트 스킵 (콘텐츠 미리보기용)
   try{ if(new URLSearchParams(location.search).get('embed')==='1') return; }catch(e){}
   var page = location.pathname.split('/').pop() || '';
+  var EN = /-en(\.html)?$/.test(page);
+  if (EN && !/\.html$/.test(page)) page += '.html';
   var ADMIN_EMAILS_GATE = ['zoco2269@gmail.com','guswn5164@gmail.com'];
 
   // 절대 체크하지 않는 페이지
-  var SKIP_PAGES = ['login.html','login-en.html','profile-setup.html','terms.html','privacy.html','copyright.html'];
+  var SKIP_PAGES = ['login.html','login-en.html','profile-setup.html','profile-setup-en.html','terms-en.html','privacy-en.html','copyright-en.html','terms.html','privacy.html','copyright.html'];
   if (SKIP_PAGES.indexOf(page) !== -1) return;
 
   // 공개 페이지 (미로그인 통과, 단 로그인 사용자는 phone 검증)
@@ -23,7 +25,7 @@
     'culture-difference.html','culture-difference-en.html',
     'customer-service.html','customer-service-en.html',
     'english-interview.html','english-interview-en.html',
-    'press.html','insights.html'
+    'press.html','insights.html','contact-en.html','insights-en.html','press-en.html','job-interview-en.html'
   ];
 
   // ★ HARD BLOCK: 검증 진행 중 페이지 화이트아웃
@@ -147,7 +149,7 @@
         unblock();
       } else {
         localStorage.removeItem('wc_profile_done');
-        location.replace('profile-setup.html');
+        location.replace(EN ? 'profile-setup-en.html?redirect=' + encodeURIComponent(page) : 'profile-setup.html');
       }
     }catch(e){
       // 네트워크 에러 — 화이트아웃 풀어서 서비스 다운 방지 (단 캐시 무효 상태)

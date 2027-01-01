@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/nav-dropdown.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About You — WonderfulCrew</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{overflow-x:hidden;max-width:100vw;}
+:root{--gold:#C9A84C;--gold-light:#E8C96A;--gold-pale:#F5E9C8;--cream:#FAF7F0;--cream-dark:#F0EAD8;--navy:#1A2340;--navy-light:#2A3455;--text-dark:#1A1A1A;--text-mid:#3A3430;--text-muted:#5A5048;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"Noto Sans KR",sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:0 5%;height:68px;background:rgba(250,247,240,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.5rem;font-weight:400;color:var(--navy);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+#app{padding-top:68px;animation:fadeUp 0.4s ease;}
+.wrap{max-width:660px;margin:0 auto;padding:60px 24px;}
+.step-title{font-family:"Noto Serif KR",serif;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:400;color:var(--navy);line-height:1.35;margin-bottom:10px;}
+.step-title em{font-style:normal;color:var(--gold);}
+.step-sub{font-size:0.9rem;color:var(--text-muted);line-height:1.75;font-weight:400;margin-bottom:36px;}
+.gold-bar{width:36px;height:2px;background:var(--gold);margin-bottom:36px;}
+.trial-msg{background:#DDF3EF;color:#123B3A;padding:16px 20px;border-radius:12px;margin-bottom:24px;text-align:center;font-size:0.88rem;line-height:1.6;}
+.trial-msg b{color:#0B6F6C;font-weight:700;}
+.field{margin-bottom:18px;}
+.field-label{display:block;font-size:0.8rem;font-weight:700;color:var(--text-mid);margin-bottom:7px;}
+.field-label em{color:var(--gold);font-style:normal;}
+.field-input{width:100%;background:#fff;border:1.5px solid rgba(201,168,76,0.3);padding:11px 15px;color:var(--text-dark);font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;}
+.field-input:focus{border-color:var(--gold);}
+.radio-group{display:flex;flex-direction:column;gap:8px;}
+.radio-opt{display:flex;align-items:center;gap:12px;padding:11px 16px;background:#fff;border:1.5px solid rgba(201,168,76,0.25);cursor:pointer;transition:all 0.2s;}
+.radio-opt:hover{border-color:rgba(201,168,76,0.5);}
+.radio-opt.sel{border-color:var(--gold);background:rgba(201,168,76,0.05);}
+.radio-opt input{accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;}
+.radio-text{font-size:0.87rem;color:var(--text-mid);}
+.radio-opt.sel .radio-text{color:var(--navy);font-weight:600;}
+.btn-gold{width:100%;padding:14px;background:var(--gold);color:#fff;font-size:0.9rem;font-weight:700;letter-spacing:0.08em;border:none;cursor:pointer;font-family:inherit;transition:all 0.2s;margin-top:4px;}
+.btn-gold:hover:not(:disabled){background:var(--gold-light);}
+.btn-gold:disabled{background:#D9D2C0;color:rgba(255,255,255,0.85);cursor:not-allowed;opacity:0.7;}
+.notice{font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:14px;line-height:1.6;}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js?v=8"></script>
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+</head>
+<body>
+<nav><a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a><a href="#" onclick="(async function(){try{if(typeof signOut==='function')await signOut();}catch(e){}localStorage.removeItem('wc_user');location.replace('practice-foreign-en.html');})();return false;" style="position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:0.82rem;color:#8A8070;text-decoration:underline;">Sign out</a></nav>
+<div id="app">
+<div class="wrap">
+  <div class="trial-msg">You have <b>10 free practice sessions</b>. Tell us a little about you to begin.</div>
+  <h1 class="step-title">Tell us <em>about you</em></h1>
+  <p class="step-sub">We use this to match your level and suggest airlines.</p>
+  <div class="gold-bar"></div>
+  <div class="field"><label class="field-label">Name <em>*</em></label><input class="field-input" id="f-name" type="text" autocomplete="off"></div>
+  <div class="field"><label class="field-label">Age <em>*</em></label><input class="field-input" id="f-age" type="number" inputmode="numeric" min="15" max="80"></div>
+  <div class="field"><label class="field-label">Country <em>*</em></label><input class="field-input" id="f-region" type="text"></div>
+  <div class="field"><label class="field-label">Email <em>*</em></label><input class="field-input" id="f-email" type="email"></div>
+  <div class="field" style="margin-top:24px;">
+    <label class="field-label">Have you trained for cabin crew interviews? <em>*</em></label>
+    <div class="radio-group">
+      <label class="radio-opt"><input type="radio" name="edu" value="없음"><span class="radio-text">No, this is my first time</span></label>
+      <label class="radio-opt"><input type="radio" name="edu" value="독학"><span class="radio-text">I study on my own</span></label>
+      <label class="radio-opt"><input type="radio" name="edu" value="학원"><span class="radio-text">I took a class or course</span></label>
+      <label class="radio-opt"><input type="radio" name="edu" value="코칭"><span class="radio-text">I had one-to-one coaching</span></label>
+    </div>
+  </div>
+  <div class="field" style="margin-top:20px;">
+    <label class="field-label">Have you applied to an airline? <em>*</em></label>
+    <div class="radio-group">
+      <label class="radio-opt"><input type="radio" name="apply" value="없음"><span class="radio-text">Not yet</span></label>
+      <label class="radio-opt"><input type="radio" name="apply" value="서류탈락"><span class="radio-text">Yes, I did not pass the CV stage</span></label>
+      <label class="radio-opt"><input type="radio" name="apply" value="면접탈락"><span class="radio-text">Yes, I reached the interview</span></label>
+      <label class="radio-opt"><input type="radio" name="apply" value="다수재도전"><span class="radio-text">Yes, several times, and I am trying again</span></label>
+    </div>
+  </div>
+  <div class="field" style="margin-top:20px;">
+    <label class="field-label">Your English level <em>*</em></label>
+    <div class="radio-group">
+      <label class="radio-opt"><input type="radio" name="eng" value="기초"><span class="radio-text">Basic: simple greetings</span></label>
+      <label class="radio-opt"><input type="radio" name="eng" value="초중급"><span class="radio-text">Lower intermediate: I can speak, but not freely</span></label>
+      <label class="radio-opt"><input type="radio" name="eng" value="일상회화"><span class="radio-text">Conversational: everyday talk is comfortable</span></label>
+      <label class="radio-opt"><input type="radio" name="eng" value="원어민급"><span class="radio-text">Fluent or native</span></label>
+    </div>
+  </div>
+  <div style="margin-top:32px;"><button class="btn-gold" id="btn-submit" onclick="submitProfile()">Start →</button></div>
+  <div class="notice" id="submit-hint">Please answer every question to continue.</div>
+</div>
+</div>
+<script>
+// === 진단 비콘 — admin 에 흐름 추적 (page_visits 테이블) ===
+function wcTrace(label){
+  try{
+    var u=JSON.parse(localStorage.getItem('wc_user')||'{}');
+    if(!u||!u.id) return;
+    fetch('/api/track-visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:u.id,email:u.email||'',page:'profile-setup:'+label})}).catch(function(){});
+  }catch(e){}
+}
+wcTrace('script-init');
+
+// 입력 뒤 돌아갈 영문 페이지
+var NEXT=new URLSearchParams(location.search).get('redirect')||sessionStorage.getItem('wc_next')||'';
+if(!/^[a-z0-9-]+-en(\.html)?$/.test(NEXT)) NEXT='practice-foreign-en.html';
+sessionStorage.setItem('wc_next',NEXT);
+// 로그인 안 된 상태면 로그인 페이지로 + 서버 기준으로 프로필 입력 여부 확인
+(async function(){
+  if(!localStorage.getItem('wc_user')){
+    location.replace('login-en.html');
+    return;
+  }
+  wcTrace('iife-start');
+  // Supabase 로딩 대기 후 서버에서 phone 컬럼 확인 (localStorage 플래그보다 우선)
+  // 모바일/저속망에서 supabase-client.js 초기화가 늦을 수 있어 8초까지 대기
+  try{
+    var sb=null;
+    for(var i=0;i<80;i++){
+      sb=(typeof getSupabase==='function')?getSupabase():null;
+      if(sb) break;
+      await new Promise(function(r){setTimeout(r,100);});
+    }
+    if(!sb) wcTrace('sb-not-ready-8s');
+    if(sb){
+      var sess=await sb.auth.getSession();
+      var authId=sess&&sess.data&&sess.data.session&&sess.data.session.user&&sess.data.session.user.id;
+      if(authId){
+        var res=await sb.from('users').select('phone, eng_level').eq('auth_id',authId).maybeSingle();
+        if(res&&res.data&&(res.data.phone||res.data.eng_level)){
+          // 서버에 이미 프로필 있음 → leveltest 로 (단, 결제 사용자는 curriculum 직행)
+          localStorage.setItem('wc_profile_done','1');
+          var levelDone=localStorage.getItem('wc_level_result');
+          var paidUser=localStorage.getItem('wc_paid')==='true';
+          location.replace(NEXT);
+          return;
+        }
+        // 서버에 프로필 없음 → 잔재 플래그 강제 제거하고 폼 노출
+        localStorage.removeItem('wc_profile_done');
+      }
+    }
+  }catch(e){}
+
+  // 이메일만 자동 채우기 (구글 닉네임 자동입력 방지 — 본명을 직접 입력받기 위함)
+  // OAuth user 의 email 값이 빈 케이스 (예: 카카오 미동의)에서는 readonly 걸지 말 것 — 사용자가 직접 입력 가능해야 isValid 통과
+  try{
+    var u=JSON.parse(localStorage.getItem('wc_user')||'{}');
+    if(u && typeof u.email==='string' && u.email.trim().length>3 && u.email.indexOf('@')>0){
+      var em=document.getElementById('f-email');
+      em.value=u.email;
+      em.readOnly=true;
+      em.style.background='#F5F2EA';
+      em.style.color='#8A8070';
+    }
+  }catch(e){}
+
+  // draft 복원 — 직전 시도에서 저장 실패한 사용자가 다시 들어왔을 때 입력 사라짐 방지
+  try{
+    var draft=JSON.parse(localStorage.getItem('wc_profile')||'null');
+    if(draft && typeof draft==='object'){
+      var setIf=function(id,val){var el=document.getElementById(id);if(el&&!el.value&&val) el.value=String(val);};
+      setIf('f-name',draft.name);
+      setIf('f-age',draft.age);
+      setIf('f-region',draft.region);
+      // email 은 readonly 가 아닐 때만
+      var emEl=document.getElementById('f-email');
+      if(emEl && !emEl.readOnly && !emEl.value && draft.email) emEl.value=draft.email;
+      // 라디오
+      ['edu','apply','eng'].forEach(function(group){
+        if(!draft[group]) return;
+        var r=document.querySelector('input[name="'+group+'"][value="'+draft[group]+'"]');
+        if(r){ r.checked=true; r.closest('.radio-opt').classList.add('sel'); }
+      });
+      wcTrace('draft-restored');
+    }
+  }catch(e){}
+
+  refreshSubmit();
+  wcTrace('form-shown');
+})();
+
+// 라디오 선택 표시
+document.querySelectorAll('.radio-opt input').forEach(function(r){
+  r.addEventListener('change',function(){
+    document.querySelectorAll('input[name="'+this.name+'"]').forEach(function(x){x.closest('.radio-opt').classList.remove('sel');});
+    this.closest('.radio-opt').classList.add('sel');
+    refreshSubmit();
+  });
+});
+
+// 텍스트 입력 변경 시 버튼 활성화 갱신
+['f-name','f-age','f-region','f-email'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',refreshSubmit);
+});
+
+function isValid(){
+  var name=document.getElementById('f-name').value.trim();
+  var age=document.getElementById('f-age').value.trim();
+  var region=document.getElementById('f-region').value.trim();
+  var email=document.getElementById('f-email').value.trim();
+  if(!name) return false;
+  var ageNum=parseInt(age,10);
+  if(!age||isNaN(ageNum)||ageNum<15||ageNum>80) return false;
+  if(!region) return false;
+  if(!email||email.indexOf('@')<0) return false;
+  if(!document.querySelector('input[name=edu]:checked')) return false;
+  if(!document.querySelector('input[name=apply]:checked')) return false;
+  if(!document.querySelector('input[name=eng]:checked')) return false;
+  return true;
+}
+
+function refreshSubmit(){
+  // 버튼은 항상 활성 — 빠진 항목 안내만 동적으로 갱신.
+  // (모바일 자동완성/IME 케이스에서 input 이벤트가 누락되어도 사용자가 클릭 가능.
+  //  버튼이 disabled 로 영원히 갇혀 가입자가 profile-setup 마지막 화면으로 막히던 사고 차단.)
+  var btn=document.getElementById('btn-submit');
+  var hint=document.getElementById('submit-hint');
+  btn.disabled=false;
+  btn.textContent='Start →';
+  if(hint){
+    if(isValid()){
+      hint.textContent='We use this only to personalise your practice.';
+      hint.style.color='';
+    } else {
+      hint.textContent='Please answer every question to continue.';
+      hint.style.color='';
+    }
+  }
+}
+
+async function submitProfile(){
+  wcTrace('submit-click');
+  if(!isValid()){
+    wcTrace('submit-invalid');
+    var name=document.getElementById('f-name').value.trim();
+    var age=document.getElementById('f-age').value.trim();
+    var region=document.getElementById('f-region').value.trim();
+    var email=document.getElementById('f-email').value.trim();
+    if(!name){alert('Please enter your name.');document.getElementById('f-name').focus();return;}
+    var ageNum=parseInt(age,10);
+    if(!age||isNaN(ageNum)||ageNum<15||ageNum>80){alert('Please enter your age (15 to 80).');document.getElementById('f-age').focus();return;}
+    if(!region){alert('Please enter your country.');document.getElementById('f-region').focus();return;}
+    if(!email||email.indexOf('@')<0){alert('Please enter a valid email.');document.getElementById('f-email').focus();return;}
+    if(!document.querySelector('input[name=edu]:checked')){alert('Please choose your training experience.');return;}
+    if(!document.querySelector('input[name=apply]:checked')){alert('Please choose your application experience.');return;}
+    if(!document.querySelector('input[name=eng]:checked')){alert('Please choose your English level.');return;}
+    return;
+  }
+  var btn=document.getElementById('btn-submit');
+  btn.disabled=true;btn.textContent='Saving...';
+
+  var profile={
+    name:document.getElementById('f-name').value.trim(),
+    age:parseInt(document.getElementById('f-age').value.trim(),10),
+    region:document.getElementById('f-region').value.trim(),
+    lang:'en',
+    email:document.getElementById('f-email').value.trim(),
+    edu:document.querySelector('input[name=edu]:checked').value,
+    apply:document.querySelector('input[name=apply]:checked').value,
+    eng:document.querySelector('input[name=eng]:checked').value
+  };
+  // 입력 사라짐 방지 — 저장 시도 전에 localStorage 백업 (네트워크 실패 시 다음 진입 때 복구)
+  try{ localStorage.setItem('wc_profile',JSON.stringify(profile)); }catch(e){}
+
+  // 서버 API 로 모든 필드 upsert (service_role) — silent fail 차단, 응답 검증 후만 통과
+  var savedOk=false;
+  try{
+    // supabase-client.js 늦게 초기화 케이스 — 8초까지 재시도하며 sb 대기
+    var sb=(typeof getSupabase==='function')?getSupabase():null;
+    if(!sb){
+      for(var w=0;w<80;w++){
+        sb=(typeof getSupabase==='function')?getSupabase():null;
+        if(sb) break;
+        await new Promise(function(r){setTimeout(r,100);});
+      }
+    }
+    var token='';
+    if(sb){
+      // getSession 한번 실패해도 한 번 더 시도 (모바일 SDK 늦게 hydrate 케이스)
+      for(var s=0;s<3;s++){
+        try{
+          var sess=await sb.auth.getSession();
+          token=(sess&&sess.data&&sess.data.session&&sess.data.session.access_token)||'';
+          if(token) break;
+        }catch(e){}
+        await new Promise(function(r){setTimeout(r,400);});
+      }
+    }
+    if(!token){
+      wcTrace('submit-no-token');
+      // 자동 Sign out·재로그인 유도 — 사용자가 그냥 OK 누르고 끝나지 않게 location 강제
+      alert('Please sign in again. Your answers are saved.');
+      try{ if(sb) await sb.auth.signOut(); }catch(e){}
+      location.replace('login-en.html');
+      return;
+    }
+    var apiRes=await fetch('/api/save-profile',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body:JSON.stringify(profile)
+    });
+    var apiData=await apiRes.json().catch(function(){return {ok:false,error:'parse'};});
+    if(apiRes.ok&&apiData&&apiData.ok){
+      savedOk=true;
+      wcTrace('submit-success');
+    } else {
+      wcTrace('submit-fail-'+(apiRes.status||'x')+'-'+((apiData&&apiData.error)||'x').toString().slice(0,20));
+      console.error('[save-profile] failed:',apiRes.status,apiData);
+      alert('We could not save your details. Please try again.\n('+(apiData&&apiData.error||apiRes.status)+')');
+      btn.disabled=false;btn.textContent='Start →';
+      return;
+    }
+  }catch(e){
+    wcTrace('submit-network-err');
+    console.error('profile save error:',e);
+    alert('Network error. Please try again.');
+    btn.disabled=false;btn.textContent='Start →';
+    return;
+  }
+
+  // 서버 저장 성공한 경우에만 로컬 플래그 + localStorage 보존
+  localStorage.setItem('wc_profile',JSON.stringify(profile));
+  localStorage.setItem('wc_profile_done','1');
+  localStorage.setItem('wc_profile_check_at',String(Date.now()));
+
+  sessionStorage.removeItem('wc_next');
+  var safe=profile.name.replace(/[<>&"]/g,'');
+  // 환영
+  var ov=document.createElement('div');
+  ov.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;';
+  ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:40px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);">'+
+    '<div style="font-size:2.4rem;margin-bottom:14px;">🎉</div>'+
+    '<h2 style="font-family:DM Serif Display,serif;font-size:1.3rem;color:#1A2340;margin-bottom:10px;">Welcome, '+safe+'!</h2>'+
+    '<p style="font-size:0.9rem;color:#5A5048;line-height:1.7;margin-bottom:6px;">You have <b style="color:#C9A84C;">10 free practice sessions</b>.</p>'+
+    '<p style="font-size:0.82rem;color:#8A8070;line-height:1.6;margin-bottom:24px;">Use them on any stage: small talk, role-play, discussion or the final interview.</p>'+
+    '<button onclick="location.href=NEXT" style="padding:14px 36px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border:none;border-radius:28px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:inherit;">Start practising →</button>'+
+    '<div style="margin-top:12px;"><a href="leveltest-en.html" style="color:#8A8070;font-size:0.82rem;text-decoration:none;">Check my English level first</a></div>'+
+    '</div>';
+  document.body.appendChild(ov);
+}
+</script>
+</body>
+</html>

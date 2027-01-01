@@ -206,8 +206,9 @@ function isAdmin() {
 
 function requireLogin(msg) {
   if (!isLoggedIn()) {
-    alert(msg || '로그인이 필요합니다.');
-    location.href = 'login.html';
+    var _en = /-en(\.html)?$/.test(location.pathname);
+    alert(msg || (_en ? 'Please sign in first.' : '로그인이 필요합니다.'));
+    location.href = _en ? 'login-en.html' : 'login.html';
     return false;
   }
   return true;
@@ -216,18 +217,19 @@ function requireLogin(msg) {
 function requireAuth() {
   try{ if(new URLSearchParams(location.search).get('embed')==='1') return; }catch(e){}
   if (isLoggedIn()) return;
-  var page = location.pathname.split('/').pop() || '';
+  var page = location.pathname.split('/').pop() || '', en = /-en(\.html)?$/.test(page);
+  if (en && !/\.html$/.test(page)) page += '.html';
   // 로그인 없이 볼 수 있는 공개 페이지
   var publicPages = [
     'index.html','index-en.html','','about.html','about-en.html',
     'login.html','login-en.html','plans.html','plans-en.html',
     'pricing.html','pricing-en.html','contact.html','terms.html',
-    'privacy.html','copyright.html',
+    'privacy.html','copyright.html','terms-en.html','privacy-en.html','copyright-en.html','contact-en.html','insights-en.html','press-en.html','job-interview-en.html',
     'deposit-request.html'
   ];
   if (publicPages.indexOf(page) !== -1) return;
   // 나머지는 전부 로그인 필요
-  location.href = 'login.html';
+  location.href = en ? 'login-en.html?redirect=' + encodeURIComponent(page) : 'login.html';
 }
 
 // ===== DATABASE =====
@@ -360,14 +362,14 @@ function getPublicUrl(path) {
 function updateNavLoginBtn() {
   var user = JSON.parse(localStorage.getItem('wc_user') || 'null');
   var loggedIn = !!user;
-  var isEn = /-en\.html$/.test(location.pathname) || location.pathname.indexOf('index-en') !== -1;
+  var isEn = /-en(\.html)?$/.test(location.pathname) || location.pathname.indexOf('index-en') !== -1;
   var OUTLINE_STYLE = 'display:inline-flex;align-items:center;padding:6px 14px;border-radius:16px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;font-family:inherit;font-size:0.72rem;font-weight:700;text-decoration:none;border:none;letter-spacing:0.04em;';
   // nav 내부의 로그인/MY 버튼만 타깃 (본문 inline 링크 제외)
   var btns = document.querySelectorAll('nav a[href="login.html"], nav a[href="login-en.html"], nav a[href="my-progress.html"], nav a[href="my-progress-en.html"]');
   btns.forEach(function(btn) {
     var txt = (btn.textContent || '').trim();
     // 우리가 관리하는 버튼만 (로그인/Sign In/MY)
-    if (txt !== '로그인' && txt !== 'Sign In' && txt !== 'MY') return;
+    if (txt !== '로그인' && txt !== 'Sign In' && txt !== 'Login' && txt !== 'MY') return;
     btn.style.cssText = OUTLINE_STYLE;
     btn.classList.add('wc-my-btn');
     if (loggedIn) {

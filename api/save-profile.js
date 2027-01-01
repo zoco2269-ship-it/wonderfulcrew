@@ -47,7 +47,7 @@ module.exports = async function(req, res) {
   const engLevel = String(body.eng || '').trim();
 
   if (!name) return res.status(400).json({ ok:false, error:'name_required' });
-  if (!phoneRaw || phoneDigits.length < 10) return res.status(400).json({ ok:false, error:'phone_invalid' });
+  if (body.lang !== 'en' && (!phoneRaw || phoneDigits.length < 10)) return res.status(400).json({ ok:false, error:'phone_invalid' });
   if (!ageNum || ageNum < 15 || ageNum > 80) return res.status(400).json({ ok:false, error:'age_invalid' });
   if (!region) return res.status(400).json({ ok:false, error:'region_required' });
   if (!edu) return res.status(400).json({ ok:false, error:'edu_required' });
@@ -62,7 +62,7 @@ module.exports = async function(req, res) {
       auth_id: user.id,
       email,
       name,
-      phone: phoneRaw,
+      ...(phoneRaw && { phone: phoneRaw }),
       age: ageNum,
       region,
       edu,
@@ -74,7 +74,7 @@ module.exports = async function(req, res) {
     if (error) {
       // age/region/edu/apply_exp/eng_level 컬럼 누락 환경 fallback — name/phone 만 저장
       console.warn('[save-profile] full upsert failed, fallback minimal:', error.message);
-      const fallback = { auth_id: user.id, email, name, phone: phoneRaw, updated_at: now };
+      const fallback = { auth_id: user.id, email, name, ...(phoneRaw && { phone: phoneRaw }), updated_at: now };
       const r2 = await sb.from('users').upsert(fallback, { onConflict: 'auth_id' }).select('id, phone').maybeSingle();
       if (r2.error) {
         console.error('[save-profile] fallback also failed:', r2.error.message);

@@ -19,28 +19,34 @@ function _ttsCacheSet(key, value) {
 }
 
 // 말투 지시는 서버에만 둔다 (mood 이름만 받는다)
-const MOOD = {
-  interviewer: 'You are a real hiring manager sitting across from a candidate. Speak warmly with a light smile in the voice, bright and youthful, like a natural face-to-face conversation: vary the pitch and pace, lightly stress the key word, take tiny natural breaths between thoughts, and lift the ending of questions. Never sound like reading or an announcement.'
-};
-const ACCENT = { 'ko-KR': 'Speak natural Seoul Korean.', 'en-GB': 'Speak with a natural British accent.', 'en-US': 'Speak with a natural American accent.' };
-const VOICE_MODEL = { interviewer: 'gemini-3.8-flash-tts', interviewer_lite: 'gemini-3.8-flash-lite-tts', interviewer_25: 'gemini-2.5-flash-preview-tts' };
-MOOD.interviewer_lite = MOOD.interviewer_25 = MOOD.interviewer;
+const MOOD = { interviewer: 'A real hiring manager in her late twenties chatting face to face with a candidate. Warm, bright, youthful, smiling voice. Natural conversational rhythm: pitch and pace keep changing, the key word is lightly stressed, questions lift at the end. Never flat, never like reading or an announcement.' };
+const ACCENT = { 'ko-KR': ' Natural Seoul Korean.', 'en-GB': ' Natural modern British accent.', 'en-US': ' Natural American accent.' };
+const VOICE_MODEL = { interviewer: 'gemini-3.8-flash-tts', interviewer_lite: 'gemini-3.8-flash-lite-tts' };
+MOOD.interviewer_lite = MOOD.interviewer;
 async function humanVoice(text, name, lang, mood) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
+  const t0 = Date.now(); let first = 0;
   try {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + (VOICE_MODEL[mood] || VOICE_MODEL.interviewer) + ':generateContent', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(6500),
-      body: JSON.stringify({ contents: [{ parts: [{ text: MOOD[mood] + ' ' + ACCENT[lang] + ' Say exactly this line and nothing else:\n' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } })
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(7000),
+      body: JSON.stringify({ model: VOICE_MODEL[mood], stream: true, input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: MOOD[mood] + ACCENT[lang] }] }] }], response_format: { type: 'audio' }, generation_config: { speech_config: [{ voice: name }] } })
     });
-    const d = await r.json(); if (!r.ok) { console.warn('[tts] human', r.status, d.error && d.error.message); return { why: r.status + ' ' + String(d.error && d.error.message).slice(0, 160) }; }
-    const p = ((((d.candidates || [])[0] || {}).content || {}).parts || []).find(x => x.inlineData); if (!p) return { why: 'no audio ' + JSON.stringify(d).slice(0, 160) };
-    let pcm = Buffer.from(p.inlineData.data, 'base64'); if (pcm.toString('latin1', 0, 4) === 'RIFF') pcm = pcm.subarray(44);
-    const rate = +((/rate=(\d+)/.exec(p.inlineData.mimeType) || [])[1]) || 24000, sec = pcm.length / 2 / rate;
+    if (!r.ok) return { why: r.status + ' ' + (await r.text()).slice(0, 300) };
+    const dec = new TextDecoder(), parts = [], rd = r.body.getReader(); let buf = '', seen = '';
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true }); let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line.startsWith('data:')) continue; let e; try { e = JSON.parse(line.slice(5)); } catch (x) { continue; }
+        const d = e.delta || (e.event && e.event.delta); if (d && d.type === 'audio' && d.data) { first = first || Date.now() - t0; parts.push(Buffer.from(d.data, 'base64')); } else if (seen.length < 200) seen += (e.event_type || e.type || Object.keys(e)[0]) + ' ';
+      }
+    }
+    let pcm = Buffer.concat(parts); if (pcm.toString('latin1', 0, 4) === 'RIFF') pcm = pcm.subarray(44);
+    const rate = 24000, sec = pcm.length / 2 / rate; if (sec < .4) return { why: 'empty ' + seen };
     // 지시문까지 읽어 버린 경우처럼 글 길이에 비해 너무 길면 쓰지 않는다
-    if (sec < .4 || sec > 4 + text.length * (lang === 'ko-KR' ? .32 : .13)) { console.warn('[tts] human length', sec); return { why: 'length ' + sec }; }
+    if (sec > 4 + text.length * (lang === 'ko-KR' ? .32 : .13)) return { why: 'length ' + sec };
     const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
-    return Buffer.concat([h, pcm]).toString('base64');
-  } catch (e) { console.warn('[tts] human', e && e.message); return { why: 'error ' + (e && e.message) }; }
+    return { wav: Buffer.concat([h, pcm]).toString('base64'), why: 'first ' + first + ' all ' + (Date.now() - t0) };
+  } catch (e) { return { why: 'error ' + (e && e.message) + ' first ' + first }; }
 }
 
 module.exports = async function(req, res) {
@@ -86,7 +92,8 @@ module.exports = async function(req, res) {
   // 사람처럼 말하는 목소리를 먼저 시도하고, 늦거나 안 되면 아래 기본 음성으로 이어 간다
   if (warm) {
     const wav = await humanVoice(trimmedText, style, selectedLang, warm);
-    if (wav && wav.why) res.setHeader('x-voice', wav.why.replace(/[^ -~]/g, '')); else if (wav) { _ttsCacheSet(cacheKey, wav); return res.json({ audioContent: wav, human: 1 }); }
+    if (wav && wav.why) { res.setHeader('x-voice', wav.why.replace(/[^ -~]/g, '')); if (!wav.wav) console.warn('[tts] human', wav.why); }
+    if (wav && wav.wav) { _ttsCacheSet(cacheKey, wav.wav); return res.json({ audioContent: wav.wav, human: 1 }); }
   }
 
   try {

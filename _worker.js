@@ -80,7 +80,7 @@ const CRON_ROUTES = {
 };
 
 // 비용이 드는 AI 호출: 우리 사이트에서는 한 기관에서 여러 명이 같은 인터넷으로 연습해도 안 막히게 넉넉하게, 밖에서 몰래 쓰는 호출은 적게 (10분 기준 [사이트, 밖])
-const PAID = { "/api/ai": [1500, 20], "/api/tts": [2000, 20], "/api/stt": [7000, 20] }, seen = new Map();
+const PAID = { "/api/ai": [1500, 20], "/api/tts": [2000, 20], "/api/stt": [7000, 20], "/api/photo-finish": [60, 12] }, seen = new Map();
 function tooMany(request, path) {
   const from = request.headers.get("origin") || request.headers.get("referer") || "";
   const ours = /^https:\/\/(www\.)?wonderfulcrew\.com(\/|$)/.test(from), now = Date.now(), key = path + (ours ? "+" : "-") + (request.headers.get("cf-connecting-ip") || "x");

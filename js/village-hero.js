@@ -35,7 +35,7 @@ const go = () => import('/js/village3d.js?v=9').then(m => {
   // ── 일터 안 (면접관). 첫 화면이 뜬 뒤 미리 준비해 두어 들어갈 때 멈추지 않는다
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: CSS }));
   const mist = document.createElement('div'), vr = document.createElement('div'); mist.id = 'vh-mist'; vr.id = 'vr'; vr.inert = true; vr.tabIndex = -1; vr.setAttribute('role', 'dialog'); vr.setAttribute('aria-label', EN ? 'Interview room' : '면접실');
-  vr.innerHTML = `<div class="st"><div class="pn img" data-s="-1"></div><div class="pn cur"><canvas role="img" aria-label="${EN ? '3D interviewer waiting for you' : '일터에서 기다리는 3D 면접관'}"></canvas></div><div class="pn img" data-s="1"></div><div class="wall"></div></div><div class="cd"></div><button type="button" class="bk">${EN ? 'Back to the village' : '마을로 돌아가기'}</button><button type="button" class="pv"></button><button type="button" class="nx"></button>`;
+  vr.innerHTML = `<div class="st"><div class="pn img" data-s="-1"></div><div class="pn cur"><canvas role="img" aria-label="${EN ? '3D interviewer waiting for you' : '일터에서 기다리는 3D 면접관'}"></canvas></div><div class="pn img" data-s="1"></div><div class="wall"></div></div><div class="cd"></div>`;
   document.body.append(mist, vr); const st = vr.querySelector('.st'), cur = vr.querySelector('.cur'), side = { '-1': vr.querySelector('[data-s="-1"]'), 1: vr.querySelector('[data-s="1"]') }, wall = vr.querySelector('.wall'), card = vr.querySelector('.cd'); let room = null, ready = null, at = 0, way = '';
   const nth = i => (i + ROOMS.length) % ROOMS.length, pic = i => `/images/biz3d/${ROOMS[i][1]}.webp?v=6`;
   const line = () => at ? way ? 'step' : 'job' : way || 'crew';
@@ -43,7 +43,7 @@ const go = () => import('/js/village3d.js?v=9').then(m => {
     const R = ROOMS[at], lang = at ? EN ? 'en' : way : '', list = at ? lang && window.JOBQ ? JOBQ.steps[EN ? 'en' : 'ko'].map((s, i) => [s[0], EN ? `/job-interview-en?job=${R[2]}&step=${i + 1}` : `/job-interview?job=${R[2]}&lang=${lang}&step=${i + 1}`]) : null : EN || way === 'away' ? MODES : way === 'home' ? HOME : null, go = list || (at ? [['한국어 면접', 'ko'], ['영어 면접', 'en']] : [['국내 항공사', 'home'], ['외국 항공사', 'away']]);
     card.innerHTML = `<b>${R[0]}</b><h2>${EN ? 'Your interviewer<br>is ready for you' : '면접관이 <br>기다리고 있습니다'}</h2><p>${SAY[line()][1]}</p><div class="md${list ? ' five' : ''}">${go.map(q => `<a href="${q[1][0] === '/' ? q[1] : '#'}"${q[1][0] === '/' ? '' : ` data-w="${q[1]}" role="button"`}>${q[0]}</a>`).join('')}</div>${way ? `<button type="button" class="re">← ${at ? '언어' : '항공사'} 다시 고르기</button>` : ''}`; card.classList.toggle('li', !!list);
     card.querySelectorAll('[data-w]').forEach(a => { a.onclick = e => { e.preventDefault(); way = a.dataset.w; info(); speak(); card.querySelector('.md a').focus({ preventScroll: true }); }; }); const re = card.querySelector('.re'); if (re) re.onclick = () => { way = ''; info(); speak(); };
-    { vr.querySelector('.pv').textContent = '← ' + ROOMS[nth(at - 1)][0]; vr.querySelector('.nx').textContent = ROOMS[nth(at + 1)][0] + ' →'; side[-1].style.backgroundImage = `url(${pic(nth(at - 1))})`; side[1].style.backgroundImage = `url(${pic(nth(at + 1))})`; }
+    { side[-1].style.backgroundImage = `url(${pic(nth(at - 1))})`; side[1].style.backgroundImage = `url(${pic(nth(at + 1))})`; }
   };
   // 면접관이 직접 말을 건다. 소리를 낼 수 없으면 입모양과 글로만 말한다
   let turn = 0; const hush = () => { turn++; if (window.VoicePlay) VoicePlay.stop(); if (room) { room.c.level = null; room.c.say(0); room.c.set(0); } };
@@ -80,7 +80,7 @@ const go = () => import('/js/village3d.js?v=9').then(m => {
     v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); document.body.classList.add('fly'); frame(); run();
   };
   const back = () => { if (!fl || fl.back) return; hush(); fl.back = true; fl.rest = false; fl.x = 0; vr.inert = true; vr.classList.remove('on'); if (still) reset(); else run(); };
-  vr.querySelector('.bk').onclick = () => history.back(); addEventListener('popstate', back); addEventListener('keydown', e => { if (e.key === 'Escape' && fl && fl.rest) history.back(); });
+  addEventListener('popstate', back); addEventListener('keydown', e => { if (e.key === 'Escape' && fl && fl.rest) history.back(); });
   addEventListener('pageshow', e => { if (e.persisted && fl && !fl.rest) reset(); }); addEventListener('resize', () => { if (fl) { v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); if (fl.rest) frame(); } });
   if (history.state && history.state.fly) history.replaceState(null, '');
   // 이름표를 눌렀을 때만 들어간다. 끌다가 놓은 것은 누른 것으로 치지 않는다
@@ -101,7 +101,6 @@ const go = () => import('/js/village3d.js?v=9').then(m => {
     st.addEventListener('pointerdown', e => { if (busy || Math.abs(to) === 1) return; grab = { x: e.clientX, l: e.clientX, v: 0, o: off }; st.setPointerCapture(e.pointerId); st.classList.add('drag'); });
     st.addEventListener('pointermove', e => { if (!grab) return; grab.v = grab.v * .7 + (e.clientX - grab.l) * .3; grab.l = e.clientX; grab.t = performance.now(); to = Math.max(-.96, Math.min(.96, grab.o + (e.clientX - grab.x) / st.clientWidth * 1.15)); wake(); });
     ['pointerup', 'pointercancel'].forEach(n => st.addEventListener(n, () => { if (!grab) return; const fast = performance.now() - (grab.t || 0) < 90 && grab.v * to > 0, q = to + (fast ? grab.v * .02 : 0); grab = null; st.classList.remove('drag'); to = q < -.22 ? -1 : q > .22 ? 1 : 0; wake(); }));
-    vr.querySelector('.pv').onclick = () => { if (!busy && !to) { to = 1; wake(); } }; vr.querySelector('.nx').onclick = () => { if (!busy && !to) { to = -1; wake(); } };
   }
   window.__v = { get p() { return fl && fl.p; }, get at() { return at; }, get off() { return off; } };
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); seen = false; if (fl) reset(); hero.classList.remove('on'); });

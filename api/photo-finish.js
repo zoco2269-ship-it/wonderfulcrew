@@ -4,6 +4,18 @@
 const MODELS = ['gemini-3.1-flash-lite-image', 'gemini-3.1-flash-image'];
 
 // 지시어는 짧고 분명하게: 머리 → 옷 → 표정 → 배경 순서, 마지막에 점검표
+// 첫 화면 배경 시안 (정해 둔 장면만)
+const LOOK = ' Breathtaking, dreamlike and aspirational, high-end airline campaign photography, photorealistic, crisp fine detail, clean bright natural colors. Calm open sky on the left third. Exactly one airplane. No people, no other vehicles, no text, no letters, no logos, no toy look, no cartoon, no pink buildings.';
+const SCENES = [
+  'Wide photo of an airport apron at golden sunrise. One elegant wide-body passenger airplane, pearl white with a fresh mint turquoise tail, stands large on the right in three-quarter front view. Glossy wet tarmac mirrors the airplane and a huge luminous sky of warm gold melting into clear pale aqua blue. Only a faint distant glass terminal on the horizon.',
+  'Wide photo of one pearl white wide-body passenger airplane with a fresh mint turquoise tail lifting off on the right side, seen from the side and slightly below, above a long runway beside a sparkling turquoise sea, radiant morning light, magnificent white clouds and a clear bright blue sky.',
+  'Wide photo through the floor-to-ceiling glass wall of a magnificent modern white airport hall at sunrise, soaring curved white ribs, polished pale floor with long golden reflections, and right outside the glass one very large pearl white passenger airplane with a fresh mint turquoise tail under a golden and aqua sky.'
+];
+async function scene(n, seed) {
+  const f = new FormData(); f.append('prompt', SCENES[n] + LOOK); f.append('width', '1536'); f.append('height', '864'); if (seed) f.append('seed', String(seed));
+  const r = new Response(f), x = await globalThis.__AI.run('@cf/black-forest-labs/flux-2-klein-9b', { multipart: { body: r.body, contentType: r.headers.get('content-type') } });
+  return x && x.image;
+}
 // 아주 싼 길: 클라우드플레어 안의 FLUX.2 klein 4B (한 장 약 $0.001). 지시는 짧을수록 잘 듣는다
 async function cheap(small, o, seed, big) {
   const f = new FormData(); f.append('prompt', shortPrompt(o)); f.append('input_image_0', new Blob([Buffer.from(small, 'base64')], { type: 'image/jpeg' }), 'a.jpg'); f.append('width', '768'); f.append('height', '1024'); if (seed) f.append('seed', String(seed));
@@ -77,6 +89,7 @@ module.exports = async function handler(req, res) {
   if (!key) return res.status(500).json({ error: 'AI 키가 설정되지 않았어요. (GEMINI_API_KEY)' });
 
   let body = req.body;
+  if (SCENES[body.scene - 1] && globalThis.__AI) { try { return res.status(200).json({ image: 'data:image/jpeg;base64,' + await scene(body.scene - 1, +body.seed || 0) }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); } }
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 

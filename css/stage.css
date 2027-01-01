@@ -117,3 +117,12 @@ body.stage{display:block}
 .stage .ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.stage .topic-grid{max-height:clamp(170px,calc(100vh - 560px),380px)}
 @media(max-width:860px){.stage .topic-grid{max-height:44vh}}
 @media(max-height:640px) and (min-width:861px){.stage .feedback-panel.active{flex:none;max-height:26vh;padding:8px 22px}.stage .video-area{min-height:130px}}
+
+/* 디스커션: AI 지원자 세 명은 넓은 칸, 나는 옆 칸 (폰은 위아래) */
+.stage .video-area.with-group{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.stage .card-frame.group .card-label{display:none}
+.group-names{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;pointer-events:none}.group-names span{padding:3px 14px;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:17px;line-height:1.5;white-space:nowrap}.group-names .on{background:var(--mint)}
+@media(max-width:860px){.stage .video-area.with-group{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}.group-names{bottom:6px}.group-names span{font-size:15px;padding:1px 8px}}
+@media(max-height:640px) and (min-width:861px){.stage .feedback-panel .said:not(:last-child){display:none}.group-names{bottom:5px}.group-names span{font-size:15px;padding:0 10px}.stage-hero.trio .stage-cv{height:calc(100vh - 136px)}.stage .log-panel{flex:none}}
+@media(max-height:640px) and (min-width:861px){.stage .video-area.with-group{min-height:104px}.stage .feedback-panel .said{font-size:18px;line-height:1.4}.stage .with-group~.transcript-bar{max-height:46px}}
+@media(max-width:860px){.stage .feedback-panel .said:not(:last-child){display:none}.stage .with-group~.controls #btn-next:disabled{display:none}}
+@media(max-width:860px){.stage .feedback-panel .said{font-size:16px;line-height:1.45}.stage .interview:has(.with-group) #q-desc{max-height:9vh}.stage .with-group{min-height:210px}}

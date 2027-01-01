@@ -10,8 +10,8 @@
   }
   var $ = function (i) { return document.getElementById(i); }, setup = $('setup'), room = $('interview') || $('debate'); if (!setup || !room || !window.BizCast) return;
   // 디스커션·디베이트의 상대는 동료 지원자: 왼쪽 칸에서 내 쪽을 보고 말한다
-  var card = $('interviewer-card') || $('card-b') || $('card-ai') || $('panel-b'), peer = card.id !== 'interviewer-card', solo = !peer && !document.querySelector('.avatar-opt'), disp = card.querySelector('.avatar-display'), hero = document.createElement('section'), cv = document.createElement('canvas');
-  hero.className = 'stage-hero'; cv.className = 'stage-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', document.documentElement.lang === 'en' ? peer ? '3D fellow candidate' : '3D interviewer facing you' : peer ? '3D 동료 지원자' : '정면을 보는 3D 면접관');
+  var card = $('interviewer-card') || $('card-b') || $('card-ai') || $('panel-b'), peer = card.id !== 'interviewer-card', group = card.id === 'card-b' || card.id === 'panel-b', solo = !peer && !document.querySelector('.avatar-opt'), disp = card.querySelector('.avatar-display'), hero = document.createElement('section'), cv = document.createElement('canvas');
+  hero.className = 'stage-hero' + (group ? ' trio' : ''); cv.className = 'stage-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', document.documentElement.lang === 'en' ? group ? 'Three 3D fellow candidates' : peer ? '3D fellow candidate' : '3D interviewer facing you' : group ? '3D 동료 지원자 세 명' : peer ? '3D 동료 지원자' : '정면을 보는 3D 면접관');
   setup.before(hero); hero.append(cv, setup);
   function woman() { var s = document.querySelector('.avatar-opt.sel'); return solo || !!s && /woman/.test(s.dataset.img); }
   var place = $('s-setting'), ROOM = { flight: 'bg-airline', hotel: 'bg-hotel', restaurant: 'cafe', cafe: 'cafe', cruise: 'bg-cruise' };
@@ -33,16 +33,19 @@
   var wait = 0; function listen(dt) {
     var w = window._discSource, a = window._gcTtsAudio || w; if (a !== cur) { cur = a; env = null; if (a && a === w) { t0 = a.context.currentTime; if (a.buffer) env = measure(a.buffer.getChannelData(0), a.buffer.sampleRate); } else if (a) decode(a); }
     var on = a && (a === w || !a.paused && !a.ended && a.currentTime > 0), syn = !on && window.speechSynthesis && speechSynthesis.speaking && room.classList.contains('active');
-    cast.c.level = on && env ? level : null; if (on && !env || syn) cast.c.left = Math.max(cast.c.left, .3); else if (!on) cast.c.left = 0;
+    var me = cast.c; if (group) { me = [cast.c, cast.s, cast.d][window._speaker || 0]; [cast.c, cast.s, cast.d].forEach(function (o) { if (o !== me) { o.level = null; o.left = 0; } }); var say = card.classList.contains('speaking') ? window._speaker || 0 : -1; if (say !== lit) { lit = say; for (var i = 0; i < 3; i++) tags.children[i].classList.toggle('on', i === say); } }
+    me.level = on && env ? level : null; if (on && !env || syn) me.left = Math.max(me.left, .3); else if (!on) me.left = 0;
     // 목소리를 기다리는 동안에도 굳어 있지 않게: 숨을 고르며 고개와 눈썹이 움직인다
-    if (!on && !syn && card.classList.contains('speaking') && (wait -= dt) <= 0) { wait = 1 + Math.random() * .8; cast.c.beat = 1.5; cast.c.nt = 4 + Math.random() * 4; cast.c.at = (Math.random() - .5) * .03; cast.c.ft[2] = 4 + Math.random() * 3; cast.c.br = .6; }
+    if (!on && !syn && card.classList.contains('speaking') && (wait -= dt) <= 0) { wait = 1 + Math.random() * .8; me.beat = 1.5; me.nt = 4 + Math.random() * 4; me.at = (Math.random() - .5) * .03; me.ft[2] = 4 + Math.random() * 3; me.br = .6; }
   }
+  // 지원자 세 명: 이름표를 사람마다 하나씩, 말하는 사람은 민트로
+  var lit = -1, tags = null; if (group) { card.classList.add('group'); room.querySelector('.video-area').classList.add('with-group'); tags = document.createElement('div'); tags.className = 'group-names'; ['B', 'C', 'D'].forEach(function (n) { var s = document.createElement('span'), t = card.querySelector('.card-label .name').textContent.replace(/\s*B$/, ''); s.textContent = t + ' ' + n; tags.append(s); }); card.append(tags); }
   function lost() { document.body.classList.add('stage-flat'); }
   var cast = window.__cast = new BizCast(cv, {
-    cast: peer ? 'peer' : 'duo', w: woman(), bg: scene(), tick: listen, lost: lost,
-    layout: function (W, H) { var on = room.classList.contains('active'), n = W < 760; if (on && H < W * (peer ? .62 : .45)) return { bg: [.5, .5], c: [peer ? (H < W * .45 ? .24 : .5) : .64, H * 1.4, H * .05], s: null }; return on ? { bg: [.5, .5], c: [.5, Math.min(H * .97, W * 1.95)], s: null } : { bg: [n ? .3 : .5, .5], c: [n ? .5 : peer ? .28 : .72, n ? H * .98 : Math.min(H * .92, W * .7)], s: null }; }
+    cast: group ? 'group' : peer ? 'peer' : 'duo', w: woman(), bg: scene(), tick: listen, lost: lost,
+    layout: function (W, H) { var on = room.classList.contains('active'), n = W < 760; if (group) { var k = on ? H < W * .3 ? [H * 1.4, H * .05] : [Math.min(H * .97, W * .43)] : [Math.min(H * .9, n ? W * .46 : W * .32)], x = on || n ? [.83, .5, .17] : [.4, .24, .08]; return { bg: [on ? .5 : n ? .3 : .5, .5], c: [x[0]].concat(k), s: [x[1]].concat(k), d: [x[2]].concat(k) }; } if (on && H < W * (peer ? .62 : .45)) return { bg: [.5, .5], c: [peer ? (H < W * .45 ? .24 : .5) : .64, H * 1.4, H * .05], s: null }; return on ? { bg: [.5, .5], c: [.5, Math.min(H * .97, W * 1.95)], s: null } : { bg: [n ? .3 : .5, .5], c: [n ? .5 : peer ? .28 : .72, n ? H * .98 : Math.min(H * .92, W * .7)], s: null }; }
   });
-  cast.s.show = cast.s.showT = 0; cast.ready.catch(lost);
+  if (!group) cast.s.show = cast.s.showT = 0; cast.ready.catch(lost);
   cast.playing = true; if (peer) cv.style.transform = 'scaleX(-1)'; // 말하는 입과 표정은 이 화면의 내용이라 컴퓨터의 '움직임 줄이기'와 상관없이 보여 준다
   function look() { if (!peer) cast.who(woman()); }
   document.querySelectorAll('.avatar-opt').forEach(function (o) { o.tabIndex = 0; o.setAttribute('role', 'button'); o.addEventListener('click', look); o.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.click(); } }); });

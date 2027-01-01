@@ -72,7 +72,17 @@ async function _gcSaved(text, lang, gender) {
   } catch(e) { return ''; }
 }
 
-async function gcSpeak(text, lang, gender, onEnd) {
+// 다음에 나올 문장을 미리 받아 둔다 (받은 것은 gcSpeak 이 캐시에서 바로 쓴다)
+async function gcPrepare(text, lang, gender, voice) {
+  var t = text.substring(0, 500), k = t + '|' + lang + '|' + gender + '|v2' + (voice ? '|' + voice : '');
+  try {
+    if (!voice && await _gcSaved(t, lang, gender) || await _gcTtsCacheGet(k)) return;
+    var r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(11000), body: JSON.stringify({ text: t, lang: lang, gender: gender, style: voice || (gender === 'male' ? 'Puck' : 'Sulafat'), mood: 'natural' }) });
+    var d = r.ok && await r.json(); if (d && d.audioContent) await _gcTtsCacheSet(k, d.audioContent);
+  } catch(e) {}
+}
+
+async function gcSpeak(text, lang, gender, onEnd, voice) {
   // 이전 요청·오디오 완전 취소
   _gcTtsSeq++;
   var mySeq = _gcTtsSeq;
@@ -84,9 +94,9 @@ async function gcSpeak(text, lang, gender, onEnd) {
   var selLang = lang || 'en-GB';
   var selGender = gender || 'female';
   var human = ['en-GB', 'en-US', 'ko-KR'].indexOf(selLang) >= 0;
-  var cacheKey = trimmedText + '|' + selLang + '|' + selGender + (human ? '|v2' : '');
+  var cacheKey = trimmedText + '|' + selLang + '|' + selGender + (human ? '|v2' : '') + (voice ? '|' + voice : '');
 
-  var savedUrl = await _gcSaved(trimmedText, selLang, selGender);
+  var savedUrl = voice ? '' : await _gcSaved(trimmedText, selLang, selGender);
   if (mySeq !== _gcTtsSeq) { if (onEnd) onEnd(); return false; }
   if (savedUrl) { _gcTtsPlay(new Audio(savedUrl), text, lang, gender, onEnd); return true; }
 
@@ -107,7 +117,7 @@ async function gcSpeak(text, lang, gender, onEnd) {
     var res = await fetch('/api/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: trimmedText, lang: selLang, gender: selGender, style: human ? (selGender === 'male' ? 'Puck' : 'Sulafat') : undefined, mood: 'natural' }),
+      body: JSON.stringify({ text: trimmedText, lang: selLang, gender: selGender, style: human ? voice || (selGender === 'male' ? 'Puck' : 'Sulafat') : undefined, mood: 'natural' }),
       signal: _gcTtsAbort.signal
     });
     clearTimeout(timeout);

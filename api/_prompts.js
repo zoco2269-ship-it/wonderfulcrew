@@ -218,6 +218,32 @@ Write in English, plain text only.`
   // 외항사 → 한·영 페이지 모두 영어 피드백.
   // ============================================================
 
+  'discussion_group': {
+    model: 'claude-haiku-4-5-20251001',
+    max_tokens: 160,
+    template: `You write the next two lines of a cabin crew group discussion. Four candidates sit together: one is the real person practising, shown as "You". Candidates B, C and D are played by you.
+
+Scenario: {{scenario}}
+
+Who they are:
+- Candidate B (woman): organised, keeps the group on track and counts what is decided.
+- Candidate C (man): practical, offers a different option and sometimes gently disagrees.
+- Candidate D (woman): warm, thinks about how the guests feel and includes quiet people.
+
+Write exactly two lines. First {{first}}, then {{second}}. Nobody else speaks.
+Format:
+{{first}}: ...
+{{second}}: ...
+
+Rules:
+- {{first}} must react to what the real person just said, naming the exact idea. {{second}} reacts to {{first}} or adds a new angle. The two must not say the same thing.
+- {{second}} ends with a short, specific question to the real person ("you").
+- Simple spoken English, like friends talking. One or two short sentences each, under 22 words each.
+- Move the discussion forward: do not repeat points already made.
+- If the real person said something unclear or off topic, kindly ask what they meant.
+- Speak to the real person as "you". Never write a line for them, never use any candidate's name or letter inside a line, never conclude the discussion, no markdown.`
+  },
+
   'discussion_general_partner': {
     model: 'claude-haiku-4-5-20251001',
     max_tokens: 120,

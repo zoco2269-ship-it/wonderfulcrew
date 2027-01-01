@@ -79,6 +79,7 @@
     job: { c: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [7, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-confident', 'applicant-confident'] }, sw: { p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] } },
     duo: { c: { one: 1, still: 1, p: [14, 9], sz: [768, 864], piv: [385, 385], t: ['recruiter-m', 'recruiter-speak'] }, cw: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } },
     peer: { c: { still: 1, p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] }, s: { p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] } },
+    group: { c: { still: 1, p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] }, s: { still: 1, p: [7, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-mint', 'applicant-mint'] }, d: { still: 1, p: [11, 11], sz: [768, 864], piv: [400, 395], t: ['customer-w-happy', 'customer-w-happy'] } },
     crew: { c: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } }
   };
   function at(p, x) { for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
@@ -167,7 +168,7 @@
   // opt: bg 배경 이름, layout(W,H) → {bg:[x비율,y비율], c:[중심x비율,높이px], s:[...]}, tick(dt,t)
   window.BizCast = function (cv, opt) {
     var gl = cv.getContext('webgl', { antialias: true }), self = this;
-    var who = CAST[opt.cast || 'biz']; this.c = new Actor(opt.w && who.cw ? Object.assign({}, who.c, who.cw) : who.c); this.s = new Actor(opt.w && who.sw || who.s); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var who = CAST[opt.cast || 'biz']; this.c = new Actor(opt.w && who.cw ? Object.assign({}, who.c, who.cw) : who.c); this.s = new Actor(opt.w && who.sw || who.s); if (who.d) this.d = new Actor(who.d); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!gl) { this.ready = Promise.reject(Error('webgl')); return; }
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }
     var P, U = {}, T = {}, W, H, clock = 0, last = 0, seen = true, raf = 0, bg = [null, null], bm = 0;
@@ -198,11 +199,11 @@
     function draw() {
       if (!bg[1] || !W) return; var L = opt.layout(W, H), k = Math.max(W / 1536, H / 864), w = 1536 * k, h = 864 * k;
       gl.uniform1f(U.mode, 0); gl.uniform1f(U.mixv, bm); box((W - w) * L.bg[0], (H - h) * L.bg[1], w, h); quad(bg[0] || bg[1], bg[1]);
-      actor(self.c, L.c, [T[self.c.t[0]], T[self.c.t[1]]]); actor(self.s, L.s, [T[self.s.t[0]], T[self.s.t[1]]]);
+      (self.d ? [['s', self.s], ['c', self.c], ['d', self.d]] : [['c', self.c], ['s', self.s]]).forEach(function (x) { actor(x[1], L[x[0]], [T[x[1].t[0]], T[x[1].t[1]]]); });
     }
     function tick(now) {
       raf = 0; if (soft && now - last < 60) return go(); var dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now; clock += dt; bm = Math.min(1, bm + dt / .4);
-      if (opt.tick) opt.tick(dt, clock); self.c.step(dt, clock); self.s.step(dt, clock); draw(); copy(); go();
+      if (opt.tick) opt.tick(dt, clock); self.c.step(dt, clock); self.s.step(dt, clock); if (self.d) self.d.step(dt, clock); draw(); copy(); go();
     }
     // 스크롤로 일부가 가려졌을 때는 같은 장면을 일반 그림판에 옮겨 보여 준다 (일부 PC에서 새로 드러난 아래쪽이 비거나 지난 조각이 남는 것을 막음)
     var soft = false, pad = null, px = null;
@@ -219,10 +220,10 @@
     };
     this.solid = function () { if (!soft) return; soft = false; cv.style.visibility = ''; if (pad) { pad.remove(); pad = null; } }; // 캔버스를 다른 칸으로 옮기기 전에 임시 그림판을 걷는다
     this.go = function () { last = performance.now(); go(); };
-    this.draw = function () { bm = 1; [self.c, self.s].forEach(function (o) { o.mix = o.one ? 0 : o.pose; o.show = o.showT; }); draw(); };
+    this.draw = function () { bm = 1; [self.c, self.s].concat(self.d || []).forEach(function (o) { o.mix = o.one ? 0 : o.pose; o.show = o.showT; }); draw(); };
     this.bg = function (n) { return tex(n).then(function (x) { bg = [bg[1], x]; bm = bg[0] ? 0 : 1; if (!self.playing) self.draw(); }); };
     try { init(); } catch (e) { this.ready = Promise.reject(e); return; }
-    this.ready = Promise.all(self.c.t.concat(self.s.t).map(tex).concat(this.bg(opt.bg))).then(function () {
+    this.ready = Promise.all(self.c.t.concat(self.s.t, self.d ? self.d.t : []).map(tex).concat(this.bg(opt.bg))).then(function () {
       size(); self.draw(); new ResizeObserver(function () { size(); if (soft) { soft = false; plain(true); } draw(); copy(); }).observe(cv);
       new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (soft && seen) { draw(); copy(); } self.go(); }).observe(cv);
       document.addEventListener('visibilitychange', self.go); self.go();

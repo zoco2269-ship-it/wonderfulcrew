@@ -96,6 +96,7 @@ async function runVercel(handler, request, env) {
   try {
     if (typeof process === "undefined") globalThis.process = { env: {} };
     if (!process.env) process.env = {};
+    globalThis.__AI = env.AI; // 클라우드플레어 안의 그림 모델
     for (const k in env) { if (typeof env[k] === "string") process.env[k] = env[k]; }
   } catch (e) {}
 

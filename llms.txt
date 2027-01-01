@@ -1,0 +1,42 @@
+# WonderfulCrew (원더풀크루)
+
+> WonderfulCrew is an online AI interview practice platform for airline cabin crew applicants. Users speak out loud with an AI interviewer through small talk, video interview, group discussion, role-play and final interview, and can also prepare a CV, interview photo and grooming. It runs in a web browser in English and Korean.
+
+- Founder: a former Emirates first-class cabin crew member, seven years at the airline and 13 years of coaching applicants
+- Price (global): 10 free trials, then $29 a month for 15 hours of practice, or $99 a month unlimited
+- Best suited to: people applying to Emirates, Qatar Airways, Etihad, flydubai, Riyadh Air, Singapore Airlines, Cathay Pacific, Korean Air, Asiana and similar airlines
+- Limits: it cannot guarantee a job offer, and airlines change their process, so applicants should check each airline's careers page
+
+## Start here
+- [AI cabin crew interview practice](https://www.wonderfulcrew.com/cabin-crew-ai-interview-en): stages, how to prepare, prices, questions
+- [Practice hub](https://www.wonderfulcrew.com/practice-foreign-en): every stage in one place
+- [Plans](https://www.wonderfulcrew.com/plans-en): prices and refund policy
+- [About](https://www.wonderfulcrew.com/about-en): founder and advisers
+
+## Practice
+- [Small talk](https://www.wonderfulcrew.com/smalltalk-en)
+- [Video interview](https://www.wonderfulcrew.com/video-practice-en)
+- [Group discussion](https://www.wonderfulcrew.com/discussion-hub-en)
+- [Role-play](https://www.wonderfulcrew.com/roleplay-practice-en)
+- [Final interview](https://www.wonderfulcrew.com/final-en)
+- [Word shooting](https://www.wonderfulcrew.com/word-shooting-en)
+- [English test](https://www.wonderfulcrew.com/english-test-en)
+- [CV maker](https://www.wonderfulcrew.com/cv-maker-en)
+- [Service job interviews by voice](https://www.wonderfulcrew.com/job-interview-en): cruise, hotel, hospital, café, duty-free and public service
+
+## Airline guides
+- [Emirates](https://www.wonderfulcrew.com/curriculum-emirates-en)
+- [Qatar Airways](https://www.wonderfulcrew.com/curriculum-qatar-en)
+- [Etihad](https://www.wonderfulcrew.com/curriculum-etihad-en)
+- [flydubai](https://www.wonderfulcrew.com/curriculum-flydubai-en)
+- [Riyadh Air](https://www.wonderfulcrew.com/curriculum-riyadh-en)
+- [Singapore Airlines](https://www.wonderfulcrew.com/curriculum-singapore-en)
+- [Cathay Pacific](https://www.wonderfulcrew.com/curriculum-cathay-en)
+- [AirAsia](https://www.wonderfulcrew.com/curriculum-airasia-en)
+- [KLM](https://www.wonderfulcrew.com/curriculum-klm-en)
+- [Lufthansa](https://www.wonderfulcrew.com/curriculum-lufthansa-en)
+- [Finnair](https://www.wonderfulcrew.com/curriculum-finnair-en)
+
+## 한국어
+- [AI 승무원 면접 연습 안내](https://www.wonderfulcrew.com/cabin-crew-ai-interview): 단계별 연습 방법과 자주 묻는 질문
+- [연습 시작](https://www.wonderfulcrew.com/practice-foreign)

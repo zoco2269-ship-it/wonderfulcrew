@@ -23,14 +23,16 @@ const MOOD = {
   interviewer: 'You are a real hiring manager sitting across from a candidate. Speak warmly with a light smile in the voice, bright and youthful, like a natural face-to-face conversation: vary the pitch and pace, lightly stress the key word, take tiny natural breaths between thoughts, and lift the ending of questions. Never sound like reading or an announcement.'
 };
 const ACCENT = { 'ko-KR': 'Speak natural Seoul Korean.', 'en-GB': 'Speak with a natural British accent.', 'en-US': 'Speak with a natural American accent.' };
+const VOICE_MODEL = { interviewer: 'gemini-3.8-flash-tts', interviewer_lite: 'gemini-3.8-flash-lite-tts' };
+MOOD.interviewer_lite = MOOD.interviewer;
 async function humanVoice(text, name, lang, mood) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
   try {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + (VOICE_MODEL[mood] || VOICE_MODEL.interviewer) + ':generateContent', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(6500),
       body: JSON.stringify({ contents: [{ parts: [{ text: MOOD[mood] + ' ' + ACCENT[lang] + ' Say exactly this line and nothing else:\n' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } })
     });
-    const d = await r.json(); if (!r.ok) { console.warn('[tts] human', r.status, d.error && d.error.message); return null; }
+    const d = await r.json(); if (!r.ok) { console.warn('[tts] human', r.status, d.error && d.error.message); return { why: r.status + ' ' + String(d.error && d.error.message).slice(0, 160) }; }
     const p = ((((d.candidates || [])[0] || {}).content || {}).parts || []).find(x => x.inlineData); if (!p) return null;
     const pcm = Buffer.from(p.inlineData.data, 'base64'), rate = +((/rate=(\d+)/.exec(p.inlineData.mimeType) || [])[1]) || 24000, sec = pcm.length / 2 / rate;
     // 지시문까지 읽어 버린 경우처럼 글 길이에 비해 너무 길면 쓰지 않는다
@@ -83,7 +85,7 @@ module.exports = async function(req, res) {
   // 사람처럼 말하는 목소리를 먼저 시도하고, 늦거나 안 되면 아래 기본 음성으로 이어 간다
   if (warm) {
     const wav = await humanVoice(trimmedText, style, selectedLang, warm);
-    if (wav) { _ttsCacheSet(cacheKey, wav); return res.json({ audioContent: wav, human: 1 }); }
+    if (wav && wav.why) res.setHeader('x-voice', wav.why.replace(/[^ -~]/g, '')); else if (wav) { _ttsCacheSet(cacheKey, wav); return res.json({ audioContent: wav, human: 1 }); }
   }
 
   try {

@@ -6,15 +6,21 @@
 //   PAYMENT.CAPTURE.COMPLETED
 const { apiBase, getAccessToken, recordPayment, deactivateSubscription, parseCustomId } = require('./_paypal.js');
 
+// 등록된 알림 주소의 번호를 페이팔에서 직접 찾는다
+let found = '';
+async function findWebhook(token) {
+  if (found) return found;
+  const r = await fetch(apiBase() + '/v1/notifications/webhooks', { headers: { 'Authorization': 'Bearer ' + token } }), d = await r.json();
+  const w = (d.webhooks || []).find(w => /wonderfulcrew\.com\/api\/paypal-webhook/.test(w.url || ''));
+  return found = w ? w.id : '';
+}
+
 async function verify(req, event) {
-  const webhookId = process.env.PAYPAL_WEBHOOK_ID;
-  if (!webhookId) {
-    // Not configured yet. Only tolerate this in sandbox (dev); never process unverified events in live.
-    if (process.env.PAYPAL_MODE === 'sandbox') return true;
-    return false;
-  }
+  if (!req.headers['paypal-transmission-id']) return false; // 페이팔이 보낸 것이 아님
   try {
     const token = await getAccessToken();
+    const webhookId = process.env.PAYPAL_WEBHOOK_ID || await findWebhook(token);
+    if (!webhookId) { console.error('[paypal-webhook] webhook not registered'); return false; }
     const r = await fetch(apiBase() + '/v1/notifications/verify-webhook-signature', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },

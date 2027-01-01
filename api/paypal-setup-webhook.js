@@ -15,6 +15,10 @@ const EVENTS = [
 ].map(function (t) { return { name: t }; });
 
 module.exports = async function handler(req, res) {
+  // 보기만: 결제 알림이 등록돼 있는지
+  if (req.method === 'GET') {
+    try { const r = await fetch(apiBase() + '/v1/notifications/webhooks', { headers: { 'Authorization': 'Bearer ' + await getAccessToken() } }), d = await r.json(); return res.status(200).json({ registered: (d.webhooks || []).some(w => /wonderfulcrew\.com\/api\/paypal-webhook/.test(w.url || '')), events: ((d.webhooks || [])[0] || { event_types: [] }).event_types.length }); } catch (e) { return res.status(500).json({ error: 'check failed' }); }
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only — call this once to create the webhook' });
 
   const setupKey = process.env.PAYPAL_SETUP_KEY;

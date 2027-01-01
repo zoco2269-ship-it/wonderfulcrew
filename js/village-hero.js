@@ -2,9 +2,11 @@
 const $ = s => document.querySelector(s), hero = $('#vhero'), cv = $('#vh-cv'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, EN = document.documentElement.lang === 'en';
 const ss = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 // 날아가는 길: 문(door)을 지나 일터 안을 보며 걷다가 면접관(rs)을 만난다
-const CREW = { door: 3.2, rs: 4.44, end: 5.14, ms: 6200 }, OTHER = { door: 1.75, rs: 3.15, end: 3.85, ms: 5400 };
-if (EN) { CREW.ms = 3900; OTHER.ms = 3500; }
-if (innerWidth >= 760) { CREW.ms = 2600; OTHER.ms = 2400; } // 컴퓨터는 두 언어 모두 짧게
+const CREW = { door: 1.75, rs: 3.15, end: 3.85, ms: 5400 }, OTHER = { door: 1.75, rs: 3.15, end: 3.85, ms: 5400 };
+CREW.ms = 2600; OTHER.ms = 2400; // 폰과 컴퓨터, 두 언어 모두 같은 빠르기
+// 면접 단계에서 뒤로 오면 섬이 아니라 그 일터의 면접관 앞으로 돌아온다
+const RESUME = history.state && history.state.fly, cover = RESUME ? document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:fixed;inset:0;z-index:5003;background:#FFFBF1;transition:opacity .3s' })) : null, uncover = () => { if (cover) { cover.style.opacity = 0; setTimeout(() => cover.remove(), 320); } };
+if (RESUME) setTimeout(uncover, 9000);
 const ROOMS = [['항공사 승무원', 'bg-openday', 0, 'Cabin crew'], ['호텔 프런트', 'bg-hotel', 1, 'Hotel front desk'], ['면세점 판매', 'bg-retail', 2, 'Duty-free'], ['병원 코디네이터', 'bg-hospital', 3, 'Hospital'], ['카페 매니저', 'cafe', 4, 'Café manager'], ['공공기관 민원', 'bg-public', 5, 'Public service'], ['크루즈 승무원', 'bg-cruise', 9, 'Cruise crew']].map(r => EN ? [r[3], r[1], r[2]] : r);
 const MODES = EN ? [['Small talk', '/smalltalk-en'], ['Video interview', '/video-practice-en'], ['Discussion', '/discussion-hub-en'], ['Role-play', '/roleplay-practice-en'], ['Final interview', '/final-en']] : [['스몰톡', '/smalltalk'], ['비디오면접', '/video-practice'], ['디스커션', '/discussion-hub'], ['롤플레이', '/roleplay-practice'], ['파이널면접', '/final']];
 const HOME = [['일반 면접', '/interview-practice?type=interview'], ['비디오면접', '/video-practice?mode=domestic&lang=ko'], ['디스커션', '/discussion-practice-ko'], ['롤플레이', '/roleplay-practice-ko'], ['임원면접', '/interview-practice?type=executive']];
@@ -20,7 +22,7 @@ const CSS = `body.fly{overflow:hidden}body.fly #vh-cv{position:fixed!important;i
 
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 
-const go = () => import('/js/village3d.js?v=10').then(m => {
+const go = () => import('/js/village3d.js?v=11').then(m => {
   const v = m.default(cv), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
   const size = () => { if (fl) return; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; v.size(W, H, Math.min(devicePixelRatio || 1, 1.25)); };
   let fl = null; // 비행 중: {id, K, p, vel(방향), top0, h0}
@@ -40,10 +42,11 @@ const go = () => import('/js/village3d.js?v=10').then(m => {
   document.body.append(mist, vr); const st = vr.querySelector('.st'), cur = vr.querySelector('.cur'), side = { '-1': vr.querySelector('[data-s="-1"]'), 1: vr.querySelector('[data-s="1"]') }, wall = vr.querySelector('.wall'), card = vr.querySelector('.cd'); let room = null, ready = null, at = 0, way = '';
   const nth = i => (i + ROOMS.length) % ROOMS.length, pic = i => `/images/biz3d/${ROOMS[i][1]}.webp?v=6`;
   const line = () => at ? way ? 'step' : 'job' : way || 'crew';
+  const note = () => { if (fl) history.replaceState({ fly: fl.id, way }, ''); };
   const info = () => {
     const R = ROOMS[at], lang = at ? EN ? 'en' : way : '', list = at ? lang && window.JOBQ ? JOBQ.steps[EN ? 'en' : 'ko'].map((s, i) => [s[0], EN ? `/job-interview-en?job=${R[2]}&step=${i + 1}` : `/job-interview?job=${R[2]}&lang=${lang}&step=${i + 1}`]) : null : EN || way === 'away' ? MODES : way === 'home' ? HOME : null, go = list || (at ? [['한국어 면접', 'ko'], ['영어 면접', 'en']] : [['국내 항공사', 'home'], ['외국 항공사', 'away']]);
     card.innerHTML = `<b>${R[0]}</b><h2>${EN ? 'Your interviewer<br>is ready for you' : '면접관이 <br>기다리고 있습니다'}</h2><p>${SAY[line()][1]}</p>${EN && !at ? '<p class="ds"><span>From the first hello to the final interview. </span>Made by a former Emirates cabin crew member with 13 years of coaching.</p>' : ''}<div class="md${list ? ' five' : ''}">${go.map(q => `<a href="${q[1][0] === '/' ? q[1] : '#'}"${q[1][0] === '/' ? '' : ` data-w="${q[1]}" role="button"`}>${q[0]}</a>`).join('')}</div>${way ? `<button type="button" class="re">← ${at ? '언어' : '항공사'} 다시 고르기</button>` : ''}`; card.classList.toggle('li', !!list);
-    card.querySelectorAll('[data-w]').forEach(a => { a.onclick = e => { e.preventDefault(); way = a.dataset.w; info(); speak(); card.querySelector('.md a').focus({ preventScroll: true }); }; }); const re = card.querySelector('.re'); if (re) re.onclick = () => { way = ''; info(); speak(); };
+    card.querySelectorAll('[data-w]').forEach(a => { a.onclick = e => { e.preventDefault(); way = a.dataset.w; note(); info(); speak(); card.querySelector('.md a').focus({ preventScroll: true }); }; }); const re = card.querySelector('.re'); if (re) re.onclick = () => { way = ''; note(); info(); speak(); };
     { side[-1].style.backgroundImage = `url(${pic(nth(at - 1))})`; side[1].style.backgroundImage = `url(${pic(nth(at + 1))})`; }
   };
   // 면접관이 직접 말을 건다. 소리를 낼 수 없으면 입모양과 글로만 말한다
@@ -52,11 +55,11 @@ const go = () => import('/js/village3d.js?v=10').then(m => {
     if (!room) return; hush(); const id = turn, q = SAY[line()], end = () => { if (id === turn) { room.c.level = null; room.c.set(0); } }; room.c.set(1);
     VoicePlay.play('/audio/village/' + q[0] + '.mp3', lv => { if (id === turn) room.c.level = () => { const s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; }).then(end, () => { if (id !== turn) return; const sec = q[1].length * (EN ? .07 : .12); room.c.say(sec); setTimeout(end, sec * 1000); });
   };
-  const prepare = () => ready || (ready = Promise.all([window.BizCast ? 0 : script('/js/biz-cast.js?v=20'), window.VoicePlay ? 0 : script('/js/voice-play.js?v=1'), window.JOBQ ? 0 : script('/js/job-q.js?v=1')]).then(() => {
+  const prepare = () => ready || (ready = Promise.all([window.BizCast ? 0 : script('/js/biz-cast.js?v=20'), window.VoicePlay ? 0 : script('/js/voice-play.js?v=2'), window.JOBQ ? 0 : script('/js/job-q.js?v=1')]).then(() => {
     room = new BizCast(cur.firstChild, { cast: 'crew', bg: ROOMS[at][1], scroll: 'live', layout: (W, H) => { const n = W < 760; return { bg: [.5, .5], c: [n ? .5 : .66, n ? Math.min(H * .8, W * 1.25) : Math.min(H * .84, W * .7)], s: null }; } });
     room.s.show = room.s.showT = 0; room.playing = false; return room.ready.then(() => { room.draw(); info(); });
   }));
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); setTimeout(() => idle(() => v.warm().catch(() => { }).then(() => prepare()).catch(e => console.warn('[room]', e && e.message)).then(() => v.rooms.reduce((p, id) => p.then(() => new Promise(r => idle(r))).then(() => fl ? 0 : v.inside(id)), Promise.resolve())).catch(() => { })), innerWidth >= 760 ? 150 : 900);
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); let warm = null; const heat = () => warm || (warm = v.warm().catch(() => { })); setTimeout(() => idle(() => heat().then(() => prepare()).catch(e => console.warn('[room]', e && e.message)).then(() => v.rooms.reduce((p, id) => p.then(() => new Promise(r => idle(r))).then(() => fl ? 0 : v.inside(id)), Promise.resolve())).catch(() => { })), innerWidth >= 760 ? 150 : 900);
 
   // ── 비행: 첫 화면의 그 구도에서 시작해 화면 전체로 넓어지며 그대로 나아간다
   const A = .16, Z = .24, AREA = 1 - A / 2 - Z / 2, speed = x => Math.max(.012, Math.min(ss(0, A, x), 1 - ss(1 - Z, 1, x)));
@@ -64,26 +67,35 @@ const go = () => import('/js/village3d.js?v=10').then(m => {
     const { id, K, p, top, h } = fl, full = innerHeight, e = ss(0, .9, p);
     v.view(innerWidth, full, top * (1 - e), h + (full - h) * e); const c = ss(0, .28, p); cv.style.clipPath = c < 1 ? `inset(${Math.max(0, top) * (1 - c)}px 0 ${Math.max(0, full - top - h) * (1 - c)}px 0)` : '';
     const r = ss(K.rs + .16, K.rs + .58, p); if (r < 1) v.frame(Math.min(p, K.rs + .3), id, K.rs, 0, 0, clock);
-    const g = Math.max(1 - ss(0, .2, Math.abs(p - K.door)), ss(K.rs - .16, K.rs + .12, p)); mist.style.opacity = g; mist.style.visibility = g > .004 ? 'visible' : 'hidden';
+    const g = Math.max(1 - ss(.04, .42, Math.abs(p - K.door)), ss(K.rs - .16, K.rs + .12, p)); mist.style.opacity = g; mist.style.visibility = g > .004 ? 'visible' : 'hidden';
     vr.style.opacity = r; vr.style.visibility = r > .004 ? 'visible' : 'hidden'; if (room) { const on = p > K.rs - .1; if (on !== room.playing) { room.playing = on; if (on) room.go(); } }
+    if (!fl.said && p > K.rs + .36) { fl.said = true; speak(); } // 면접관이 보이면 바로 인사한다
   };
   const flight = dt => {
-    const f = fl; f.x = Math.min(1, f.x + dt / (f.back ? f.K.ms * .5 : f.K.ms)); let s = speed(f.x) * dt / (f.back ? f.K.ms * .5 : f.K.ms) / AREA * f.K.end;
-    f.p = f.back ? Math.max(0, f.p - s) : Math.min(f.K.end, f.p + s); if (f.x >= 1) f.p = f.back ? 0 : f.K.end;
-    // 면접실이 아직 준비되지 않았으면 밝은 화면에서 기다린다
-    if (!f.back && !f.ok) f.p = Math.min(f.p, f.K.rs + .14);
-    frame(); if (!f.back && f.p >= f.K.end) { f.rest = true; { vr.inert = false; vr.classList.add('on'); vr.focus({ preventScroll: true }); speak(); } } else if (f.back && f.p <= 0) reset(); else if (f.x >= 1) { f.x = .9; }
+    const f = fl; if (!f.go) { frame(); return; } dt = Math.min(dt, 50);
+    f.x = Math.min(1, f.x + dt / f.K.ms); f.p = Math.min(f.K.end, f.p + speed(f.x) * dt / f.K.ms / AREA * f.K.end); if (f.x >= 1) f.p = f.K.end;
+    frame(); if (f.p >= f.K.end) { f.rest = true; { vr.inert = false; vr.classList.add('on'); vr.focus({ preventScroll: true }); } }
   };
   const reset = () => { fl = null; document.body.classList.remove('fly'); cv.style.clipPath = ''; mist.style.visibility = vr.style.visibility = 'hidden'; vr.inert = true; vr.classList.remove('on'); if (room) room.playing = false; size(); run(); };
   const fly = a => {
     if (fl) return; const r = cv.getBoundingClientRect(), id = a.dataset.id, n = id === 'crew' ? 0 : ROOMS.findIndex(q => 'job' + q[2] === id); fl = { id, K: n ? OTHER : CREW, p: 0, x: 0, top: r.top, h: r.height, ok: false }; x0 = null; way = '';
-    if (window.VoicePlay) VoicePlay.unlock(); const moved = at !== n; at = n; prepare().then(() => moved ? room.bg(ROOMS[at][1]) : 0).then(() => { if (fl) fl.ok = true; info(); }, () => { location.href = a.href; }); history.pushState({ fly: 1 }, '');
-    v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); document.body.classList.add('fly'); frame(); run();
+    if (window.VoicePlay) VoicePlay.unlock(); const moved = at !== n; at = n; const f = fl, half = innerWidth >= 760 ? 900 : 1400;
+    a.classList.add('go'); history.pushState({ fly: id }, '');
+    // 들어가는 도중에 멈칫하지 않게, 필요한 준비를 먼저 끝내고 한 번에 나아간다
+    Promise.all([Promise.race([heat().then(() => n ? v.inside(id, true) : 0), new Promise(r => setTimeout(r, half * 2))]), prepare().then(() => { info(); VoicePlay.load('/audio/village/' + SAY[line()][0] + '.mp3').catch(() => { }); return moved ? room.bg(ROOMS[at][1]) : 0; })])
+      .then(() => { if (fl !== f) return; f.ok = true; last = performance.now(); requestAnimationFrame(() => requestAnimationFrame(() => { f.go = true; })); }, e => { console.warn('[fly]', e && e.message); location.href = a.href; }).then(() => a.classList.remove('go'));
+    v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1)); document.body.classList.add('fly'); frame(); run();
   };
-  const back = () => { if (!fl || fl.back) return; hush(); fl.back = true; fl.rest = false; fl.x = 0; vr.inert = true; vr.classList.remove('on'); run(); };
+  // 뒤로 가면 걸어 나오지 않고 바로 첫 화면
+  const back = () => { if (!fl) return; hush(); reset(); };
+  const reopen = (id, w) => {
+    const n = id === 'crew' ? 0 : ROOMS.findIndex(q => 'job' + q[2] === id); if (n < 0) return uncover(); const r = cv.getBoundingClientRect(); way = w || ''; at = n;
+    prepare().then(() => room.bg(ROOMS[at][1])).then(() => { const K = n ? OTHER : CREW; fl = { id, K, p: K.end, x: 1, top: r.top, h: r.height, ok: true, rest: true, said: true }; info(); v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); document.body.classList.add('fly'); frame(); vr.inert = false; vr.classList.add('on'); uncover(); }).catch(uncover);
+  };
+  addEventListener('pagehide', () => hush());
   addEventListener('popstate', back); addEventListener('keydown', e => { if (e.key === 'Escape' && fl && fl.rest) history.back(); });
   addEventListener('pageshow', e => { if (e.persisted && fl && !fl.rest) reset(); }); addEventListener('resize', () => { if (fl) { v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); if (fl.rest) frame(); } });
-  if (history.state && history.state.fly) history.replaceState(null, '');
+  if (RESUME) reopen(RESUME, history.state && history.state.way);
   // 이름표를 눌렀을 때만 들어간다. 끌다가 놓은 것은 누른 것으로 치지 않는다
   let dx = 0, dy = 0; hero.addEventListener('pointerdown', e => { dx = e.clientX; dy = e.clientY; }, true);
   tags.forEach(a => { a.draggable = false; a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; if (e.detail && Math.hypot(e.clientX - dx, e.clientY - dy) > 8) { e.preventDefault(); return; } e.preventDefault(); fly(a); }); });
@@ -105,6 +117,6 @@ const go = () => import('/js/village3d.js?v=10').then(m => {
   }
   window.__v = { get p() { return fl && fl.p; }, get at() { return at; }, get off() { return off; } };
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); seen = false; if (fl) reset(); hero.classList.remove('on'); });
-}).catch(e => console.warn('[3d]', e && e.message));
+}).catch(e => { uncover(); console.warn('[3d]', e && e.message); });
 const all = $('#all'), more = $('#vh-more'); if (all && more) { more.onclick = () => all.showModal(); all.onclick = e => { if (e.target === all) all.close(); }; }
 requestAnimationFrame(() => setTimeout(go, 0)); // 아래쪽 사진을 기다리지 않고 바로 시작

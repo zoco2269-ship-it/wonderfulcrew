@@ -15,7 +15,11 @@
       return a;
     }).catch(function () { return null; });
   }
+  // 미리 받아 둔 목소리는 기다림 없이 바로 나온다
+  var kept = {};
+  function whole(data) { return kept[data] || bytes(data).then(function (b) { return shape(b.slice(0)).then(function (env) { return [b, env]; }); }); }
   window.VoicePlay = {
+    load: function (data) { if (!kept[data]) { kept[data] = whole(data); kept[data].catch(function () { delete kept[data]; }); } return kept[data]; },
     // 누르는 순간에 한 번 불러 두면 이후 자동 재생이 허용된다
     unlock: function () { var a = get(); if (a.dataset.ok) return; a.src = HUSH; var p = a.play(); if (p) p.then(function () { a.dataset.ok = 1; }, function () { }); },
     stop: function () { if (stopNow) stopNow(); },
@@ -23,7 +27,7 @@
     play: function (data, onstart) {
       window.VoicePlay.stop(); var a = get(), dead = false, end; stopNow = function () { dead = true; if (end) end(); };
       var mine = stopNow;
-      return bytes(data).then(function (b) { var copy = b.slice(0); return shape(copy).then(function (env) { return [b, env]; }); }).then(function (x) {
+      return whole(data).then(function (x) {
         if (dead) return;
         return new Promise(function (ok, no) {
           var t = 0, env = x[1]; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob([x[0]], { type: 'audio/mpeg' }));

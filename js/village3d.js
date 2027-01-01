@@ -206,17 +206,16 @@ export default function (cv) {
 
   // ── 카메라 길
   const doorW = V(13.2 + DX, .05 + PY + .16, -.6 + PR), smooth = x => x * x * (3 - 2 * x);
-  const KEYS = [[0], [.85, V(-2, 11, 26), V(9, 2, -1)], [1.55, V(5.6, 3.4, 12.6), V(8.8, 2.2, .5)], [2.25, V(doorW.x - .2, 1.75, 6.6), V(doorW.x, 2.2, 1)], [2.8, V(doorW.x, 2.75, 3), V(doorW.x, 2.4, 0)], [3.2, V(doorW.x, 2.45, 1.1), V(doorW.x, 2.35, -1.4)]];
-  const CAB = [[3.2, V(.1, 1.5, 1.35), V(.1, 1.25, -1.6)], [3.55, V(.1, 1.52, .5), V(1.4, 1.35, -.9)], [3.9, V(.7, 1.52, .02), V(5, 1.3, 0)], [4.4, V(3.4, 1.5, 0), V(9, 1.22, 0)], [5.5, V(8.6, 1.48, 0), V(15, 1.2, 0)]];
+  const CAB = [[DOOR, V(1, 1.5, 0), V(7, 1.24, 0)], [3.9, V(5.6, 1.49, 0), V(11.6, 1.22, 0)]]; // 통로를 따라 곧게 걷는다
   // 지점마다 시간 간격이 달라도 빠르기가 툭 바뀌지 않는 곡선 (지점에서의 속도를 앞뒤 간격으로 맞춘다)
   const cr = (K, i, n, t, o) => { const q = j => K[Math.max(0, Math.min(K.length - 1, j))], a = q(i - 1), b2 = q(i), c = q(i + 1), d = q(i + 2), h = c[0] - b2[0], s = (u, w, k) => w[0] > u[0] ? (w[n][k] - u[n][k]) / (w[0] - u[0]) * h : 0, t2 = t * t, t3 = t2 * t; o.set(...['x', 'y', 'z'].map(k => (2 * t3 - 3 * t2 + 1) * b2[n][k] + (t3 - 2 * t2 + t) * s(a, c, k) + (3 * t2 - 2 * t3) * c[n][k] + (t3 - t2) * s(b2, d, k))); };
   const pos = V(0, 0, 0), aim = V(0, 0, 0), tmp = V(0, 0, 0); function follow(K, p) { let i = 0; while (i < K.length - 2 && p >= K[i + 1][0]) i++; const t = Math.max(0, Math.min(1, (p - K[i][0]) / (K[i + 1][0] - K[i][0]))); cr(K, i, 1, t, pos); cr(K, i, 2, t, aim); }
-  let W = 1, H = 1, hold = null, last = 0, yaw = 0, vy = 0, zt = 0, zm = 0; const ft = V(0, 0, 0), fo = V(0, 0, 0), ray = new T.Raycaster(), floor = new T.Plane(V(0, 1, 0), 0);
+  let W = 1, H = 1, hold = null, last = 0, yaw = 0, vy = 0, zt = 0, zm = 0; const ft2 = V(0, 0, 0), ft = V(0, 0, 0), fo = V(0, 0, 0), ray = new T.Raycaster(), floor = new T.Plane(V(0, 1, 0), 0);
   const api = {
     // 기내를 미리 준비해 두어 들어가는 순간 멈추지 않게 한다
     warm() { return gl.compileAsync(cab, cam).then(() => { gl.render(cab, cam); gl.render(town, cam); }); },
     // 다른 일터 안쪽도 한 곳씩 미리 지어 둔다
-    inside(id) { const r = inn.make(id); return gl.compileAsync(r.s, cam).then(() => { if (hold) return; r.tick(0); gl.render(r.s, cam); gl.render(town, cam); }); }, rooms: inn.ids,
+    inside(id, now) { const r = inn.make(id); return gl.compileAsync(r.s, cam).then(() => { if (hold && !now) return; r.tick(0); gl.render(r.s, cam); gl.render(town, cam); }); }, rooms: inn.ids,
     // 가까이·멀리: d>0 이면 (x, y)가 가리키는 곳으로 다가간다. 화면 좌표는 -1~1
     zoom(d, x = 0, y = 0) { const z = Math.max(0, Math.min(1, zt + d)); if (z > zt) { ray.setFromCamera(new T.Vector2(x, y), cam); const g = ray.ray.intersectPlane(floor, V(0, 0, 0)); if (g) { g.x = Math.max(-21, Math.min(21, g.x)); g.z = Math.max(-13, Math.min(13, g.z)); ft.lerp(g, zt < .02 ? 1 : Math.min(1, (z - zt) * 2)); } } zt = z; return z; },
     zoomTo(z) { zt = Math.max(0, Math.min(1, z)); if (!zt) ft.set(0, 0, 0); },
@@ -227,9 +226,12 @@ export default function (cv) {
     // p: 스크롤 위치, id: 고른 직업, mx·my: 마우스, t: 초. 이름표 자리를 돌려준다
     frame(p, id, rs, mx, my, t) {
       const dt = Math.min(.05, Math.max(0, t - last)); last = t; const slim = W / H < 1.2, far = (slim ? 62 / Math.max(.42, W / H) * .98 : Math.max(70, 122 / Math.max(1.2, W / H))) * .86; yaw += vy; vy *= .9; if (Math.abs(vy) < .0004) yaw *= 1 - dt * .35; yaw = Math.max(-1.1, Math.min(1.1, yaw)); zm += (zt - zm) * Math.min(1, dt * 6); fo.lerp(ft, Math.min(1, dt * 6)); const near = Math.max(0, 1 - p / .7), ya = (yaw + Math.sin(t * .16) * .1) * smooth(near) + mx * .05 * near, el = .53 - my * .03 * near - zm * .1;
-      const base = V(Math.sin(ya) * Math.cos(el) * far, Math.sin(el) * far, Math.cos(ya) * Math.cos(el) * far), look = slim ? V(0, -far * .055, 0) : W / H < 1.55 ? V(.2, -2.2, 0) : V(-4.6, -.9, 0); if (zm > .001) { base.multiplyScalar(1 - .68 * zm); look.lerp(V(fo.x, 1.6, fo.z), Math.min(1, zm * 1.5)); base.add(V(fo.x, 0, fo.z).multiplyScalar(Math.min(1, zm * 1.5))); } if (p < .001) hold = null; else if (!hold) hold = [base.clone(), look.clone()]; if (hold) { base.copy(hold[0]); look.copy(hold[1]); } KEYS[0] = [0, base, look]; const crewIn = id === 'crew', inside = p > (crewIn ? 3.2 : DOOR);
+      const base = V(Math.sin(ya) * Math.cos(el) * far, Math.sin(el) * far, Math.cos(ya) * Math.cos(el) * far), look = slim ? V(0, -far * .055, 0) : W / H < 1.55 ? V(.2, -2.2, 0) : V(-4.6, -.9, 0); if (zm > .001) { base.multiplyScalar(1 - .68 * zm); look.lerp(V(fo.x, 1.6, fo.z), Math.min(1, zm * 1.5)); base.add(V(fo.x, 0, fo.z).multiplyScalar(Math.min(1, zm * 1.5))); } if (p < .001) hold = null; else if (!hold) hold = [base.clone(), look.clone()]; if (hold) { base.copy(hold[0]); look.copy(hold[1]); } const crewIn = id === 'crew', inside = p > DOOR;
       if (inside) { follow(crewIn ? CAB : inn.path(DOOR, rs + .6), p); pos.y += Math.sin(t * 1.4) * .008; cam.fov = slim ? 74 : 58; cam.near = .05; }
-      else { if (id === 'crew') follow(KEYS, p); else { const q = B[id], a = RY[id] || 0, k = V(Math.sin(a), 0, Math.cos(a)), e = V(q[0], 0, q[1]), A = [[0, base, look], [DOOR * .56, tmp.copy(e).addScaledVector(k, 17).add(V(0, 7, 0)).clone(), e.clone().add(V(0, q[3] * .42, 0))], [DOOR + .15, e.clone().addScaledVector(k, 5.4).add(V(0, 1.5, 0)), e.clone().add(V(0, 1.3, 0))]]; follow(A, p); } cam.fov = 32 + 14 * smooth(Math.min(1, p / 1.4)); cam.near = .15; }
+      else {
+        // 첫 화면의 구도 그대로, 고른 일터를 향해 곧게 다가간다 (가까워지는 빠르기가 일정해 덜컹거리지 않는다)
+        const q = B[id], u = Math.min(1, p / DOOR), k = Math.exp(Math.log(.2) * u); if (id === 'crew') ft2.set(doorW.x, 2.2, 0); else ft2.set(q[0], q[3] * .4, q[1]); pos.copy(base).sub(ft2).multiplyScalar(k).add(ft2); aim.copy(look).lerp(ft2, smooth(Math.min(1, u * 1.15))); cam.fov = 32 + 8 * smooth(u); cam.near = .15;
+      }
       cam.updateProjectionMatrix(); cam.position.copy(pos); cam.lookAt(aim); cam.position.x += inside ? 0 : mx * near * .8;
       if (inside && !crewIn) { const r = inn.make(id); r.tick(t); gl.render(r.s, cam); return null; }
       if (inside) {

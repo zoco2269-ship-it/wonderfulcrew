@@ -24,6 +24,19 @@ const JOBS = [
   ['공항 지상직', '비행기가 세 시간 늦어졌고, 손님들이 모두 카운터로 오셨습니다. 어떻게 하시겠어요?'],
   ['크루즈 승무원', '여러 달을 배 위에서 지내야 하는 일입니다. 그래도 해 보고 싶은 이유가 뭔가요?']
 ];
+// 영어 면접: [직무, 첫 질문] (js/biz-talk.js 의 화면 글과 같은 순서)
+const JOBS_EN = [
+ ["airline cabin crew", "Most of this job is hard work that passengers never see. So, what makes you want to do it?"],
+ ["hotel front desk", "The hotel is full tonight, and a regular guest walks in without a booking. What would you do?"],
+ ["duty-free and fashion sales", "A customer loves an outfit, but honestly it does not suit them. What would you say?"],
+ ["hospital coordinator", "A patient is shouting because nobody has called their name yet. What are your first words?"],
+ ["cafe and restaurant manager", "You hear a colleague being short with a customer. What do you do?"],
+ ["public service desk", "Someone begs you, in tears, for something the rules do not allow. How would you handle it?"],
+ ["bank teller", "A customer sits down after waiting for a whole hour. What do you say first?"],
+ ["call centre agent", "You pick up the phone and the caller is already angry. You cannot see their face. How do you calm them down?"],
+ ["airport ground staff", "A flight is three hours late, and everyone has come to your counter. What do you do?"],
+ ["cruise ship crew", "You would be living on board for months at a time. What makes you want to try it?"]
+];
 const WOMAN = [1, 0, 0, 1, 0, 1]; // 화면의 고객 성별과 목소리를 맞춘다 (js/biz-talk.js 와 같은 순서)
 const MAX = 5, hits = new Map();
 function limited(ip) {
@@ -38,15 +51,15 @@ function call(handler, body) {
     Promise.resolve(handler({ method: 'POST', headers: {}, body }, res)).catch(no);
   });
 }
-const VOICE = 'Sulafat', HOST = 'Callirrhoe', NO_THINK = { type: 'disabled' }; // 바로 대답하도록 생각 단계는 끈다
-const voice = (text, gender, style, mood) => text ? call(tts, { text, lang: 'ko-KR', gender, style, mood }).then(r => r.audioContent, () => null) : null;
+const VOICE = 'Sulafat', HOST = 'Sulafat', NO_THINK = { type: 'disabled' }; // 바로 대답하도록 생각 단계는 끈다
+const voice = (text, gender, style, mood, lang) => text ? call(tts, { text, lang: lang || 'ko-KR', gender, style, mood }).then(r => r.audioContent, () => null) : null;
 
 // 대답을 정해진 모양으로 받는다. 모양이 없이 말만 오면 그 말을 그대로 쓰고, 실패하면 한 번만 다시 묻는다
 async function answer(body) {
   for (let k = 0; ; k++) {
     try {
       const r = await call(ai, body), t = ((r.content && r.content[0] && r.content[0].text) || '').trim(), m = t.match(/\{[\s\S]*\}/);
-      const o = m ? JSON.parse(m[0]) : { reply: /[{}]/.test(t) ? '' : t.replace(/^(고객|면접관)\s*:\s*/, '').replace(/^["“”]+|["“”]+$/g, '') };
+      const o = m ? JSON.parse(m[0]) : { reply: /[{}]/.test(t) ? '' : t.replace(/^(고객|면접관|Interviewer)\s*:\s*/, '').replace(/^["“”]+|["“”]+$/g, '') };
       if (!String(o.reply || '').trim()) throw Error('empty reply');
       return o;
     } catch (e) { if (k) throw e; console.warn('[biz-talk] retry', e && e.message); }
@@ -57,22 +70,22 @@ module.exports = async function (req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const h = req.headers || {}, b = req.body || {};
   if (!/^https:\/\/(www\.)?wonderfulcrew\.com$/.test(h.origin || '')) return res.status(403).json({ error: 'forbidden' });
-  const job = b.kind === 'job', scene = (job ? JOBS : SCENES)[b.scene], log = Array.isArray(b.log) ? b.log : [];
+  const job = b.kind === 'job', en = job && b.lang === 'en', scene = (en ? JOBS_EN : job ? JOBS : SCENES)[b.scene], log = Array.isArray(b.log) ? b.log : [];
   if (!scene || !log.length || log.length > MAX * 2 - 1 || log.length % 2 === 0 || !log.every(t => typeof t === 'string')) return res.status(400).json({ error: 'bad request' });
   if (limited(h['cf-connecting-ip'] || 'x')) return res.status(429).json({ error: 'too many' });
-  const A = job ? '면접관: ' : '고객: ', B = job ? '지원자: ' : '직원: ';
-  const turn = (log.length + 1) / 2, clean = s => String(s || '').replace(/\s+/g, ' ').slice(0, 220);
+  const A = en ? 'Interviewer: ' : job ? '면접관: ' : '고객: ', B = en ? 'Candidate: ' : job ? '지원자: ' : '직원: ';
+  const turn = (log.length + 1) / 2, clean = s => String(s || '').replace(/\s+/g, ' ').slice(0, en ? 420 : 220);
   const talk = [A + scene[1]].concat(log.map((t, i) => (i % 2 ? A : B) + clean(t))).join('\n');
   try {
     const msg = { role: 'user', content: '<대화>\n' + talk + '\n</대화>' + (b.coach ? '' : '\n\n정해진 JSON 한 줄로만 출력하세요.') };
     if (b.coach) {
-      const c = await call(ai, { prompt_key: job ? 'job_coach_ko' : 'biz_coach_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2] }, messages: [msg] }), coach = clean(c.content && c.content[0] && c.content[0].text);
+      const c = await call(ai, { prompt_key: en ? 'job_coach_en' : job ? 'job_coach_ko' : 'biz_coach_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2] }, messages: [msg] }), coach = clean(c.content && c.content[0] && c.content[0].text);
       if (!coach) throw Error('empty coach');
       return res.status(200).json({ coach, audio: await voice(coach, 'female', job ? HOST : VOICE, 'interviewer') });
     }
     if (job) {
-      const j = await answer({ prompt_key: turn >= 4 ? 'job_close_ko' : 'job_interviewer_ko', thinking: NO_THINK, vars: { place: scene[0], turn }, messages: [msg] }), say = clean(j.reply);
-      return res.status(200).json({ reply: say, anger: Math.max(5, Math.min(98, Math.round(+j.interest) || 40)), end: turn >= 4, audio: await voice(say, 'female', HOST, 'interviewer') });
+      const j = await answer({ prompt_key: (turn >= 4 ? 'job_close_' : 'job_interviewer_') + (en ? 'en' : 'ko'), thinking: NO_THINK, vars: { place: scene[0], turn }, messages: [msg] }), say = clean(j.reply);
+      return res.status(200).json({ reply: say, anger: Math.max(5, Math.min(98, Math.round(+j.interest) || 40)), end: turn >= 4, audio: b.text ? null : await voice(say, 'female', HOST, 'interviewer', en && 'en-GB') });
     }
     const o = await answer({ prompt_key: 'biz_customer_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2], turn, max: MAX }, messages: [msg] }), // 한두 마디로는 풀리지 않는다
       anger = Math.max([60, 42, 20][turn - 1] || 5, Math.min(100, Math.round(+o.anger) || 60)), end = turn >= MAX || (turn >= 3 && anger <= 30);

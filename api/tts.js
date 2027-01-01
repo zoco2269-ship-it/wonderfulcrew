@@ -19,10 +19,10 @@ function _ttsCacheSet(key, value) {
 }
 
 // 말투 지시는 서버에만 둔다 (mood 이름만 받는다)
-const MOOD = { interviewer: 'A real hiring manager in her late twenties chatting face to face with a candidate. Warm, bright, youthful, smiling voice. Natural conversational rhythm: pitch and pace keep changing, the key word is lightly stressed, questions lift at the end. Never flat, never like reading or an announcement.' };
+const MOOD = { interviewer: 'A real hiring manager in her late twenties chatting face to face with a candidate. Warm, bright, youthful, smiling voice. Natural conversational rhythm: pitch and pace keep changing, the key word is lightly stressed, questions lift at the end. Never flat, never like reading or an announcement.', natural: 'A real person talking face to face, with the feeling the words themselves carry. Youthful, clear voice, natural conversational rhythm with changing pitch and pace. Never flat, never like reading or an announcement.' };
 const ACCENT = { 'ko-KR': ' Natural Seoul Korean.', 'en-GB': ' Natural modern British accent.', 'en-US': ' Natural American accent.' };
-const VOICE_MODEL = { interviewer: 'gemini-3.8-flash-tts', interviewer_lite: 'gemini-3.8-flash-lite-tts' };
-MOOD.interviewer_lite = MOOD.interviewer;
+const VOICE_MODEL = { interviewer: 'gemini-3.8-flash-lite-tts', natural: 'gemini-3.8-flash-lite-tts', interviewer_hd: 'gemini-3.8-flash-tts' }; // 대화는 빠른 모델, 미리 만들어 두는 음성은 _hd
+MOOD.interviewer_hd = MOOD.interviewer;
 async function humanVoice(text, name, lang, mood) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
   const t0 = Date.now(); let first = 0;
@@ -83,7 +83,7 @@ module.exports = async function(req, res) {
   const voiceName = styled || (selectedGender === 'male' ? voiceConfig.male : voiceConfig.female);
   const langCode = voiceConfig.lang || selectedLang;
   const trimmedText = text.substring(0, 1000);
-  const warm = styled && MOOD[mood] ? mood : '';
+  const warm = styled && MOOD[mood] && trimmedText.length <= 300 ? mood : '';
   const cacheKey = trimmedText + '|' + langCode + '|' + voiceName + '|' + warm;
 
   const cached = _ttsCacheGet(cacheKey);

@@ -39,7 +39,7 @@ function call(handler, body) {
   });
 }
 const VOICE = 'Sulafat', HOST = 'Callirrhoe', NO_THINK = { type: 'disabled' }; // 바로 대답하도록 생각 단계는 끈다
-const voice = (text, gender, style) => text ? call(tts, { text, lang: 'ko-KR', gender, style }).then(r => r.audioContent, () => null) : null;
+const voice = (text, gender, style, mood) => text ? call(tts, { text, lang: 'ko-KR', gender, style, mood }).then(r => r.audioContent, () => null) : null;
 
 // 대답을 정해진 모양으로 받는다. 모양이 없이 말만 오면 그 말을 그대로 쓰고, 실패하면 한 번만 다시 묻는다
 async function answer(body) {
@@ -68,11 +68,11 @@ module.exports = async function (req, res) {
     if (b.coach) {
       const c = await call(ai, { prompt_key: job ? 'job_coach_ko' : 'biz_coach_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2] }, messages: [msg] }), coach = clean(c.content && c.content[0] && c.content[0].text);
       if (!coach) throw Error('empty coach');
-      return res.status(200).json({ coach, audio: await voice(coach, 'female', job ? HOST : VOICE) });
+      return res.status(200).json({ coach, audio: await voice(coach, 'female', job ? HOST : VOICE, 'interviewer') });
     }
     if (job) {
       const j = await answer({ prompt_key: turn >= 4 ? 'job_close_ko' : 'job_interviewer_ko', thinking: NO_THINK, vars: { place: scene[0], turn }, messages: [msg] }), say = clean(j.reply);
-      return res.status(200).json({ reply: say, anger: Math.max(5, Math.min(98, Math.round(+j.interest) || 40)), end: turn >= 4, audio: await voice(say, 'female', HOST) });
+      return res.status(200).json({ reply: say, anger: Math.max(5, Math.min(98, Math.round(+j.interest) || 40)), end: turn >= 4, audio: await voice(say, 'female', HOST, 'interviewer') });
     }
     const o = await answer({ prompt_key: 'biz_customer_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2], turn, max: MAX }, messages: [msg] }), // 한두 마디로는 풀리지 않는다
       anger = Math.max([60, 42, 20][turn - 1] || 5, Math.min(100, Math.round(+o.anger) || 60)), end = turn >= MAX || (turn >= 3 && anger <= 30);

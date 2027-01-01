@@ -18,6 +18,28 @@ function _ttsCacheSet(key, value) {
   _ttsCache.set(key, value);
 }
 
+// 말투 지시는 서버에만 둔다 (mood 이름만 받는다)
+const MOOD = {
+  interviewer: 'You are a real hiring manager sitting across from a candidate. Speak warmly with a light smile in the voice, bright and youthful, like a natural face-to-face conversation: vary the pitch and pace, lightly stress the key word, take tiny natural breaths between thoughts, and lift the ending of questions. Never sound like reading or an announcement.'
+};
+const ACCENT = { 'ko-KR': 'Speak natural Seoul Korean.', 'en-GB': 'Speak with a natural British accent.', 'en-US': 'Speak with a natural American accent.' };
+async function humanVoice(text, name, lang, mood) {
+  const key = process.env.GEMINI_API_KEY; if (!key) return null;
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(6500),
+      body: JSON.stringify({ contents: [{ parts: [{ text: MOOD[mood] + ' ' + ACCENT[lang] + ' Say exactly this line and nothing else:\n' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } })
+    });
+    const d = await r.json(); if (!r.ok) { console.warn('[tts] human', r.status, d.error && d.error.message); return null; }
+    const p = ((((d.candidates || [])[0] || {}).content || {}).parts || []).find(x => x.inlineData); if (!p) return null;
+    const pcm = Buffer.from(p.inlineData.data, 'base64'), rate = +((/rate=(\d+)/.exec(p.inlineData.mimeType) || [])[1]) || 24000, sec = pcm.length / 2 / rate;
+    // 지시문까지 읽어 버린 경우처럼 글 길이에 비해 너무 길면 쓰지 않는다
+    if (sec < .4 || sec > 4 + text.length * (lang === 'ko-KR' ? .32 : .13)) { console.warn('[tts] human length', sec); return null; }
+    const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+    return Buffer.concat([h, pcm]).toString('base64');
+  } catch (e) { console.warn('[tts] human', e && e.message); return null; }
+}
+
 module.exports = async function(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -25,7 +47,7 @@ module.exports = async function(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
-  const { text, lang, gender, style } = req.body || {};
+  const { text, lang, gender, style, mood } = req.body || {};
   if (!text) return res.status(400).json({ error: 'text required' });
 
   const apiKey = process.env.GOOGLE_TTS_API_KEY;
@@ -52,10 +74,17 @@ module.exports = async function(req, res) {
   const voiceName = styled || (selectedGender === 'male' ? voiceConfig.male : voiceConfig.female);
   const langCode = voiceConfig.lang || selectedLang;
   const trimmedText = text.substring(0, 1000);
-  const cacheKey = trimmedText + '|' + langCode + '|' + voiceName;
+  const warm = styled && MOOD[mood] ? mood : '';
+  const cacheKey = trimmedText + '|' + langCode + '|' + voiceName + '|' + warm;
 
   const cached = _ttsCacheGet(cacheKey);
   if (cached) return res.json({ audioContent: cached });
+
+  // 사람처럼 말하는 목소리를 먼저 시도하고, 늦거나 안 되면 아래 기본 음성으로 이어 간다
+  if (warm) {
+    const wav = await humanVoice(trimmedText, style, selectedLang, warm);
+    if (wav) { _ttsCacheSet(cacheKey, wav); return res.json({ audioContent: wav, human: 1 }); }
+  }
 
   try {
     const response = await fetch(

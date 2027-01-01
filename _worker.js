@@ -166,7 +166,7 @@ export default {
     if (url.pathname === "/live") {
       return Response.redirect(url.origin + "/landing.html", 302);
     }
-    if (url.pathname === "/en") {
+    if (url.pathname === "/en" || url.pathname === "/index-en" || url.pathname === "/index-en.html") {
       return Response.redirect(url.origin + "/practice-foreign-en.html", 302);
     }
 

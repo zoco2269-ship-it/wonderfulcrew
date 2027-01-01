@@ -398,7 +398,12 @@ function stopMyTurn(){
 }
 
 async function processMyTurn(){
+  var rec=recognition;
+  userTurnActive=false;
+  document.getElementById('btn-stop').style.display='none';
+  if(window.wcFinishSpeech)await wcFinishSpeech(rec);
   stopMyTurn();
+  if(roundEnding)return;
   var ans=(window._liveText||fullText||'').trim();
   if(!ans){startMyTurn();return;}
   appendLog('user','You (지원자 A)',ans);

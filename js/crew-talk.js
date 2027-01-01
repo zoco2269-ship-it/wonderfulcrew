@@ -40,5 +40,17 @@
     if (t !== heard) { heard = t; since = Date.now(); return; }
     if (Date.now() - since > (phone ? 2600 : 2000)) window.stopAnswer();
   }, 250);
-  $('btn-hello').onclick = function () { unlock(); window.gcSpeak("Good morning! Welcome to our Open Day. I'm so glad you came. Whenever you're ready, just say hello.", 'en-GB', 'female'); };
+// 시작 전 안내: 한 번 녹음해 둔 음성을 그대로 쓴다. 저절로 나오는 것은 처음 한 번뿐이고, 시작을 누르면 바로 멈춘다
+  var INTRO = '/audio/say/cv-drop-intro.mp3', KEY = 'wc_intro_smalltalk', wait = null; VoicePlay.load(INTRO).catch(function () { });
+  function intro(auto) {
+    window.gcStop(); var id = seq;
+    return VoicePlay.play(INTRO, function (lv) { if (id !== seq) return; try { localStorage.setItem(KEY, '1'); } catch (e) { } cast.c.level = function () { var s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; pose(1); }).catch(function (e) {
+      // 소리를 막아 둔 브라우저에서는 화면을 처음 만지는 순간 말한다
+      if (auto && id === seq && e && e.name === 'NotAllowedError') { wait = function (ev) { drop(); if (!active && !(ev.target.closest && ev.target.closest('button,a'))) intro(); }; addEventListener('pointerup', wait); }
+    }).then(function () { if (id !== seq) return; cast.c.level = null; pose(0); });
+  }
+  function drop() { if (wait) removeEventListener('pointerup', wait); wait = null; }
+  $('btn-hello').onclick = function () { drop(); unlock(); intro(); };
+  var first = true; try { first = !localStorage.getItem(KEY) && !!localStorage.getItem('wc_user'); } catch (e) { }
+  if (first) Promise.resolve(cast.ready).catch(function () { }).then(function () { setTimeout(function () { if (!active && !document.hidden) intro(true); }, 700); });
 })();

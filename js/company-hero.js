@@ -9,6 +9,16 @@
     [8.7, 0, 0, '또 기다리라고요? 오늘 어머니 생신인데 다 망쳤어요!', '', 90, 3.6],
     [13.4, 0, 1, '', '어머님 생신이셨군요. 따뜻한 국부터 먼저 올리고, 7분 안에 제가 직접 가져오겠습니다.', 58, 5],
     [19.6, 1, 0, '그럼 국부터 주세요. 어머니가 시장하세요.', '', 34, 2.9]], LOOP = X.loop || 24.4, cur = -1, cast;
+  // 폰: 가장 긴 말풍선도 단추 아래에 들어가도록 사람 크기와 화면 높이를 맞춘다
+  var people = 0;
+  function fit() {
+    hero.style.minHeight = bubC.style.bottom = bubS.style.bottom = ''; people = 0; var W = hero.clientWidth; if (W >= 860) return;
+    var go = hero.querySelector('.go').getBoundingClientRect().bottom - hero.getBoundingClientRect().top, tall = 0;
+    S.forEach(function (s) { var b = s[3] ? bubC : bubS, t = b.lastElementChild, was = t.textContent; t.textContent = s[3] || s[4]; tall = Math.max(tall, b.offsetHeight); t.textContent = was; });
+    var used = go + 14 + tall + 14; people = Math.max(Math.min(W * .62, 235), Math.min(hero.clientHeight - used, W * .72));
+    hero.style.minHeight = Math.ceil(used + people) + 'px'; bubC.style.bottom = bubS.style.bottom = Math.round(people + 12) + 'px';
+  }
+  fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   function scene(i) {
     if (i === cur) return; cur = i; var s = S[i];
     [[bubC, s[3]], [bubS, s[4]]].forEach(function (b) { if (b[1]) b[0].lastElementChild.textContent = b[1]; b[0].classList.toggle('on', !!b[1]); });
@@ -19,7 +29,7 @@
   cast = new BizCast(cv, {
     cast: X.cast, w: X.w, bg: X.bg || 'cafe', lost: fallback,
     layout: function (W, H) {
-      var n = W < 860, h = n ? Math.min(H * .47, W * .72) : Math.min(H * .76, W * .44);
+      var n = W < 860, h = n ? people || Math.min(H * .47, W * .72) : Math.min(H * .76, W * .44);
       return { bg: [n ? X.bx || .3 : .5, .5], c: [n ? .24 : X.photo ? .55 : .53, h], s: X.photo ? null : [n ? .75 : .835, X.cast === "job" ? h * .9 : h] };
     },
     tick: function (dt, t) { t %= LOOP; var i = 0; for (var n = 0; n < S.length; n++) if (t >= S[n][0]) i = n; scene(i); }

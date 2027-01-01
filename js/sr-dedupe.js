@@ -1,3 +1,10 @@
+// 말 끝내기: 아직 확정되지 않은 마지막 말까지 기다렸다가 이어 간다 (폰은 누른 뒤에 글이 확정됨)
+window.wcFinishSpeech=function(rec){return new Promise(function(ok){
+  if(!rec)return ok();
+  var d=false,fin=function(){if(d)return;d=true;try{rec.onend=null;}catch(e){}ok();};
+  try{rec.onend=fin;rec.stop();}catch(e){fin();}
+  setTimeout(fin,window._mobileSRActive?8000:1200);
+});};
 // Android Chrome Web Speech API 중복 방출 버그 방어층 v6 — 전면 비활성화
 // 이유: transcript 를 주기적으로 재작성하면서 interim 이 지워지는 부작용 보고됨
 // 필요 시 이 가드를 제거하면 다시 활성화

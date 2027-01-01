@@ -85,7 +85,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <script src="js/auth-gate.js?v=7"></script>
 <script src="js/google-tts.js?v=21"></script>
 <script src="js/free-trial.js?v=25"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"원더풀크루","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"연습"},{"@type":"ListItem","position":3,"name":"CV Drop 스몰톡","item":"https://www.wonderfulcrew.com/smalltalk"}]}
@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 </head>
 <body>
-<header class="top"><a class="logo" href="/practice-foreign"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">면접톡</a><a class="back" href="#" onclick="goBack();return false;">돌아가기</a></header>
+<header class="top"><a class="logo" href="/practice-foreign"><img src="/images/icon-192.png" alt="" width="42" height="42" style="border-radius:11px">원더풀크루</a><a class="back" href="#" onclick="goBack();return false;">돌아가기</a></header>
 <nav class="modes" aria-label="연습 고르기"><a href="/smalltalk" aria-current="page">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></nav>
 <main id="room">
   <section class="scene" id="scene">
@@ -143,7 +143,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
     </div>
   </details>
 </section>
-<script src="/js/biz-cast.js?v=22"></script>
+<script src="/js/biz-cast.js?v=23"></script>
 <script>
 var recognition=null, fullText='', dialogue=[];
 var BACK_URL='practice-foreign.html';
@@ -305,7 +305,7 @@ async function startAnswer(){
     return;
   }
   recognition=new SR();recognition.lang='en-US';recognition.interimResults=true;recognition.continuous=true;
-  fullText='';window._manualStop=false;
+  fullText='';window._liveText='';window._manualStop=false;
   window.wcSpeechPace=null;paceStart=0;paceClickAt=Date.now();
   // 전역 dedupe — 모든 세션의 final 을 정규화 키로 한 번씩만 수집
   window._finalSeen={};
@@ -325,7 +325,7 @@ async function startAnswer(){
       }else{interim+=ev.results[r][0].transcript;}
     }
     fullText=window._finalList.join(' ');
-    var disp=(fullText+(interim?' '+interim:'')).trim();
+    var disp=window._liveText=(fullText+(interim?' '+interim:'')).trim();
     document.getElementById('transcript').textContent=disp||'Listening…';
     var chatEl=document.getElementById('chat');chatEl.scrollTop=chatEl.scrollHeight;
     if(disp&&!window._mobileSRActive){
@@ -382,13 +382,13 @@ async function stopAnswer(){
     }
   } else {
     // 데스크톱 native SR: 원래 동작 — 동기 경로
-    if(recognition)try{recognition.onend=null;recognition.stop();}catch(e){}
+    await wcFinishSpeech(recognition);recognition=null;
   }
   // 현 세션 최종문 커밋
   fullText+=(window._sessionFinal||'');window._sessionFinal='';
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('waveform').classList.remove('active');
-  var ans=fullText.trim();
+  var ans=(window._liveText||fullText||'').trim();window._liveText='';
   if(window._mobileSRActive)updatePace(ans,paceClickAt,stoppedAt);
   if(!ans){document.getElementById('btn-answer').style.display='inline-flex';document.getElementById('transcript').textContent='Try again — speak in English.';return;}
   dialogue.push({who:'user',text:ans});
@@ -484,7 +484,7 @@ var SMILE_EMPHASIS_POOL=[
 async function endSession(){
   if('speechSynthesis' in window)try{window.speechSynthesis.cancel();}catch(e){}
   if(typeof gcStop==='function')try{gcStop();}catch(e){}
-  try{if(recognition){recognition.onend=null;recognition.stop();recognition=null;}}catch(e){}
+  try{if(recognition){recognition.onend=null;recognition.stop();recognition=null;var _said=(window._liveText||'').trim();if(_said)dialogue.push({who:'user',text:_said});window._sessionFinal='';fullText='';window._liveText='';}}catch(e){}
   faceActive=false;
   document.getElementById('btn-answer').style.display='none';
   document.getElementById('btn-stop').style.display='none';

@@ -139,7 +139,7 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <script src="js/free-trial.js?v=25"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"원더풀크루","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"연습"},{"@type":"ListItem","position":3,"name":"롤플레이","item":"https://www.wonderfulcrew.com/roleplay-practice-ko"}]}
@@ -540,7 +540,7 @@ function showQuestion(){
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('btn-next').style.display='none';
   document.getElementById('waveform').classList.remove('active');
-  fullText='';
+  fullText='';window._liveText='';
 
   var origIdx=q.origIdx!==undefined?q.origIdx:qIdx;
   var openerMap=rpMode==='hotel'?HOTEL_OPENERS:OPENERS;
@@ -607,7 +607,7 @@ function startListening(){
   recognition.lang='ko-KR';
   recognition.interimResults=true;
   recognition.continuous=true;
-  fullText='';
+  fullText='';window._liveText='';
   window._manualStop=false;
   window._finalSeen={};window._finalList=[];
   var bA=document.getElementById('btn-answer');if(bA) bA.style.display='none';
@@ -630,7 +630,8 @@ function startListening(){
       }else{interim+=ev.results[r][0].transcript;}
     }
     fullText=window._finalList.join(' ');
-    document.getElementById('transcript').textContent=(fullText+(interim?' '+interim:'')).trim()||'🎙 듣고 있어요…';
+    window._liveText=(fullText+(interim?' '+interim:'')).trim();
+    document.getElementById('transcript').textContent=window._liveText||'🎙 듣고 있어요…';
   };
   recognition.onerror=function(ev){
     var c=ev.error||'unknown',m='';
@@ -737,7 +738,7 @@ function stopAndFeedback(){
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('rec-dot').classList.remove('on');
   document.getElementById('waveform').classList.remove('active');
-  var lastAns=fullText.trim();
+  var lastAns=(window._liveText||fullText||'').trim();if(chatHistory.some(function(m){return m.role==='user'&&m.content===lastAns;}))lastAns='';
   if(lastAns&&lastAns!=='지금 답변하세요...'){
     chatHistory.push({role:'user',content:lastAns});
   }
@@ -749,7 +750,7 @@ function stopAndFeedback(){
 
 async function processAnswer(){
   stopAnswer();
-  var ans=fullText.trim()||document.getElementById('transcript').textContent.trim();
+  var ans=(window._liveText||fullText||'').trim();
   if(!ans||ans==='지금 답변하세요...'){startListening();return;}
   chatHistory.push({role:'user',content:ans});
   var fb=document.getElementById('feedback');

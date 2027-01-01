@@ -87,14 +87,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <script src="js/auth-gate.js?v=8"></script>
 <script src="js/google-tts.js?v=21"></script>
 <script src="js/free-trial.js?v=25"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice"},{"@type":"ListItem","position":3,"name":"CV Drop Small Talk","item":"https://www.wonderfulcrew.com/smalltalk-en"}]}
 </script>
 <!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1FBBB8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"></head>
 <body>
-<header class="top"><a class="logo" href="/practice-foreign-en"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">InterviewTalk</a><a class="back" href="#" onclick="goBack();return false;">Back</a></header>
+<header class="top"><a class="logo" href="/practice-foreign-en"><img src="/images/icon-192.png" alt="" width="42" height="42" style="border-radius:11px">WonderfulCrew</a><a class="back" href="#" onclick="goBack();return false;">Back</a></header>
 <nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en" aria-current="page">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en">Discussion</a><a href="/roleplay-practice-en">Role-play</a><a href="/final-en">Final interview</a></nav>
 <main id="room">
   <section class="scene" id="scene">
@@ -143,7 +143,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
     </div>
   </details>
 </section>
-<script src="/js/biz-cast.js?v=22"></script>
+<script src="/js/biz-cast.js?v=23"></script>
 <script>
 var recognition=null, fullText='', dialogue=[];
 var BACK_URL='practice-foreign-en.html';
@@ -294,7 +294,7 @@ async function startAnswer(){
     return;
   }
   recognition=new SR();recognition.lang='en-US';recognition.interimResults=true;recognition.continuous=true;
-  fullText='';window._manualStop=false;
+  fullText='';window._liveText='';window._manualStop=false;
   window.wcSpeechPace=null;paceStart=0;paceClickAt=Date.now();
   window._finalSeen={};
   window._finalList=[];
@@ -313,7 +313,7 @@ async function startAnswer(){
       }else{interim+=ev.results[r][0].transcript;}
     }
     fullText=window._finalList.join(' ');
-    var disp=(fullText+(interim?' '+interim:'')).trim();
+    var disp=window._liveText=(fullText+(interim?' '+interim:'')).trim();
     document.getElementById('transcript').textContent=disp||'Listening…';
     var chatEl=document.getElementById('chat');chatEl.scrollTop=chatEl.scrollHeight;
     if(disp&&!window._mobileSRActive){
@@ -368,12 +368,12 @@ async function stopAnswer(){
       recognition=null;
     }
   } else {
-    if(recognition)try{recognition.onend=null;recognition.stop();}catch(e){}
+    await wcFinishSpeech(recognition);recognition=null;
   }
   fullText+=(window._sessionFinal||'');window._sessionFinal='';
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('waveform').classList.remove('active');
-  var ans=fullText.trim();
+  var ans=(window._liveText||fullText||'').trim();window._liveText='';
   if(window._mobileSRActive)updatePace(ans,paceClickAt,stoppedAt);
   if(!ans){document.getElementById('btn-answer').style.display='inline-flex';document.getElementById('transcript').textContent='Nothing was heard. Please try again in English.';return;}
   dialogue.push({who:'user',text:ans});
@@ -444,7 +444,7 @@ var SMILE_EMPHASIS_POOL=[
 async function endSession(){
   if('speechSynthesis' in window)try{window.speechSynthesis.cancel();}catch(e){}
   if(typeof gcStop==='function')try{gcStop();}catch(e){}
-  try{if(recognition){recognition.onend=null;recognition.stop();recognition=null;}}catch(e){}
+  try{if(recognition){recognition.onend=null;recognition.stop();recognition=null;var _said=(window._liveText||'').trim();if(_said)dialogue.push({who:'user',text:_said});window._sessionFinal='';fullText='';window._liveText='';}}catch(e){}
   faceActive=false;
   document.getElementById('btn-answer').style.display='none';
   document.getElementById('btn-stop').style.display='none';

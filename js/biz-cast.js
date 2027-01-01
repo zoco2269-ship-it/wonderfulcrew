@@ -170,15 +170,21 @@
     var gl = cv.getContext('webgl', { antialias: true }), self = this;
     var who = CAST[opt.cast || 'biz']; this.c = new Actor(opt.w && who.cw ? Object.assign({}, who.c, who.cw) : who.c); this.s = new Actor(opt.w && who.sw || who.s); if (who.d) this.d = new Actor(who.d); this.playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!gl) { this.ready = Promise.reject(Error('webgl')); return; }
-    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var linked = false, par = gl.getExtension('KHR_parallel_shader_compile');
     var P, U = {}, T = {}, W, H, clock = 0, last = 0, seen = true, raf = 0, bg = [null, null], bm = 0;
     function init() {
       P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    }
+    // 그래픽 준비가 끝날 때까지 화면을 멈추지 않고 기다린다
+    function done() { return new Promise(function (ok) { var n = 0; (function look() { if (!par || gl.isContextLost() || n++ > 400 || gl.getProgramParameter(P, par.COMPLETION_STATUS_KHR)) ok(); else setTimeout(look, 25); })(); }).then(finish); }
+    function finish() {
       if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error('link'); gl.useProgram(P);
       'box a b mode fa fb mixv blink open ang nod lean breath alpha sz piv one pk ex gz'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
       var l = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.uniform1i(U.a, 0); gl.uniform1i(U.b, 1);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(U.a, 0); gl.uniform1i(U.b, 1); linked = true;
     }
     function tex(n) {
       return T[n] ? Promise.resolve(T[n]) : img(n).then(function (im) {
@@ -197,7 +203,7 @@
       gl.uniform1f(U.lean, o === self.c ? o.l : -o.l); gl.uniform1f(U.breath, o.breath || 0); gl.uniform1f(U.alpha, e); gl.uniform2f(U.sz, o.sz[0], o.sz[1]); gl.uniform2f(U.piv, o.piv[0], o.piv[1]); quad(tx[0], tx[1]);
     }
     function draw() {
-      if (!bg[1] || !W) return; var L = opt.layout(W, H), k = Math.max(W / 1536, H / 864), w = 1536 * k, h = 864 * k;
+      if (!linked || !bg[1] || !W) return; var L = opt.layout(W, H), k = Math.max(W / 1536, H / 864), w = 1536 * k, h = 864 * k;
       gl.uniform1f(U.mode, 0); gl.uniform1f(U.mixv, bm); box((W - w) * L.bg[0], (H - h) * L.bg[1], w, h); quad(bg[0] || bg[1], bg[1]);
       (self.d ? [['s', self.s], ['c', self.c], ['d', self.d]] : [['c', self.c], ['s', self.s]]).forEach(function (x) { actor(x[1], L[x[0]], [T[x[1].t[0]], T[x[1].t[1]]]); });
     }
@@ -223,7 +229,7 @@
     this.draw = function () { bm = 1; [self.c, self.s].concat(self.d || []).forEach(function (o) { o.mix = o.one ? 0 : o.pose; o.show = o.showT; }); draw(); };
     this.bg = function (n) { return tex(n).then(function (x) { bg = [bg[1], x]; bm = bg[0] ? 0 : 1; if (!self.playing) self.draw(); }); };
     try { init(); } catch (e) { this.ready = Promise.reject(e); return; }
-    this.ready = Promise.all(self.c.t.concat(self.s.t, self.d ? self.d.t : []).map(tex).concat(this.bg(opt.bg))).then(function () {
+    this.ready = Promise.all([done()].concat(self.c.t.concat(self.s.t, self.d ? self.d.t : []).map(tex), this.bg(opt.bg))).then(function () {
       size(); self.draw(); new ResizeObserver(function () { size(); if (soft) { soft = false; plain(true); } draw(); copy(); }).observe(cv);
       new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (soft && seen) { draw(); copy(); } self.go(); }).observe(cv);
       document.addEventListener('visibilitychange', self.go); self.go();

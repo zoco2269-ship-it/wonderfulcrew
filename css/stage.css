@@ -126,3 +126,13 @@ body.stage{display:block}
 @media(max-height:640px) and (min-width:861px){.stage .video-area.with-group{min-height:104px}.stage .feedback-panel .said{font-size:18px;line-height:1.4}.stage .with-group~.transcript-bar{max-height:46px}}
 @media(max-width:860px){.stage .feedback-panel .said:not(:last-child){display:none}.stage .with-group~.controls #btn-next:disabled{display:none}}
 @media(max-width:860px){.stage .feedback-panel .said{font-size:16px;line-height:1.45}.stage .interview:has(.with-group) #q-desc{max-height:9vh}.stage .with-group{min-height:210px}}
+
+/* 시작 단추는 설명이 길어도 늘 화면 아래에 보인다. 컴퓨터에서는 3D 면접관도 함께 따라온다 */
+.stage .setup .btn-start{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:3;box-shadow:0 0 0 8px #fff,0 12px 0 8px #fff}.stage .setup .btn-start:hover{box-shadow:0 0 0 8px #fff,0 12px 0 8px #fff}
+@supports(overflow:clip){.stage-hero{overflow:clip}
+@media(min-width:861px){.stage-hero>.stage-cv,.stage-hero.trio>.stage-cv{grid-area:1/1;align-self:start;position:sticky;top:64px;inset-inline:auto;width:calc(100% + 72px);height:calc(100vh - 134px);margin:-28px -36px}.stage-hero>.setup{grid-area:1/1}}}
+.stage .hero-card .go-rec{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:16px;border-radius:14px;background:var(--mint);color:var(--ink);font-size:20px;font-weight:800;text-decoration:none}.stage .hero-card .go-rec:hover{background:#3CCBC8}.stage #single-q{scroll-margin-top:130px}
+html:has(>body.stage){overflow-x:hidden}html>body.stage:not(.stage-on):not(.wcembed){overflow:visible!important}
+@supports(overflow:clip){.stage .hero:has(.go-rec){overflow:clip}.stage .hero-card .go-rec{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));box-shadow:0 0 0 8px #fff,0 12px 0 8px #fff}}
+@media(min-width:861px){.stage>nav .nav-logo{margin-right:22px}}
+@media(max-height:640px) and (min-width:861px){.stage .interview:has(.feedback-panel.active svg) .transcript-bar{display:none}.stage .interview:has(.feedback-panel.active svg) .video-area{min-height:90px;flex:0 1 90px}.stage .interview:has(.feedback-panel.active svg) .feedback-panel{flex:1 1 auto;min-height:0;max-height:none}}

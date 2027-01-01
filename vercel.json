@@ -6,6 +6,8 @@
     { "source": "/en", "destination": "/practice-foreign-en.html" }
   ],
   "redirects": [
+    { "source": "/index-en", "destination": "/practice-foreign-en", "permanent": false },
+    { "source": "/index-en.html", "destination": "/practice-foreign-en", "permanent": false },
     {
       "source": "/(.*)",
       "has": [

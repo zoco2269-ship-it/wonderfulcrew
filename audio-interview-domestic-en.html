@@ -110,7 +110,7 @@ footer .reg{font-size:0.72rem;color:#0C2F30;margin-top:8px;display:block;}
 <script src="js/auth-gate.js?v=9"></script>
 <script src="js/google-tts.js?v=21"></script>
 <script src="js/free-trial.js?v=25"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice","item":"https://www.wonderfulcrew.com/practice-domestic-en"},{"@type":"ListItem","position":3,"name":"Audio Interview","item":"https://www.wonderfulcrew.com/audio-interview-domestic-en"}]}
@@ -322,7 +322,7 @@ function showQuestion(){
   document.getElementById('btn-next').style.display = 'none';
   document.getElementById('btn-end').style.display = 'none';
   document.getElementById('btn-replay').style.display = 'none';
-  fullText = '';
+  fullText='';window._liveText='';
 
   speakCurrentQuestion(function(){
     card.classList.remove('speaking');
@@ -407,7 +407,7 @@ async function startListening(){
   recognition.lang = chosenLang; // ko-KR or th-TH
   recognition.interimResults = true;
   recognition.continuous = true;
-  fullText = '';
+  fullText='';window._liveText='';
   window._finalSeen = {}; window._finalList = [];
   window._manualStop = false;
 
@@ -438,7 +438,8 @@ async function startListening(){
       }
     }
     fullText = window._finalList.join(' ');
-    tx.textContent = (fullText + (interim ? ' ' + interim : '')).trim() || '🎙 Listening...';
+    window._liveText=(fullText + (interim ? ' ' + interim : '')).trim();
+    tx.textContent = window._liveText || '🎙 Listening...';
   };
   recognition.onerror = function(ev){
     var code = ev.error || 'unknown';
@@ -484,7 +485,7 @@ function stopListening(){
 }
 
 async function processAnswer(){
-  var ans = (fullText || '').trim();
+  var ans=(window._liveText||fullText||'').trim();
   var reaction = document.getElementById('ai-reaction');
   reaction.classList.add('visible');
 

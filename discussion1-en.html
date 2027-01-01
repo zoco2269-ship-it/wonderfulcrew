@@ -99,7 +99,7 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <script src="js/auth-gate.js?v=9"></script>
 <script src="js/google-tts.js?v=21"></script>
 <script src="js/free-trial.js?v=25"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice"},{"@type":"ListItem","position":3,"name":"Discussion 1","item":"https://wonderfulcrew.com/discussion1-en"}]}
@@ -110,11 +110,11 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <script>try{if(new URLSearchParams(location.search).get("embed")==="1"){document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("wcembed");});}}catch(e){}</script>
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/css/stage.css?v=5">
+<link rel="stylesheet" href="/css/stage.css?v=6">
 </head>
 <body class="stage">
 <nav class="top">
-  <a href="/practice-foreign-en" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">InterviewTalk</a>
+  <a href="/practice-foreign-en" class="logo"><img src="/images/icon-192.png" alt="" width="42" height="42" style="border-radius:11px">WonderfulCrew</a>
   <a href="discussion-hub-en.html" class="nav-back" onclick="if(document.getElementById('interview').classList.contains('active')){location.reload();return false;}">← Back</a>
 </nav>
 <nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en" aria-current="page">Discussion</a><a href="/roleplay-practice-en">Role-play</a><a href="/final-en">Final interview</a></nav>
@@ -179,7 +179,7 @@ async function startRec(){
     return;
   }
   recognition=new SR();recognition.lang='en-US';recognition.interimResults=true;recognition.continuous=true;
-  fullText='';window._manualStop=false;
+  fullText='';window._liveText='';window._manualStop=false;
   window._finalSeen={};window._finalList=[];
   document.getElementById('btn-rec').style.display='none';document.getElementById('btn-stop').style.display='inline-flex';
   document.getElementById('waveform').classList.add('active');document.getElementById('transcript').textContent='🎙 Recording...';
@@ -194,7 +194,8 @@ async function startRec(){
       }else{interim+=ev.results[r][0].transcript;}
     }
     fullText=window._finalList.join(' ');
-    document.getElementById('transcript').textContent=(fullText+(interim?' '+interim:'')).trim()||'🎙 Listening…';
+    window._liveText=(fullText+(interim?' '+interim:'')).trim();
+    document.getElementById('transcript').textContent=window._liveText||'🎙 Listening…';
   };
   recognition.onerror=function(ev){
     var c=ev.error||'unknown';
@@ -219,7 +220,7 @@ function stopRec(){
   document.getElementById('waveform').classList.remove('active');document.getElementById('btn-fb').disabled=false;
 }
 async function getFeedback(){
-  var ans=fullText.trim()||document.getElementById('transcript').textContent.trim();if(!ans)return;
+  var ans=(window._liveText||fullText||'').trim();if(!ans)return;
   var fb=document.getElementById('feedback');fb.classList.add('active');fb.innerHTML='<span style="color:var(--gold);">Generating feedback...</span>';
   try{
     var res=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
@@ -297,7 +298,7 @@ async function getFeedback(){
 </section>
 <script src="js/live-face-coach.js?v=90"></script>
 <script src="/js/cam-beauty.js?v=90"></script>
-<script src="/js/biz-cast.js?v=22"></script>
+<script src="/js/biz-cast.js?v=23"></script>
 <script src="/js/stage.js?v=5"></script>
 </body>
 </html>

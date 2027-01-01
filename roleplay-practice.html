@@ -153,7 +153,7 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <script src="js/free-trial.js?v=25"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"원더풀크루","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"연습"},{"@type":"ListItem","position":3,"name":"롤플레이 연습","item":"https://www.wonderfulcrew.com/roleplay-practice"}]}
@@ -163,12 +163,12 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <style>body.wcembed nav,body.wcembed header,body.wcembed footer{display:none!important}body.wcembed{padding:0!important}body.wcembed .wrap{max-width:none!important;padding:12px!important;margin:0!important}</style>
 <script>try{if(new URLSearchParams(location.search).get('embed')==='1'){document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('wcembed');});}}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/css/stage.css?v=5">
+<link rel="stylesheet" href="/css/stage.css?v=6">
 </head>
 <body class="stage">
 
 <nav class="top">
-  <a href="/practice-foreign" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">면접톡</a>
+  <a href="/practice-foreign" class="logo"><img src="/images/icon-192.png" alt="" width="42" height="42" style="border-radius:11px">원더풀크루</a>
   <a href="#" class="nav-back" onclick="goBack();return false;">← 돌아가기</a>
 </nav>
 <nav class="modes" aria-label="연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub">디스커션</a><a href="/roleplay-practice" aria-current="page">롤플레이</a><a href="/final">파이널면접</a></nav>
@@ -623,7 +623,7 @@ function showQuestion(){
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('btn-next').style.display='none';
   document.getElementById('waveform').classList.remove('active');
-  fullText='';
+  fullText='';window._liveText='';
 
   // 고객 첫 대사 — 시나리오 세트에 내장된 opener 우선, 없으면 기내 OPENERS[]
   var origIdx=q.origIdx!==undefined?q.origIdx:qIdx;
@@ -699,7 +699,7 @@ async function startListening(){
   recognition.lang='en-US';
   recognition.interimResults=true;
   recognition.continuous=true;
-  fullText='';
+  fullText='';window._liveText='';
   window._manualStop=false;
   window._finalSeen={};window._finalList=[];
   // 7. UI
@@ -727,7 +727,8 @@ async function startListening(){
     }
     if(interim) console.log('[rp-dbg]   interim:', JSON.stringify(interim));
     fullText=window._finalList.join(' ');
-    document.getElementById('transcript').textContent=(fullText+(interim?' '+interim:'')).trim()||'🎙 듣고 있어요…';
+    window._liveText=(fullText+(interim?' '+interim:'')).trim();
+    document.getElementById('transcript').textContent=window._liveText||'🎙 듣고 있어요…';
   };
   recognition.onerror=function(ev){
     console.log('[rp-dbg] onerror fire, code=', ev.error);
@@ -861,7 +862,7 @@ function stopAndFeedback(){
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('rec-dot').classList.remove('on');
   document.getElementById('waveform').classList.remove('active');
-  var lastAns=fullText.trim();
+  var lastAns=(window._liveText||fullText||'').trim();if(chatHistory.some(function(m){return m.role==='user'&&m.content===lastAns;}))lastAns='';
   if(lastAns&&lastAns!=='지금 답변하세요...'){
     chatHistory.push({role:'user',content:lastAns});
   }
@@ -880,7 +881,7 @@ async function processAnswer(){
 
   var _rawTr=document.getElementById('transcript').textContent.trim();
   var _isPlaceholder=/^🎙|^듣고 있어요|^지금 답변하세요|^목소리가 없어요|^고객이 먼저 말합니다|^🔴 버튼/.test(_rawTr);
-  var ans=fullText.trim()||(_isPlaceholder?'':_rawTr);
+  var ans=(window._liveText||fullText||'').trim()||(_isPlaceholder?'':_rawTr);
   if(!ans){
     if(window._mobileSRActive){
       // 모바일: 재시작 루프 대신 명확한 안내 + 수동 재탭
@@ -1109,7 +1110,7 @@ function r(){return Math.floor(Math.random()*36)+50;}
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=90"></script>
-<script src="/js/biz-cast.js?v=22"></script>
+<script src="/js/biz-cast.js?v=23"></script>
 <script src="/js/stage.js?v=5"></script>
 </body>
 </html>

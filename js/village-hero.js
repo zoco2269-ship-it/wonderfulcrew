@@ -23,8 +23,8 @@ const CSS = `body.fly{overflow:hidden}body.fly #vh-cv{position:fixed!important;i
 
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 
-const go = () => import('/js/land3d.js?v=2').then(m => {
-  const v = m.default(cv, ONE), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
+const go = () => import('/js/land3d.js?v=3').then(async m => {
+  const v = await m.default(cv, ONE), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
   const size = () => { if (fl) return; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; v.size(W, H, Math.min(devicePixelRatio || 1, 1.5)); };
   let fl = null; // 비행 중: {id, K, p, vel(방향), top0, h0}
   // 이름표는 화면 밖으로 나가거나 서로 겹치지 않게 놓는다
@@ -57,7 +57,7 @@ const go = () => import('/js/land3d.js?v=2').then(m => {
     if (!room) return; hush(); const id = turn, q = SAY[line()], end = () => { if (id === turn) { room.c.level = null; room.c.set(0); } }; room.c.set(1);
     VoicePlay.play('/audio/village/' + q[0] + '.mp3', lv => { if (id === turn) room.c.level = () => { const s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; }).then(end, () => { if (id !== turn) return; const sec = q[1].length * (EN ? .07 : .12); room.c.say(sec); setTimeout(end, sec * 1000); });
   };
-  const prepare = () => ready || (ready = Promise.all([window.BizCast ? 0 : script('/js/biz-cast.js?v=21'), window.VoicePlay ? 0 : script('/js/voice-play.js?v=3'), window.JOBQ ? 0 : script('/js/job-q.js?v=1')]).then(() => {
+  const prepare = () => ready || (ready = Promise.all([window.BizCast ? 0 : script('/js/biz-cast.js?v=23'), window.VoicePlay ? 0 : script('/js/voice-play.js?v=3'), window.JOBQ ? 0 : script('/js/job-q.js?v=1')]).then(() => {
     room = new BizCast(cur.firstChild, { cast: 'crew', bg: ROOMS[at][1], scroll: 'live', layout: (W, H) => { const n = W < 760; return { bg: [.5, .5], c: [n ? .5 : .66, n ? Math.min(H * .8, W * 1.25) : Math.min(H * .84, W * .7)], s: null }; } });
     room.s.show = room.s.showT = 0; room.playing = false; return room.ready.then(() => { room.draw(); info(); });
   }));

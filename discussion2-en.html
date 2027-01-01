@@ -103,7 +103,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 <script src="js/auth-gate.js?v=9"></script>
 <script src="js/google-tts.js?v=22"></script>
 <script src="js/free-trial.js?v=25"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice"},{"@type":"ListItem","position":3,"name":"Discussion 2","item":"https://www.wonderfulcrew.com/discussion2-en"}]}
@@ -112,11 +112,11 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 <script>try{if(new URLSearchParams(location.search).get("embed")==="1"){document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("wcembed");});}}catch(e){}</script>
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/css/stage.css?v=5">
+<link rel="stylesheet" href="/css/stage.css?v=6">
 </head>
 <body class="stage">
 <nav class="top">
-  <a href="/practice-foreign-en" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">InterviewTalk</a>
+  <a href="/practice-foreign-en" class="logo"><img src="/images/icon-192.png" alt="" width="42" height="42" style="border-radius:11px">WonderfulCrew</a>
   <a href="discussion-hub-en.html" class="nav-back" onclick="if(document.getElementById('interview').classList.contains('active')){location.reload();return false;}">← Back</a>
 </nav>
 <nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en" aria-current="page">Discussion</a><a href="/roleplay-practice-en">Role-play</a><a href="/final-en">Final interview</a></nav>
@@ -251,7 +251,7 @@ async function startAnswer(){
     return;
   }
   recognition=new SR();recognition.lang='en-US';recognition.interimResults=true;recognition.continuous=true;
-  fullText='';window._manualStop=false;window._finalSeen={};window._finalList=[];
+  fullText='';window._liveText='';window._manualStop=false;window._finalSeen={};window._finalList=[];
   document.getElementById('btn-answer').style.display='none';
   document.getElementById('btn-stop').style.display='inline-flex';
   document.getElementById('rec-label').textContent='Speaking';
@@ -268,7 +268,8 @@ async function startAnswer(){
       }else{interim+=ev.results[r][0].transcript;}
     }
     fullText=window._finalList.join(' ');
-    document.getElementById('transcript').textContent=(fullText+(interim?' '+interim:'')).trim()||'🎙 Listening…';
+    window._liveText=(fullText+(interim?' '+interim:'')).trim();
+    document.getElementById('transcript').textContent=window._liveText||'🎙 Listening…';
   };
   recognition.onerror=function(ev){
     var c=ev.error||'unknown';
@@ -286,11 +287,11 @@ async function startAnswer(){
 
 async function stopAnswer(){
   window._manualStop=true;
-  if(recognition)try{recognition.stop();}catch(e){}
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('rec-label').textContent='Processing';
   document.getElementById('waveform').classList.remove('active');
-  var ans=fullText.trim()||document.getElementById('transcript').textContent.trim();
+  await wcFinishSpeech(recognition);
+  var ans=(window._liveText||fullText||'').trim();
   if(!ans){document.getElementById('btn-answer').style.display='inline-flex';document.getElementById('btn-answer').disabled=false;return;}
   chatHistory.push({role:'user',content:ans});
   turnCount++;
@@ -468,7 +469,7 @@ function r(){return Math.floor(Math.random()*36)+50;}
 <script src="/js/cam-beauty.js?v=90"></script>
 <script src="/js/disc-topics.js?v=1" data-set="guest"></script>
 <script src="/js/group-talk.js?v=1"></script>
-<script src="/js/biz-cast.js?v=22"></script>
+<script src="/js/biz-cast.js?v=23"></script>
 <script src="/js/stage.js?v=5"></script>
 </body>
 </html>

@@ -101,7 +101,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 <script src="js/auth-gate.js?v=7"></script>
 <script src="js/google-tts.js?v=22"></script>
 <script src="js/free-trial.js?v=25"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"원더풀크루","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"연습"},{"@type":"ListItem","position":3,"name":"디스커션 2","item":"https://www.wonderfulcrew.com/discussion2"}]}
@@ -110,11 +110,11 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/css/stage.css?v=5">
+<link rel="stylesheet" href="/css/stage.css?v=6">
 </head>
 <body class="stage">
 <nav class="top">
-  <a href="/practice-foreign" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">면접톡</a>
+  <a href="/practice-foreign" class="logo"><img src="/images/icon-192.png" alt="" width="42" height="42" style="border-radius:11px">원더풀크루</a>
   <a href="curriculum.html" class="nav-back" onclick="if(document.getElementById('interview').classList.contains('active')){location.reload();return false;}">← 돌아가기</a>
 </nav>
 <nav class="modes" aria-label="연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub" aria-current="page">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></nav>
@@ -249,7 +249,7 @@ async function startAnswer(){
     return;
   }
   recognition=new SR();recognition.lang='en-US';recognition.interimResults=true;recognition.continuous=true;
-  fullText='';window._manualStop=false;window._finalSeen={};window._finalList=[];
+  fullText='';window._liveText='';window._manualStop=false;window._finalSeen={};window._finalList=[];
   document.getElementById('btn-answer').style.display='none';
   document.getElementById('btn-stop').style.display='inline-flex';
   document.getElementById('rec-label').textContent='답변 중';
@@ -266,7 +266,8 @@ async function startAnswer(){
       }else{interim+=ev.results[r][0].transcript;}
     }
     fullText=window._finalList.join(' ');
-    document.getElementById('transcript').textContent=(fullText+(interim?' '+interim:'')).trim()||'🎙 듣고 있어요…';
+    window._liveText=(fullText+(interim?' '+interim:'')).trim();
+    document.getElementById('transcript').textContent=window._liveText||'🎙 듣고 있어요…';
   };
   recognition.onerror=function(ev){
     var c=ev.error||'unknown';
@@ -284,11 +285,11 @@ async function startAnswer(){
 
 async function stopAnswer(){
   window._manualStop=true;
-  if(recognition)try{recognition.stop();}catch(e){}
   document.getElementById('btn-stop').style.display='none';
   document.getElementById('rec-label').textContent='처리 중';
   document.getElementById('waveform').classList.remove('active');
-  var ans=fullText.trim()||document.getElementById('transcript').textContent.trim();
+  await wcFinishSpeech(recognition);
+  var ans=(window._liveText||fullText||'').trim();
   if(!ans){document.getElementById('btn-answer').style.display='inline-flex';document.getElementById('btn-answer').disabled=false;return;}
   chatHistory.push({role:'user',content:ans});
   turnCount++;
@@ -387,7 +388,7 @@ function r(){return Math.floor(Math.random()*36)+50;}
 <script src="/js/cam-beauty.js?v=90"></script>
 <script src="/js/disc-topics.js?v=1" data-set="guest"></script>
 <script src="/js/group-talk.js?v=1"></script>
-<script src="/js/biz-cast.js?v=22"></script>
+<script src="/js/biz-cast.js?v=23"></script>
 <script src="/js/stage.js?v=5"></script>
 </body>
 </html>

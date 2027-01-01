@@ -101,7 +101,7 @@ footer{padding:50px 5%;background:#0B7A78;color:rgba(255,255,255,.92);text-align
 <script src="js/supabase-client.js?v=9"></script>
 <script src="js/auth-gate.js?v=9"></script>
 <script src="js/free-trial.js?v=25"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice"},{"@type":"ListItem","position":3,"name":"Video Interview Practice","item":"https://www.wonderfulcrew.com/video-practice-domestic-en"}]}
@@ -555,7 +555,7 @@ async function startRec(){
   var startBtn=document.getElementById('start-btn');
   var stopBtn=document.getElementById('stop-btn');
   var tr=document.getElementById('tr');
-  window._vpFinalText='';
+  window._vpFinalText='';window._liveText='';
   window._manualStop=false;
 
   // 마이크 권한 먼저
@@ -597,7 +597,8 @@ async function startRec(){
       }else{interim+=ev.results[r][0].transcript;}
     }
     window._vpFinalText=window._finalList.join(' ');
-    tr.textContent=(window._vpFinalText+(interim?' '+interim:'')).trim()||'🎙 Listening...';
+    window._liveText=(window._vpFinalText+(interim?' '+interim:'')).trim();
+    tr.textContent=window._liveText||'🎙 Listening...';
   };
   rec.onerror=function(ev){
     var c=ev.error||'';
@@ -650,7 +651,7 @@ function stopRec(){
 }
 
 async function getFeedback(){
-  var ans=(document.getElementById('tr').textContent||'').trim();
+  var ans=(window._liveText||'').trim();
   var q=document.getElementById('q-text').textContent;
   var card=document.getElementById('fb-card');
   var body=document.getElementById('fb-content');

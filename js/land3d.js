@@ -189,19 +189,25 @@ function cruise(b) {
 }
 
 // solo: 승무원 전용 페이지. 다른 건물 없이 나무와 꽃 사이에 비행기만 크게 보여 준다
-export default function (cv, solo) {
+// 한꺼번에 지으면 그동안 누르기가 먹히지 않아, 조금씩 짓고 사이마다 화면에 차례를 넘긴다
+const nap = () => new Promise(r => setTimeout(r));
+export default async function (cv, solo) {
+  await nap();
   const gl = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.shadowMap.autoUpdate = false; let odd = 0; gl.toneMapping = T.NoToneMapping;
+  await nap();
   const env = new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture, town = new T.Scene(), cab = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .05, 400);
   const paint = (w, h, f) => { const k = document.createElement('canvas'); k.width = w; k.height = h; f(k.getContext('2d')); const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; return t; };
+  await nap();
   town.background = paint(4, 512, q => { const l = q.createLinearGradient(0, 0, 0, 512); l.addColorStop(0, '#0B8FEA'); l.addColorStop(.3, '#4FC3F7'); l.addColorStop(.5, '#B5ECFB'); q.fillStyle = l; q.fillRect(0, 0, 4, 512); });
   // 평평한 땅: 앞과 옆으로 끝없이 이어지고, 건물 바로 뒤에서 하늘로 스며든다
   { const G = 260, tile = paint(256, 256, q => { q.fillStyle = solo ? '#BFE6A4' : '#C3E6E1'; q.fillRect(0, 0, 256, 256); q.strokeStyle = solo ? '#B9E19D' : '#B2DCD6'; q.lineWidth = 3; q.strokeRect(0, 0, 256, 256); }), soft = paint(4, 1024, q => { const l = q.createLinearGradient(0, 0, 0, 1024), at = z => (z + G / 2) / G; l.addColorStop(0, '#000'); l.addColorStop(at(-31), '#000'); l.addColorStop(at(-21), '#fff'); l.addColorStop(1, '#fff'); q.fillStyle = l; q.fillRect(0, 0, 4, 1024); }), lawn = new T.Mesh(new T.PlaneGeometry(G, G).rotateX(-PI / 2), plain('#fff', { map: tile, alphaMap: soft, transparent: true, roughness: 1 })); tile.wrapS = tile.wrapT = T.RepeatWrapping; tile.repeat.set(G / 3, G / 3); tile.anisotropy = 8; lawn.position.y = -.01; lawn.receiveShadow = true; town.add(lawn); } town.environment = cab.environment = env; town.environmentIntensity = .3; cab.environmentIntensity = .5; cab.background = new T.Color('#FFF6E6');
   town.add(new T.HemisphereLight('#FFFFFF', '#E4F0CF', 1.15)); const sun = new T.DirectionalLight('#FFF3DC', 2.1); sun.position.set(-24, 40, 26); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -46, right: 40, top: 34, bottom: -30, near: 5, far: 110 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .05; sun.shadow.radius = 5; town.add(sun);
 
+  await nap();
   // 마을 짓기
   const b = new Batch(); ribbon(b, ROAD, 7.4, '#FFF6E2', .018); ribbon(b, ROAD, 3.6, '#EFD9B4', .032); ribbon(b, ROAD, 2, C.road, .045); for (let i = 0; i < 150; i++) { const p = ROAD.getPointAt(i / 150), g = ROAD.getTangentAt(i / 150); b.box(.6, .01, .08, C.white, p.x, .05, p.z, 0, 'solid', [0, Math.atan2(-g.z, g.x), 0]); }
   const B = { crew: [M ? 2.4 : 23.8, M ? -13 : -4, tower, 12], job1: [-20, -.8, hotel, 14.6], job2: [1.8, -6, duty, 6.6], job3: [-9.3, -6, hospital, 10.6], job4: [15.5 + MX, 11.2 + MZ, cafe, 5.8], job5: [13.8, -6.4, office, 11] }, SC = { crew: 1.25, job1: 1.27, job2: 1.24, job3: 1.3, job4: 1.16, job5: 1.28 }; const RY = { job1: .55, job3: .22, job4: -.15, job2: 0, job5: -.2 };
-  if (!solo) for (const k in B) b.at(B[k][0], 0, B[k][1], RY[k] || 0, B[k][2], SC[k]); [].forEach(q => b.at(q[0], 0, q[1], q[2], () => b.box(1.8, .03, q[3], C.stone, 0, .015, 4 + q[3] / 2, 0)));
+  if (!solo) for (const k in B) { await nap(); b.at(B[k][0], 0, B[k][1], RY[k] || 0, B[k][2], SC[k]); } await nap(); [].forEach(q => b.at(q[0], 0, q[1], q[2], () => b.box(1.8, .03, q[3], C.stone, 0, .015, 4 + q[3] / 2, 0)));
   // 건물 사이를 잇는 울타리, 횡단보도, 카페 마당, 부두, 탑승로, 벤치
   const hedge = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0); b.box(L, .8, .7, C.leaf2, (x0 + x1) / 2, 0, (z0 + z1) / 2, .25, 'solid', [0, Math.atan2(z0 - z1, x1 - x0), 0]); }; hedge(-16.4, -4.2, -13.8, -5.4); hedge(-4.6, -7.6, -2.6, -8); hedge(19.8, -4.6, 22.2, -4); hedge(25.4, -3, 30, -.6); hedge(-31, 5.4, -25.6, 2.2);
   const cross = (x, z) => { for (let i = 0; i < 6; i++) b.box(.34, .012, 1.9, C.white, x - 1.3 + i * .52, .055, z, 0); }; cross(-4.4, 1.9); if (!solo) cross(CX, M ? 2.6 : 3);
@@ -211,14 +217,18 @@ export default function (cv, solo) {
   // 둥근 꽃밭
   (M ? [[20.6, .4, 1, 1], [-20.4, 11.4, 1.8, 1], [-15.6, 17.4, 1.6, 0], [18, 10, 1.8, 0], [18.8, 19.6, 1.6, 1], [2.6, 27, 1.8, 0], [1.6, 39.4, 1.9, 1]] : [[20.6, .4, 1, 1], [-26.4, 3.6, 1.2, 1], [-7.4, 18.6, 1.3, 1], [6.6, 18.6, 1.3, 0], [8.2, 7.4, 1, 1], [-10.6, 7.4, 1, 0], [23.4, 18, 1.1, 0]]).forEach(([x, z, r, k]) => { b.cyl(r, r * 1.05, .22, C.white, x, 0, z, 36); b.cyl(r * .9, r * .9, .12, C.leaf2, x, .16, z, 36); for (let i = 0; i < 26; i++) { const a = i * 2.4, q = Math.sqrt((i + .5) / 26) * r * .8; b.ball(.17, C.leaf, x + Math.cos(a) * q, .3, z + Math.sin(a) * q); b.ball(.12, i % 3 ? [C.coral, C.yellow][k] : C.white, x + Math.cos(a) * q, .47, z + Math.sin(a) * q); } }); town.add(b.build());
 
+  await nap();
   // 나무 (바람에 흔들림)
   const spot = [], free = solo ? (x, z) => { if (z < -19 || z > 30 || (Math.abs(x) < 15.5 * PK && z > 4) || (z > 14 && Math.abs(x) < 24)) return false; for (let i = 0; i < 80; i++) { const p = ROAD.getPointAt(i / 80); if (Math.hypot(p.x - x, p.z - z) < 4.6) return false; } return !spot.some(s => Math.hypot(s[0] - x, s[1] - z) < 2.5); } : (x, z) => { for (const k in B) if (Math.abs(x - B[k][0]) < (k === 'crew' ? 9.6 : 5.6) && Math.abs(z - B[k][1]) < 5) return false; if (x > 4.4 && x < 25 && z > -8 && z < 5.4) return false; if (x > 2 && x < 10.5 && z > 3 && z < 15) return false; if (Math.hypot(x + 3.6, z - 2.2) < 3.7) return false; for (let i = 0; i < 80; i++) { const p = ROAD.getPointAt(i / 80); if (Math.hypot(p.x - x, p.z - z) < 2.7) return false; } return !spot.some(s => Math.hypot(s[0] - x, s[1] - z) < 1.7); };
   for (let i = 0; i < 1500 && spot.length < (solo ? 95 : 0); i++) { const a = R(0, PI * 2), k = Math.sqrt(R(.02, .86)), x = solo ? R(-46, 46) : Math.cos(a) * RX * k, z = solo ? R(-19, 30) : Math.sin(a) * RZ * k; if (free(x, z)) spot.push([x, z, solo ? R(1.15, 1.9) : R(.75, 1.25), R(0, 6), i % 3]); }
   const crown = [mergeGeometries([[0, 2.1, 0, 1], [.55, 1.75, .3, .68], [-.5, 1.8, -.2, .72], [.05, 2.75, -.05, .66]].map(q => new T.IcosahedronGeometry(q[3], 2).translate(q[0], q[1], q[2]))), mergeGeometries([[1.05, 1.5, 1.5], [.84, 1.35, 2.35], [.58, 1.15, 3.1]].map(q => new T.ConeGeometry(q[0], q[1], 14).translate(0, q[2], 0)))], nT = Math.max(1, spot.length), mk = (g, m) => { const x = new T.InstancedMesh(g, m, nT); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; town.add(x); return x; }, trunk = mk(new T.CylinderGeometry(.11, .17, 1.4, 8).translate(0, .7, 0), plain(C.wood)), round = mk(crown[0], plain('#fff')), pine = mk(crown[1], plain('#fff')), O = new T.Object3D(), zero = new T.Matrix4().makeScale(0, 0, 0), col = new T.Color(); spot.forEach((s, i) => { col.set([C.leaf, C.leaf3, C.leaf2][s[4]]).multiplyScalar(R(.92, 1.1)); round.setColorAt(i, col); pine.setColorAt(i, col); });
 
+  await nap();
   // 움직이는 것들
   const parked = plane(true); parked.scale.setScalar(PK); parked.position.set(-.6, .05, PZ); town.add(parked); const jet = plane(false); jet.scale.setScalar(.8); town.add(jet); const sky = new T.CatmullRomCurve3([V(44, 13, 4), V(20, 17, -26), V(-16, 19, -30), V(-46, 17, -6), V(-30, 15.5, 21), V(4, 15, 24), V(34, 13, 22)], true);
+  await nap();
   [trunk, round, pine].forEach(m => { m.visible = !!solo; }); const folk = new People(104); town.add(folk.g); const crew = new People(3); town.add(crew.g); const mkc = f => { const q = new Batch(); f(q); const g = q.build(); town.add(g); return g; }, cars = [mkc(bus), mkc(q => car(q, C.coral)), mkc(q => car(q, C.yellow)), mkc(q => car(q, C.white))]; cars.push(...[1, 2, 0, 3, 2, 1].map(i => { const c = cars[i].clone(); town.add(c); return c; })); const cart = mkc(q => { car(q, C.mint); for (let i = 1; i < 3; i++) { q.box(1.1, .1, .7, C.dark, -.4 - i * 1.4, .2, 0, .03);[C.coral, C.wood, C.yellow].forEach((c, k) => q.box(.32, .4, .5, c, -.75 - i * 1.4 + k * .35, .3, 0, .05)); } });
+  await nap();
   const cloudM = plain('#fff', { roughness: 1, emissive: '#EAF4F0', emissiveIntensity: .38 }), clouds = Array.from({ length: 3 }, (_, i) => { const g = new T.Mesh(mergeGeometries([[0, 0, 0, 1.6], [1.7, -.2, .2, 1.15], [-1.7, -.25, .1, 1.2], [.7, .7, -.2, 1.1], [-.8, .5, .3, 1], [2.8, -.5, 0, .7], [-2.8, -.5, 0, .75]].map(q => new T.SphereGeometry(q[3], 18, 14).scale(1, .8, 1).translate(q[0], q[1], q[2]))), cloudM); g.userData = { x: -52 + i * 44, y: [13, 17, 12][i], z: -44, v: .35, s: [1.5, 1.2, 1.6][i] }; g.scale.setScalar(g.userData.s); town.add(g); return g; });
   const balloon = mkc(q => { q.ball(2, C.coral, 0, 4.2, 0, [1, 1.12, 1]); for (let i = 0; i < 6; i++) q.add(new T.SphereGeometry(2.03, 6, 20, i * PI / 3, PI / 6), C.white, 0, 4.2, 0, [0, 0, 0], [1, 1.12, 1]); q.box(.9, .7, .9, C.wood, 0, .2, 0, .1);[[-.4, -.4], [.4, -.4], [-.4, .4], [.4, .4]].forEach(p => q.cyl(.02, .02, 1.5, C.dark, p[0], .85, p[1], 5)); });
   const wingG = new T.BufferGeometry(); wingG.setAttribute('position', new T.Float32BufferAttribute([0, 0, -.12, 0, 0, .16, .75, 0, 0], 3)); wingG.computeVertexNormals(); const birds = Array.from({ length: 0 }, (_, i) => { const g = new T.Group(), m = new T.MeshBasicMaterial({ color: '#FFFFFF', side: 2 }), l = new T.Mesh(wingG, m), r = new T.Mesh(wingG, m); r.scale.x = -1; g.add(l, r); g.userData = { l, r, i }; town.add(g); return g; });
@@ -226,19 +236,24 @@ export default function (cv, solo) {
   const flag = new T.Mesh(new T.PlaneGeometry(1.5, .85, 14, 4), plain(C.coral, { side: 2 })), fp = flag.geometry.attributes.position; flag.position.set(8.35, 5.3, -2.2); flag.castShadow = true; town.add(flag); const pole = new Batch(); pole.cyl(.05, .06, 5.9, C.white, 7.6, 0, -2.2, 8); if (!solo) town.add(pole.build());
   const cup = mkc(q => { q.cyl(.5, .36, .8, C.white, 0, 0, 0, 24); q.cyl(.45, .45, .05, C.wood, 0, .77, 0, 24); q.add(new T.TorusGeometry(.24, .07, 10, 20), C.white, .55, .42, 0); q.cyl(.7, .7, .07, C.mint, 0, -.07, 0, 24); }); cup.scale.setScalar(1.16); cup.position.set(17.9 + MX, 4.7, 10.8 + MZ); const steam = Array.from({ length: 4 }, () => { const m = new T.Mesh(new T.SphereGeometry(.15, 10, 8), new T.MeshBasicMaterial({ color: '#fff', transparent: true })); town.add(m); return m; });
 
+  await nap();
   // 크루즈선
   B.job9 = [-34.5, -2, null, 5.6]; RY.job9 = 1; const sea = new Batch(); lagoon(sea); const isle = sea.build(), ship = mkc(cruise); ship.removeFromParent(); ship.scale.setScalar(1.15); isle.add(ship); isle.rotation.y = RY.job9; town.add(isle); if (solo) [isle, flag, cup, beacon, ...steam].forEach(g => { g.visible = false; }); const moor = () => { const n = W / H < 1.55; B.job9[0] = M ? -12.6 : n ? -10.5 : -17.2; B.job9[1] = M ? 31.5 : n ? 24 : 14.4; isle.position.set(B.job9[0], 0, B.job9[1]); isle.scale.setScalar(M ? 1.08 : n ? .8 : .7); };
 
+  await nap();
   // 비행기 안
   const ci = new Batch(), LEN = 21; ci.box(LEN + 4, .1, 3.9, '#B9A98F', LEN / 2 - 1.4, -.1, 0, 0); ci.box(LEN + 3, .02, .74, '#C9B08C', LEN / 2 - 1, 0, 0, 0);[-.37, .37].forEach(z => ci.box(LEN, .025, .03, '#FFF3CF', LEN / 2 + 1, 0, z, 0, 'glow'));
   const wall = new T.Shape(); wall.absarc(0, .75, 1.95, -.42, PI + .42, false); const hole = new T.Path(); hole.absarc(0, .75, 1.88, PI + .42, -.42, true); const arc = []; for (let i = 0; i <= 28; i++) { const a = -.42 + (PI + .84) * i / 28; arc.push([Math.cos(a) * 1.92, .75 + Math.sin(a) * 1.56]); } const tri = []; for (let i = 0; i < 28; i++) { const [z1, y1] = arc[i], [z2, y2] = arc[i + 1]; tri.push(-3, y1, z1, LEN + 1, y1, z1, -3, y2, z2, LEN + 1, y1, z1, LEN + 1, y2, z2, -3, y2, z2); } const tube = new T.BufferGeometry(); tube.setAttribute('position', new T.Float32BufferAttribute(tri, 3)); tube.computeVertexNormals(); const shell = new T.Mesh(tube, plain('#FBF6EC', { side: 2, roughness: .6 })); shell.receiveShadow = true; cab.add(shell);
   [1, -1].forEach(s => { for (let i = 0; i < 19; i++) { const x = 2.1 + i; ci.box(.46, .56, .12, C.white, x, 1.02, s * 1.86, .1); ci.box(.32, .42, .14, '#BFE3F2', x, 1.09, s * 1.845, .1, 'glow'); ci.box(.97, .42, .72, '#FFFDF6', x, 1.72, s * 1.22, .14); ci.box(.2, .04, .03, C.tar, x, 1.76, s * .855, .01); } ci.box(LEN - 1, .03, .05, '#FFE8B8', LEN / 2 + 1, 1.68, s * .9, .01, 'glow'); ci.box(LEN - 1, .03, .09, '#FFF2D2', LEN / 2 + 1, 2.2, s * .6, .01, 'glow'); });
   ci.box(.12, 2.3, 1.35, C.wood2, 21, 0, -1.2, .03); ci.box(.12, 2.3, 1.35, C.wood2, 21, 0, 1.2, .03); ci.box(.1, .5, 1.2, C.wood2, 21, 1.95, 0, .02); ci.box(.06, 2, 1.1, C.mint, 21.3, 0, 0, .02); for (let i = 0; i < 9; i++) ci.cyl(.07, .07, 1.95, i % 2 ? C.mint : C.deep, 21.2, 0, -.5 + i * .125, 10); ci.box(.1, 2.4, 1.4, C.wood2, 1.15, 0, -1.2, .03); ci.box(.1, 2.4, 1.4, C.wood2, 1.15, 0, 1.2, .03);
   ci.box(1.6, .95, .6, C.white, -.1, 0, -1.4, .05); ci.box(1.7, .06, .7, C.wood, -.1, .95, -1.4, .02); for (let i = 0; i < 4; i++) { ci.box(.36, .5, .5, C.tar, -.72 + i * .4, 1.3, -1.45, .04); ci.box(.12, .03, .04, C.dark, -.72 + i * .4, 1.72, -1.19, 0); } ci.cyl(.1, .08, .3, C.coral, -.5, 1.01, -1.35, 14); ci.cyl(.05, .04, .1, C.white, .1, 1.01, -1.3, 12); ci.cyl(.05, .04, .1, C.white, .3, 1.01, -1.35, 12); ci.box(.1, 2.4, 3.6, C.cream, -1.9, 0, 0, .02); cab.add(ci.build(false));
+  await nap();
   const sb = new Batch(); sb.box(.52, .16, .5, C.sand, 0, .36, 0, .06); sb.box(.15, .82, .5, C.sand, .27, .42, 0, .07, 'solid', [0, 0, -.13]); sb.box(.1, .24, .42, C.mint, .24, 1.0, 0, .05, 'solid', [0, 0, -.13]);[-.27, .27].forEach(z => sb.box(.42, .07, .07, C.wood2, .02, .6, z, .03)); sb.box(.4, .36, .08, '#8E9A98', 0, 0, 0, .02); const sg = sb.b.solid, seatG = mergeGeometries(sg), rows = 18, seats = new T.InstancedMesh(seatG, MAT.solid, rows * 4); const SP = []; for (let r = 0; r < rows; r++)[-1.42, -.76, .76, 1.42].forEach(z => SP.push([2.2 + r, z])); SP.forEach((p, i) => { O.position.set(p[0], 0, p[1]); O.rotation.set(0, 0, 0); O.scale.setScalar(1); O.updateMatrix(); seats.setMatrixAt(i, O.matrix); }); seats.castShadow = seats.receiveShadow = true; seats.frustumCulled = false; cab.add(seats);
+  await nap();
   const who = SP.map((p, i) => [p, i]).filter(q => (q[1] * 7 + 3) % 10 < 6 && !(q[0][0] < 3 && Math.abs(q[0][1]) < 1)), fly = new People(who.length); cab.add(fly.g); const att = new People(1); cab.add(att.g); att.p.body.setColorAt(0, col.set(C.mint)); att.p.a.setColorAt(0, col); att.p.c.setColorAt(0, col);
   cab.add(new T.HemisphereLight('#FFFDF5', '#D9C7A6', 1.7)); const cl = new T.DirectionalLight('#FFF1D6', 1.3); cl.position.set(-4, 7, 3); cab.add(cl); const outs = Array.from({ length: 14 }, (_, i) => { const m = new T.Mesh(new T.SphereGeometry(.16, 10, 8), new T.MeshBasicMaterial({ color: '#fff' })); m.scale.set(1.2, .5, .1); m.userData = { x: R(2, 20), z: i % 2 ? 1.8 : -1.8, y: R(1.08, 1.36) }; return m; });
 
+  await nap();
   // 다른 일터의 안쪽
   const inn = makeInside(T, { Batch, People, C, plain, env }), DOOR = 1.75;
 
@@ -296,5 +311,6 @@ export default function (cv, solo) {
       ship.position.y = Math.sin(t * .9) * .07; ship.rotation.z = Math.sin(t * .7) * .008; if (!(odd++ % 2) && p < .05) gl.shadowMap.needsUpdate = true; gl.render(town, cam); if (p > .8) return null; const out = {}; for (const k in B) { (k === 'crew' ? solo ? tmp.set(0, 7.1 * PK, PZ) : tmp.set(.6, 4.6, 11.6) : tmp.set(B[k][0], B[k][3], B[k][1])).project(cam); out[k] = [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; } return out;
     }
   };
+  await nap(); await gl.compileAsync(town, cam).catch(() => { }); await nap();
   return api;
 }

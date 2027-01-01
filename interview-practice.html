@@ -63,7 +63,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 <script src="js/supabase-client.js?v=9"></script>
 <script src="js/auth-gate.js?v=7"></script>
 <script src="js/free-trial.js?v=25"></script>
-<script src="js/sr-dedupe.js?v=3"></script>
+<script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"원더풀크루","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"연습"},{"@type":"ListItem","position":3,"name":"면접 연습","item":"https://www.wonderfulcrew.com/interview-practice"}]}
@@ -576,7 +576,7 @@ function toggleRec(){
   var btn=document.getElementById('btn-rec');
   if(!mediaRecorder||mediaRecorder.state==='inactive'){
     // 녹화 시작
-    chunks=[];fullText='';
+    chunks=[];fullText='';window._liveText='';
     window._finalSeen={};window._finalList=[];
     document.getElementById('transcript').classList.add('visible');
     mediaRecorder=new MediaRecorder(stream,{mimeType:'video/webm'});
@@ -600,7 +600,8 @@ function toggleRec(){
       }else{interim+=ev.results[r][0].transcript;}
     }
         fullText=window._finalList.join(' ');
-        document.getElementById('transcript').textContent=(fullText+(interim?' '+interim:'')).trim();
+        window._liveText=(fullText+(interim?' '+interim:'')).trim();
+        document.getElementById('transcript').textContent=window._liveText;
       };
       // 침묵 길어져 자동 종료되면 답변 완료 누르기 전까지 자동 재시작
       recognition.onend=function(){
@@ -619,17 +620,18 @@ function toggleRec(){
   } else {
     // 답변 종료
     mediaRecorder.stop();
-    if(recognition)try{recognition.stop();}catch(e){}
+    var _fin=wcFinishSpeech(recognition);
     var rb=document.getElementById('rec-badge');if(rb) rb.style.display='none';
     btn.textContent='🎙 답변 시작';
     btn.style.background='';
     btn.disabled=true;
     // 피드백 (음성 인식 안 됐어도 시도)
-    setTimeout(function(){
-      if(!fullText.trim()) fullText='(음성 인식 없음 - 답변 내용을 텍스트로 확인할 수 없습니다)';
+    _fin.then(function(){
+      fullText=(window._liveText||fullText||'').trim();
+      if(!fullText) fullText='(음성 인식 없음 - 답변 내용을 텍스트로 확인할 수 없습니다)';
       generateFeedback();
       btn.disabled=false;
-    }, 500);
+    });
   }
 }
 

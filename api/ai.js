@@ -46,6 +46,7 @@ module.exports = async function handler(req, res) {
       body.max_tokens = Math.round((body.max_tokens || 600) * 1.8);
       delete body.temperature; delete body.top_p; delete body.top_k;
     }
+    if (body.tools && body.model !== CHEAP) body.model = 'claude-sonnet-5'; // 더 비싼 모델은 쓰지 않는다
     if (body.model === CHEAP && !body.thinking) body.thinking = { type: 'disabled' };
     body.max_tokens = Math.min(body.max_tokens || 600, 2700);
 

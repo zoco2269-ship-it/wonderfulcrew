@@ -231,7 +231,7 @@ function startDiscussion(){
     16:"Living abroad as cabin crew — what's the best part, the hardest part?",
     17:"We can bring only 5 items to a deserted island. Where do we start?"
   };
-  aiTurnB(openers[selectedTopic]||"So, what do you think we should do first?");
+  aiTurnB(TOPICS[selectedTopic].opener||openers[selectedTopic]||"So, what do you think we should do first?");
 }
 
 function aiTurnB(text){
@@ -441,5 +441,6 @@ function dgEscape(s){return String(s||'').replace(/[&<>"']/g,function(c){return{
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=3"></script>
+<script src="/js/disc-topics.js?v=1" data-set="air"></script>
 </body>
 </html>

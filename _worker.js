@@ -6,6 +6,7 @@ const ROUTES = {
   "/api/image-check": () => import("./api/image-check.js"),
   "/api/photo-finish": () => import("./api/photo-finish.js"),
   "/api/ai": () => import("./api/ai.js"),
+  "/api/discussion-topics": () => import("./api/discussion-topics.js"),
   "/api/biz-talk": () => import("./api/biz-talk.js"),
   "/api/tts": () => import("./api/tts.js"),
   "/api/stt": () => import("./api/stt.js"),
@@ -76,6 +77,16 @@ const CRON_ROUTES = {
   "0 5 * * *": "/api/seo-ping",
   "0 9 * * *": "/api/email-campaign-cron",
 };
+
+// 비용이 드는 AI 호출: 우리 사이트에서 연습할 때는 넉넉하게, 밖에서 몰래 쓰는 호출은 적게 (10분 기준 [사이트, 밖])
+const PAID = { "/api/ai": [150, 20], "/api/tts": [200, 20], "/api/stt": [700, 20] }, seen = new Map();
+function tooMany(request, path) {
+  const from = request.headers.get("origin") || request.headers.get("referer") || "";
+  const ours = /^https:\/\/(www\.)?wonderfulcrew\.com(\/|$)/.test(from), now = Date.now(), key = path + (ours ? "+" : "-") + (request.headers.get("cf-connecting-ip") || "x");
+  if (seen.size > 5000) seen.clear();
+  let s = seen.get(key); if (!s || now - s.t > 600000) seen.set(key, s = { t: now, n: 0 });
+  return ++s.n > PAID[path][ours ? 0 : 1];
+}
 
 function json(obj, status) { return new Response(JSON.stringify(obj), { status: status || 200, headers: { "content-type": "application/json" } }); }
 
@@ -161,6 +172,7 @@ export default {
     if (url.pathname === "/api/_cfhealth") {
       return json({ ok: true, runtime: "cloudflare-workers", routes: Object.keys(ROUTES).length, hasAnthropic: !!env.ANTHROPIC_API_KEY, hasGemini: !!env.GEMINI_API_KEY });
     }
+    if (request.method === "POST" && PAID[url.pathname] && tooMany(request, url.pathname)) return json({ error: "too many requests" }, 429);
     const loader = ROUTES[url.pathname];
     if (loader) {
       let handler;

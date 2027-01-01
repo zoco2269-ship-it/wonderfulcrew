@@ -220,7 +220,7 @@ function startDiscussion(){
     10:"There's a passenger overboard and 4 other crises all at once on this cruise. What do we do first?",
     11:"We're opening one new route from 5 candidate cities. Which one sounds best to you?"
   };
-  aiTurnB(openers[selectedTopic]||"So, what do you think we should do first?");
+  aiTurnB(TOPICS[selectedTopic].opener||openers[selectedTopic]||"So, what do you think we should do first?");
 }
 
 function aiTurnB(text){
@@ -378,5 +378,6 @@ function r(){return Math.floor(Math.random()*36)+50;}
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=3"></script>
+<script src="/js/disc-topics.js?v=1" data-set="guest"></script>
 </body>
 </html>

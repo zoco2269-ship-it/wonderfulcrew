@@ -11,12 +11,12 @@ async function cheap(audio, lang, rate) {
     for (let i = 0; i + 1 < pcm.length; i += 16) peak = Math.max(peak, Math.abs(pcm.readInt16LE(i)));
     if (peak < 250) return { text: '' }; // 소리가 없으면 지어내지 않게 바로 빈 글
     h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent', {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(4000),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: 'Transcribe the speech in this audio word for word in ' + name + '. Keep every grammar mistake, repeated word and unfinished sentence exactly as spoken. Never correct, complete, translate, answer or describe. If there is no clear speech, output nothing. Output only the spoken words.' }] },
         contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'audio/wav', data: Buffer.concat([h, pcm]).toString('base64') } }] }],
-        generationConfig: { temperature: 0, maxOutputTokens: 300, thinkingConfig: { thinkingBudget: 0 } }
+        generationConfig: { temperature: 0, maxOutputTokens: 300, thinkingConfig: { thinkingLevel: 'minimal' } }
       })
     });
     if (!r.ok) { if (r.status === 429 || r.status === 403 || r.status === 404) restUntil = Date.now() + 60000; return { why: r.status + ' ' + (await r.text()).slice(0, 200) }; }

@@ -15,6 +15,7 @@ const ROUTES = {
   "/api/seminar-signup": () => import("./api/seminar-signup.js"),
   "/api/partner-inquiry": () => import("./api/partner-inquiry.js"),
   "/api/save-profile": () => import("./api/save-profile.js"),
+  "/api/use-time": () => import("./api/use-time.js"),
   "/api/track-visit": () => import("./api/track-visit.js"),
   "/api/supabase-config": () => import("./api/supabase-config.js"),
   "/api/vapid-public": () => import("./api/vapid-public.js"),

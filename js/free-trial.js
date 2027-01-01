@@ -239,6 +239,15 @@ function renderTrialBadge(containerId) {
     return;
   }
   var _en = _wcIsEn();
+  // 영문 요금: 29달러는 이번 달 이용 시간, 99달러는 무제한
+  if (_en && (localStorage.getItem('wc_paid') === 'true' || isSubscribed())) {
+    el.innerHTML = '<span style="font-weight:600;color:#0A6E71;">Subscribed ✓</span>';
+    if (window.wcUseTime) window.wcUseTime(false).then(function(d){
+      if (!d || (d.plan !== 'basic' && d.plan !== 'elite')) return;
+      el.innerHTML = '<span style="font-weight:600;color:#0A6E71;">' + (d.cap ? 'Monthly ✓ ' + (Math.round(d.used / 6) / 10) + ' of ' + d.cap / 60 + ' hours used this month' : d.plan === 'elite' ? 'Unlimited ✓' : 'Subscribed ✓') + '</span>';
+    }).catch(function(){});
+    return;
+  }
   if (localStorage.getItem('wc_paid') === 'true' || isSubscribed()) {
     // 1차 즉시 표시 (캐시 사용)
     var planName = (_usageCache.plan && PLAN_LABEL[_usageCache.plan]) || (_en ? 'Premium' : '프리미엄');
@@ -292,7 +301,8 @@ function renderTrialBadge(containerId) {
     'discussion1','discussion2','video-practice','final',
     'chatbot','chatbot-en','word-shooting','ai-coach','ai-coach-en',
     'debate-practice','smalltalk','walking-analysis','coach-feedback','coach-feedback-en',
-    'live-booking','live-booking-en','lecture','lecture-en'
+    'live-booking','live-booking-en','lecture','lecture-en',
+    'smalltalk-en','video-practice-en','discussion1-en','discussion2-en','discussion-general-en','final-en','word-shooting-en','debate-practice-en'
   ];
   if (gatedPages.indexOf(page) === -1) return;
   // ★ 플랜별 페이지 접근 제어 — basic(199K) / elite(299K) / premium(2.5M)
@@ -645,4 +655,37 @@ function renderTrialBadge(containerId) {
       try{ syncTrialFromServer().catch(function(){}); }catch(e){}
     }
   },300);
+})();
+
+// ── 영문 월 29달러 이용 시간 ─────────────────────────────
+// 면접관과 실제로 주고받은 분만 센다. 5분이 모이면 서버에 한 줄 남기고, 이번 달 15시간을 다 쓰면 다음 연습부터 안내한다
+(function(){
+  if (!_wcIsEn() || localStorage.getItem('wc_paid') !== 'true') return;
+  var KEY = 'wc_use_min', last = 0, page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  async function ask(add){
+    for (var i = 0; i < 60; i++) { if (typeof getSupabase === 'function' && getSupabase()) break; await new Promise(function(r){ setTimeout(r, 150); }); }
+    var sb = typeof getSupabase === 'function' && getSupabase(), s = sb && await sb.auth.getSession(), t = s && s.data && s.data.session && s.data.session.access_token;
+    if (!t) return null;
+    var r = await fetch('/api/use-time', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify({ add: add ? 1 : 0 }) });
+    return r.ok ? r.json() : null;
+  }
+  window.wcUseTime = ask;
+  var of = window.fetch;
+  window.fetch = function(u){
+    try {
+      if (/\/api\/(ai|stt|tts|biz-talk)\b/.test(String((u && u.url) || u))) {
+        var m = Math.floor(Date.now() / 60000);
+        if (m !== last) { last = m; var n = (+localStorage.getItem(KEY) || 0) + 1; if (n >= 5) { n -= 5; ask(true).catch(function(){}); } localStorage.setItem(KEY, n); }
+      }
+    } catch(e) {}
+    return of.apply(this, arguments);
+  };
+  if (!/^(smalltalk|video-practice|discussion1|discussion2|discussion-general|roleplay-practice|final|word-shooting|debate-practice|ai-coach|chatbot)-en$/.test(page)) return;
+  ask(false).then(function(d){
+    if (!d || !d.cap || d.used < d.cap || (typeof isAdmin === 'function' && isAdmin())) return;
+    var n = new Date(), next = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }), g = document.createElement('div');
+    g.id = 'wc-time-gate'; g.style.cssText = 'position:fixed;inset:0;background:rgba(8,50,52,.55);z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:auto;padding:16px';
+    g.innerHTML = '<div style="background:#fff;color:#0C2F30;border-radius:24px;padding:36px 28px;max-width:420px;width:100%;text-align:center;font-size:1.05rem;line-height:1.6"><h2 style="font-size:1.5rem;line-height:1.3;margin:0 0 12px;color:#0C2F30">You have used your ' + d.cap / 60 + ' hours this month</h2><p style="margin:0 0 22px;color:#0C2F30">Move to Unlimited to keep practising now, or come back on ' + next + '.</p><a href="plans-en.html" style="display:block;padding:15px;background:#1FBBB8;color:#0C2F30;border-radius:16px;font-weight:700;text-decoration:none">See Unlimited</a><a href="/practice-foreign-en" style="display:block;padding:14px 0 0;color:#0A6E71;text-decoration:underline">Back to home</a></div>';
+    document.body.style.pointerEvents = 'none'; document.body.appendChild(g);
+  }).catch(function(){});
 })();

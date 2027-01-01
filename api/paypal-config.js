@@ -7,6 +7,6 @@ module.exports = async function handler(req, res) {
     mode: process.env.PAYPAL_MODE === 'sandbox' ? 'sandbox' : 'live',
     currency: 'USD',
     planBasic: require('./_paypal.js').PLANS.basic.plan_id,
-    planElite: ''
+    planElite: require('./_paypal.js').PLANS.elite.plan_id || ''
   });
 };

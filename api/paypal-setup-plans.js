@@ -60,15 +60,19 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ error: 'invalid setup key' });
   }
 
+  // 이미 정해진 요금은 다시 만들지 않는다
+  const key = (req.body && req.body.plan) === 'elite' ? 'elite' : 'basic';
+  if (PLANS[key].plan_id) return res.status(409).json({ error: 'already set up' });
+
   try {
     const token = await getAccessToken();
     const productId = await createProduct(token);
-    const planBasic = await createPlan(token, productId, 'basic');
+    const planId = await createPlan(token, productId, key);
     res.status(200).json({
       ok: true,
       productId,
-      PAYPAL_PLAN_BASIC: planBasic,
-      next: 'Copy PAYPAL_PLAN_BASIC and PAYPAL_PLAN_ELITE into your Vercel env vars, then redeploy.'
+      plan: key, amount: PLANS[key].amount,
+      planId
     });
   } catch (e) {
     res.status(500).json({ error: e.message });

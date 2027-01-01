@@ -28,7 +28,7 @@ module.exports = async function(req, res) {
         sb.from('users').select('id, created_at, plan_active', { count: 'exact' }),
         sb.from('payments').select('id, amount, created_at, status'),
         sb.from('subscriptions').select('id, status').eq('status', 'active'),
-        sb.from('page_visits').select('user_id, visited_at').gte('visited_at', weekAgo.toISOString())
+        sb.from('page_visits').select('user_id, visited_at').neq('page', 'time5').gte('visited_at', weekAgo.toISOString())
       ]);
 
       const allUsers = usersRes.data || [];
@@ -71,7 +71,7 @@ module.exports = async function(req, res) {
         sb.from('practice_records').select('user_id, created_at').in('user_id', userIds),
         sb.from('ai_feedback').select('user_id, created_at').in('user_id', userIds),
         sb.from('video_records').select('user_id, created_at').in('user_id', userIds),
-        sb.from('page_visits').select('user_id, page, visited_at').in('user_id', userIds).order('visited_at', { ascending: false }).limit(2000)
+        sb.from('page_visits').select('user_id, page, visited_at').neq('page', 'time5').in('user_id', userIds).order('visited_at', { ascending: false }).limit(2000)
       ]) : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }];
       const usage = {};
       function bump(uid, ts) {
@@ -135,7 +135,7 @@ module.exports = async function(req, res) {
       if (!u || !u.auth_id) return res.json({ ok: true, found: false });
       const since = new Date(Date.now() - 30*24*60*60*1000).toISOString();
       const [{ data: visits }, { data: prs }, { data: fbs }, { data: vrs }, { data: lvls }] = await Promise.all([
-        sb.from('page_visits').select('page, visited_at').eq('user_id', u.auth_id).gte('visited_at', since).order('visited_at', { ascending: true }).limit(500),
+        sb.from('page_visits').select('page, visited_at').neq('page', 'time5').eq('user_id', u.auth_id).gte('visited_at', since).order('visited_at', { ascending: true }).limit(500),
         sb.from('practice_records').select('id, airline, stage, score, created_at').eq('user_id', u.auth_id).order('created_at', { ascending: false }).limit(50),
         sb.from('ai_feedback').select('id, page, created_at').eq('user_id', u.auth_id).order('created_at', { ascending: false }).limit(50),
         sb.from('video_records').select('id, type, airline, created_at').eq('user_id', u.auth_id).order('created_at', { ascending: false }).limit(50),

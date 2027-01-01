@@ -14,7 +14,7 @@ module.exports = async function handler(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 
-  const plan = 'basic', planId = PLANS.basic.plan_id; // 월 29달러 하나만 판매
+  const plan = body.plan === 'elite' ? 'elite' : 'basic', planId = PLANS[plan].plan_id; // 월 29달러(15시간) · 99달러(무제한)
   if (!planId) return res.status(400).json({ error: 'This subscription plan is not set up yet.' });
 
   try {

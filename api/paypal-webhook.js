@@ -4,7 +4,7 @@
 //   BILLING.SUBSCRIPTION.ACTIVATED, PAYMENT.SALE.COMPLETED,
 //   BILLING.SUBSCRIPTION.CANCELLED, BILLING.SUBSCRIPTION.EXPIRED, BILLING.SUBSCRIPTION.SUSPENDED,
 //   PAYMENT.CAPTURE.COMPLETED
-const { apiBase, getAccessToken, recordPayment, deactivateSubscription, parseCustomId } = require('./_paypal.js');
+const { apiBase, getAccessToken, recordPayment, deactivateSubscription, parseCustomId, readSubscription, stopOlder, sb } = require('./_paypal.js');
 
 // 등록된 알림 주소의 번호를 페이팔에서 직접 찾는다
 let found = '';
@@ -59,11 +59,12 @@ module.exports = async function handler(req, res) {
     if (type === 'BILLING.SUBSCRIPTION.ACTIVATED') {
       const { plan, userId } = parseCustomId(resource.custom_id);
       await recordPayment({ userId, email: '', name: '', plan: plan || 'basic', tid: resource.id, moid: resource.id, amount: '0' });
+      if (plan === 'elite') await stopOlder(await getAccessToken(), userId, resource.id);
     } else if (type === 'PAYMENT.SALE.COMPLETED') {
       // recurring subscription payment — extend by one month
       const subId = resource.billing_agreement_id;
-      const { plan, userId } = parseCustomId(resource.custom_id);
       if (subId) {
+        const { plan, userId } = await readSubscription(await getAccessToken(), subId); // 매달 결제 알림에는 회원 정보가 없을 수 있어 구독에서 읽는다
         await recordPayment({
           userId, email: '', name: '',
           plan: plan || 'basic',
@@ -84,8 +85,10 @@ module.exports = async function handler(req, res) {
     } else if (type === 'BILLING.SUBSCRIPTION.CANCELLED' ||
                type === 'BILLING.SUBSCRIPTION.EXPIRED' ||
                type === 'BILLING.SUBSCRIPTION.SUSPENDED') {
-      const { userId } = parseCustomId(resource.custom_id);
-      await deactivateSubscription({ userId });
+      const { plan, userId } = parseCustomId(resource.custom_id);
+      // 29달러에서 99달러로 올린 회원의 옛 구독이 끝난 것이면 그대로 둔다
+      const { data: u } = userId ? await sb().from('users').select('plan').eq('auth_id', userId).maybeSingle() : { data: null };
+      if (!(u && u.plan === 'elite' && plan === 'basic')) await deactivateSubscription({ userId });
     }
     res.status(200).json({ ok: true });
   } catch (e) {

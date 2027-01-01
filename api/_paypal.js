@@ -10,8 +10,8 @@ const { createClient } = require('@supabase/supabase-js');
 // =========================================================================
 const CURRENCY = 'USD';
 const PLANS = {
-  basic:   { plan_id: 'P-9JL43710PT858793CNM3YU7I', amount: '29.00',   interval_unit: 'MONTH', interval_count: 1, name: 'WonderfulCrew Basic — Monthly',  desc: '500 usage / month' },
-  elite:   { amount: '99.00',   interval_unit: 'MONTH', interval_count: 1, name: 'WonderfulCrew Elite — Monthly',  desc: '3,000 usage / month + AI Coach' },
+  basic:   { plan_id: 'P-9JL43710PT858793CNM3YU7I', amount: '29.00',   interval_unit: 'MONTH', interval_count: 1, name: 'WonderfulCrew Basic — Monthly',  desc: '15 hours of practice a month' },
+  elite:   { amount: '99.00',   interval_unit: 'MONTH', interval_count: 1, name: 'WonderfulCrew Unlimited — Monthly',  desc: 'Unlimited practice' },
   premium: { amount: '1850.00', name: 'WonderfulCrew Premium Success Package (1 Year)', desc: 'One-time payment · 1 year access' }, // one-time
   kids_premium: { amount: '9.99',  name: 'Learn Korean Kids — Premium (Lifetime)', desc: 'All lessons + all languages, one-time' } // one-time
 };
@@ -46,6 +46,7 @@ function sb() {
 // only method='paypal'. moid is the PayPal order/subscription id (used for dedup).
 async function recordPayment({ userId, email, name, plan, tid, moid, amount }) {
   if (!moid) throw new Error('moid required');
+  if (/@/.test(userId || '')) { email = email || userId; userId = ''; } // 로그인 없이 결제: 이메일로 찾아 이어 준다
   const db = sb();
 
   const { data: existing } = await db.from('payments').select('id').eq('moid', moid).maybeSingle();
@@ -53,7 +54,7 @@ async function recordPayment({ userId, email, name, plan, tid, moid, amount }) {
     if (userId) {
       try {
         await db.from('users').upsert({
-          auth_id: userId, email: email || '', plan: plan || 'basic',
+          auth_id: userId, ...(email ? { email } : {}), plan: plan || 'basic',
           plan_active: true, updated_at: new Date().toISOString()
         }, { onConflict: 'auth_id' });
       } catch (e) {}
@@ -86,7 +87,7 @@ async function recordPayment({ userId, email, name, plan, tid, moid, amount }) {
     } catch (e) { console.warn('[paypal] subscription upsert error:', e.message); }
     try {
       await db.from('users').upsert({
-        auth_id: userId, email: email || '', plan: plan || 'basic',
+        auth_id: userId, ...(email ? { email } : {}), plan: plan || 'basic',
         plan_active: true, updated_at: now.toISOString()
       }, { onConflict: 'auth_id' });
     } catch (e) {}
@@ -116,7 +117,27 @@ function parseCustomId(s) {
   return { plan: s.slice(0, i), userId: s.slice(i + 1) };
 }
 
+// 페이팔에 저장된 구독에서 회원과 요금제를 읽는다 (브라우저가 보낸 값은 믿지 않는다)
+async function readSubscription(token, id) {
+  const r = await fetch(apiBase() + '/v1/billing/subscriptions/' + encodeURIComponent(id), { headers: { 'Authorization': 'Bearer ' + token } });
+  const d = await r.json(); if (!r.ok) throw new Error('subscription read failed');
+  const c = parseCustomId(d.custom_id), key = Object.keys(PLANS).find(k => PLANS[k].plan_id && PLANS[k].plan_id === d.plan_id);
+  return { sub: d, plan: key || c.plan || 'basic', userId: c.userId };
+}
+
+// 99달러로 올리면 먼저 쓰던 29달러 구독은 멈춰 두 번 빠져나가지 않게 한다
+async function stopOlder(token, userId, keepId) {
+  if (!userId || /@/.test(userId)) return;
+  const { data } = await sb().from('payments').select('tid').eq('user_id', userId).eq('method', 'paypal').eq('plan', 'basic').like('tid', 'I-%');
+  for (const id of new Set((data || []).map(p => p.tid))) {
+    if (id === keepId) continue;
+    const r = await fetch(apiBase() + '/v1/billing/subscriptions/' + id + '/cancel', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ reason: 'Upgraded to Unlimited' }) });
+    if (!r.ok && r.status !== 422) console.error('[paypal] older subscription not stopped', id, r.status); // 422 = 이미 멈춘 구독
+  }
+}
+
 module.exports = {
+  readSubscription, stopOlder,
   CURRENCY, PLANS, apiBase, getAccessToken, sb,
   recordPayment, deactivateSubscription, packCustomId, parseCustomId
 };

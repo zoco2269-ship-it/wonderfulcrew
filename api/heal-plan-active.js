@@ -52,7 +52,7 @@ module.exports = async function(req, res) {
 
     // 1) auth_id 로 결제 조회
     let { data: payment } = await sb.from('payments')
-      .select('id, plan, created_at, amount, user_id')
+      .select('id, plan, created_at, amount, user_id, method')
       .eq('user_id', userId)
       .eq('status', 'completed')
       .order('created_at', { ascending: false })
@@ -63,7 +63,7 @@ module.exports = async function(req, res) {
     if (!payment && email) {
       const anonId = 'anonymous_' + email;
       const { data: anonPay } = await sb.from('payments')
-        .select('id, plan, created_at, amount, user_id')
+        .select('id, plan, created_at, amount, user_id, method')
         .eq('user_id', anonId)
         .eq('status', 'completed')
         .order('created_at', { ascending: false })
@@ -91,6 +91,11 @@ module.exports = async function(req, res) {
     // 2) 결제 기록 있음 → users 테이블 upsert (row 없으면 생성, 있으면 plan_active=true)
     const plan = payment.plan || 'basic';
     const now = new Date();
+    // 페이팔 월 구독은 매달 결제 기록이 새로 생긴다. 33일 넘게 없으면 끝난 구독이다 (해지한 달은 끝까지 이용)
+    if (payment.method === 'paypal' && (plan === 'basic' || plan === 'elite') && now - new Date(payment.created_at) > 33 * 86400000) {
+      await sb.from('users').update({ plan_active: false, updated_at: now.toISOString() }).eq('auth_id', userId);
+      return res.json({ ok: true, planActive: false, reason: 'paypal_ended' });
+    }
     await sb.from('users').upsert({
       auth_id: userId,
       email: email || '',

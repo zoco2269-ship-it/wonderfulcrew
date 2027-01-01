@@ -126,8 +126,14 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
     <div class="card" style="text-align:center;border:2px solid var(--gold);">
       <h3>Monthly</h3>
       <p style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--gold);margin:12px 0;">$29<span style="font-size:0.7rem;color:var(--text-muted);">/month</span></p>
-      <p style="font-size:0.82rem;color:var(--text-mid);">500 practice uses a month</p>
+      <p style="font-size:0.82rem;color:var(--text-mid);">15 hours of practice a month</p>
       <div id="paypal-basic"></div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3>Unlimited</h3>
+      <p style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--gold);margin:12px 0;">$99<span style="font-size:0.7rem;color:var(--text-muted);">/month</span></p>
+      <p style="font-size:0.82rem;color:var(--text-mid);">Unlimited practice</p>
+      <div id="paypal-elite"></div>
     </div>
   </div>
 
@@ -135,6 +141,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
     <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:16px;">FAQ</h3>
     <div style="font-size:0.86rem;color:var(--text-mid);line-height:1.8;">
       <p style="margin-bottom:12px;"><b style="color:var(--navy);">Q. How does the Free Trial work?</b><br>You receive 10 free trials on signup. Each piece of content you open consumes one trial.</p>
+      <p style="margin-bottom:12px;"><b style="color:var(--navy);">Q. How are the 15 hours counted?</b><br>Only the minutes you spend practising with the interviewer count. Your hours start again on the 1st of each month. You can move to Unlimited at any time, and your $29 plan stops so you are not charged twice.</p>
       <p><b style="color:var(--navy);">Q. What is the refund policy?</b><br>Full refund available within 7 days before starting.</p>
     </div>
   </div>
@@ -144,7 +151,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 
 <footer>© 2026 WonderfulCrew. Premium Cabin Crew Coaching.<br><span style="font-size:0.72rem;color:rgba(255,255,255,0.35);">Business Registration No. 441-87-03214 &middot; Mail-Order License: 2024-Seoul-Mapo-3057</span></footer>
 
-<script src="js/free-trial.js?v=23"></script>
+<script src="js/free-trial.js?v=24"></script>
 <script src="js/paypal-checkout.js"></script>
 <script>
 // 무료체험 상태 표시
@@ -152,6 +159,7 @@ renderTrialBadge('trial-status');
 // PayPal 구독 버튼 (베이직) — 국제 결제 (월 자동결제)
 if (window.wcRenderSubscription) {
   wcRenderSubscription('paypal-basic', 'basic');
+  wcRenderSubscription('paypal-elite', 'elite');
 }
 </script>
 </body>

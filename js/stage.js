@@ -13,7 +13,7 @@
   hero.className = 'stage-hero'; cv.className = 'stage-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', document.documentElement.lang === 'en' ? '3D interviewer facing you' : '정면을 보는 3D 면접관');
   setup.before(hero); hero.append(cv, setup);
   function woman() { var s = document.querySelector('.avatar-opt.sel'); return !!s && /woman/.test(s.dataset.img); }
-  var place = $('s-setting'), ROOM = { flight: 'bg-airline', hotel: 'bg-hotel', restaurant: 'cafe', cafe: 'cafe', cruise: 'bg-hotel' };
+  var place = $('s-setting'), ROOM = { flight: 'bg-airline', hotel: 'bg-hotel', restaurant: 'cafe', cafe: 'cafe', cruise: 'bg-cruise' };
   function scene() { return place ? ROOM[place.value] || 'bg-hospital' : 'bg-room'; }
 
   // 지금 나오는 소리를 따로 풀어 크기만 읽는다. 재생 길은 건드리지 않는다

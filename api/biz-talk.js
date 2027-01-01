@@ -37,6 +37,9 @@ const JOBS_EN = [
  ["airport ground staff", "A flight is three hours late, and everyone has come to your counter. What do you do?"],
  ["cruise ship crew", "You would be living on board for months at a time. What makes you want to try it?"]
 ];
+const { FOCUS } = require('./_prompts');
+const JOBQ = require('../js/job-q.js'); // 단계별 첫 질문
+const STEP = ['intro', 'story', 'case', 'guest', 'final'];
 const WOMAN = [1, 0, 0, 1, 0, 1]; // 화면의 고객 성별과 목소리를 맞춘다 (js/biz-talk.js 와 같은 순서)
 const MAX = 5, hits = new Map();
 function limited(ip) {
@@ -70,7 +73,7 @@ module.exports = async function (req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const h = req.headers || {}, b = req.body || {};
   if (!/^https:\/\/(www\.)?wonderfulcrew\.com$/.test(h.origin || '')) return res.status(403).json({ error: 'forbidden' });
-  const job = b.kind === 'job', en = job && b.lang === 'en', scene = (en ? JOBS_EN : job ? JOBS : SCENES)[b.scene], log = Array.isArray(b.log) ? b.log : [];
+  const job = b.kind === 'job', en = job && b.lang === 'en', base = (en ? JOBS_EN : job ? JOBS : SCENES)[b.scene], step = job && STEP[b.step] ? +b.step : -1, asked = step < 0 ? 0 : (JOBQ[en ? 'en' : 'ko'][b.scene] || [])[step], scene = asked ? [base[0], asked[+b.q === 1 ? 1 : 0]] : base, log = Array.isArray(b.log) ? b.log : [];
   if (!scene || !log.length || log.length > MAX * 2 - 1 || log.length % 2 === 0 || !log.every(t => typeof t === 'string')) return res.status(400).json({ error: 'bad request' });
   if (limited(h['cf-connecting-ip'] || 'x')) return res.status(429).json({ error: 'too many' });
   const A = en ? 'Interviewer: ' : job ? '면접관: ' : '고객: ', B = en ? 'Candidate: ' : job ? '지원자: ' : '직원: ';
@@ -79,12 +82,12 @@ module.exports = async function (req, res) {
   try {
     const msg = { role: 'user', content: '<대화>\n' + talk + '\n</대화>' + (b.coach ? '' : '\n\n정해진 JSON 한 줄로만 출력하세요.') };
     if (b.coach) {
-      const c = await call(ai, { prompt_key: en ? 'job_coach_en' : job ? 'job_coach_ko' : 'biz_coach_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2] }, messages: [msg] }), coach = clean(c.content && c.content[0] && c.content[0].text);
+      const c = await call(ai, { prompt_key: en && b.ui === 'en' ? 'job_coach_en_en' : en ? 'job_coach_en' : job ? 'job_coach_ko' : 'biz_coach_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2] }, messages: [msg] }), coach = clean(c.content && c.content[0] && c.content[0].text);
       if (!coach) throw Error('empty coach');
-      return res.status(200).json({ coach, audio: await voice(coach, 'female', job ? HOST : VOICE, 'interviewer') });
+      return res.status(200).json({ coach, audio: await voice(coach, 'female', job ? HOST : VOICE, 'interviewer', en && b.ui === 'en' && 'en-GB') });
     }
     if (job) {
-      const j = await answer({ prompt_key: (turn >= 4 ? 'job_close_' : 'job_interviewer_') + (en ? 'en' : 'ko'), thinking: NO_THINK, vars: { place: scene[0], turn }, messages: [msg] }), say = clean(j.reply);
+      const j = await answer({ prompt_key: (turn >= 4 ? 'job_close_' : step === 3 ? 'job_guest_' : 'job_interviewer_') + (en ? 'en' : 'ko'), thinking: NO_THINK, vars: { place: scene[0], turn, focus: step < 0 ? '' : FOCUS[en ? 'en' : 'ko'][STEP[step]] }, messages: [msg] }), say = clean(j.reply);
       return res.status(200).json({ reply: say, anger: Math.max(5, Math.min(98, Math.round(+j.interest) || 40)), end: turn >= 4, audio: b.text ? null : await voice(say, 'female', HOST, 'interviewer', en && 'en-GB') });
     }
     const o = await answer({ prompt_key: 'biz_customer_ko', thinking: NO_THINK, vars: { place: scene[0], secret: scene[2], turn, max: MAX }, messages: [msg] }), // 한두 마디로는 풀리지 않는다

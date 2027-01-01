@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Interview Practice by Voice | InterviewTalk</title>
+<meta name="description" content="Practise cabin crew, cruise, hotel, airport and other service job interviews out loud. The interviewer listens to your answer and asks the next question from it.">
+<link rel="canonical" href="https://www.wonderfulcrew.com/job-interview-en">
+<meta property="og:title" content="Job Interview Practice | InterviewTalk">
+<meta property="og:description" content="A spoken mock interview that follows what you actually say">
+<meta property="og:image" content="https://www.wonderfulcrew.com/images/biz3d/og-career.jpg">
+<meta name="theme-color" content="#1FBBB8">
+<link rel="icon" type="image/svg+xml" href="/images/talkhearsal-mark.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{color-scheme:light;--mint:#1FBBB8;--deep:#0A6E71;--ink:#0C2F30;--line:#CFE4E2;--pale:#E3F5F3;--coral:#F2654F}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:600 18px/1.55 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--pale);word-break:normal;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}:focus-visible{outline:4px solid var(--deep);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 24px;background:#fff}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem}.logo img{border-radius:11px}
+.back{min-height:46px;display:flex;align-items:center;padding:0 18px;border-radius:14px;background:var(--pale);font-weight:800;font-size:1.05rem}.back:hover{background:#CDEEEB}
+.tabs{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none;flex:none}.tabs button{flex:none;min-height:46px;padding:0 18px;border-radius:14px;background:#fff;font-weight:700;font-size:1.05rem}.tabs button:hover{background:#CDEEEB}.tabs [aria-selected=true]{background:var(--mint);font-weight:800}
+.steps{display:flex;gap:8px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none;flex:none}.steps button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 16px;border-radius:14px;background:#F4EBDD;font-weight:700;font-size:1.05rem;white-space:nowrap}.steps button:hover{background:#F2D9A8}.steps i{font-style:normal;font-weight:800;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-content:center}.steps [aria-pressed=true]{background:#F2D9A8;font-weight:800;box-shadow:inset 0 0 0 3px #C98F56}
+#case{flex:1;min-height:500px;max-height:calc(100dvh - 182px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:12px 16px 16px}
+.scene,.me{position:relative;border-radius:28px;overflow:hidden;background:#BFE9E6;min-height:0}#talk{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nogl #talk{display:none}.nogl .scene{background:#BFE9E6 url(/images/biz3d/recruiter-listen.webp?v=6) 50% 100%/auto 88% no-repeat}
+.who{position:absolute;left:16px;top:16px;z-index:3;padding:4px 16px;border-radius:12px;background:#fff;font-weight:800;font-size:1.05rem}
+.mood{--v:.4;position:absolute;z-index:2;right:16px;top:16px;width:210px;background:#fff;border-radius:14px;padding:8px 16px 12px;font-size:1rem}.mood span{display:flex;justify-content:space-between}.mood b{font-weight:800}.mood i{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}.mood i::before{content:"";display:block;height:100%;background:var(--mint);transform-origin:0 0;transform:scaleX(var(--v));transition:transform 1s}
+.cap,#mine{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;border-radius:20px;padding:14px 22px;font-size:1.28rem;line-height:1.45;box-shadow:0 10px 30px rgba(4,60,62,.18);max-height:46%;overflow-y:auto}.cap{background:#fff}.cap b{display:block;font-size:1.05rem;color:var(--deep)}#mine{background:#fff}#mine:empty{display:none}
+.me{background:linear-gradient(#D6F1EE,#BFE9E6)}#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;padding:24px}#ph h1{font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.28;letter-spacing:-.03em;font-weight:800}#ph p{max-width:26em;font-size:1.12rem}#ph p b{font-size:1.25rem;font-weight:800;color:var(--deep)}.pick{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}body.on .pick{display:none}#go-en{background:var(--mint);color:var(--ink)}#go-en:hover{background:#3CCBC8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;font-size:1.15rem;white-space:nowrap}.btn:hover{background:var(--deep)}.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#CDEEEB}.dock .btn.w{background:var(--pale)}.dock .btn.w:hover{background:#CDEEEB}
+.dock{grid-column:1/-1;display:flex;align-items:center;gap:18px;background:#fff;border-radius:22px;padding:12px 18px;min-height:86px}.dock div{flex:1;min-width:0}#cState{font-weight:800;font-size:1.2rem}#cHint{font-size:1.05rem}#cName{display:inline}
+#mic{--l:0;flex:none;width:62px;height:62px;border-radius:50%;background:var(--mint);display:grid;place-content:center;box-shadow:0 0 0 calc(4px + var(--l)*14px) rgba(31,187,184,.22)}[data-p=hear] #mic{background:var(--coral);box-shadow:0 0 0 calc(4px + var(--l)*14px) rgba(242,101,79,.25)}
+.cand{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden}.cand.on{opacity:1;visibility:visible}.cand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cand img+img{opacity:0;transition:opacity .14s}.cand.talk img+img{opacity:1}
+body:not(.on) .dock,body:not(.on) .me .who,body:not(.on) .mood{display:none}body.on #go,body.on #ph p:not(#cam-off){display:none}
+@media(max-width:860px),(max-width:1100px) and (hover:none){
+ .top{height:56px;padding:0 14px}.back{min-height:42px;padding:0 14px}.tabs{padding:8px 10px 0}.tabs button{min-height:44px;padding:0 15px;font-size:1rem}
+ .steps{padding:8px 10px 0}.steps button{min-height:44px;padding:0 12px;font-size:1rem}
+ #case{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr) auto;gap:8px;padding:8px;max-height:calc(100dvh - 160px);min-height:540px}.scene,.me{border-radius:20px}
+ .who{left:10px;top:10px;font-size:1rem;padding:2px 12px}.mood{right:10px;top:10px;width:168px;padding:4px 12px 9px}.cap,#mine{left:10px;right:10px;bottom:10px;font-size:1.1rem;padding:10px 16px;border-radius:16px}
+ #ph{gap:12px;padding:14px}#ph h1{font-size:1.5rem}#ph p{font-size:1.05rem}.btn{min-height:52px;padding:0 20px;font-size:1.05rem}.dock{padding:10px 12px;gap:12px;min-height:0}.dock .btn{padding:0 14px}#mic{width:56px;height:56px}#cState{font-size:1.08rem;line-height:1.3}#cHint{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/practice-foreign-en"><img src="/images/talkhearsal-mark.svg" alt="" width="42" height="42">InterviewTalk</a><a class="back" href="/practice-foreign-en">Back to the village</a></header>
+<div class="tabs" role="tablist" aria-label="Choose a job"><button type="button" role="tab" id="tab0" aria-controls="case" aria-selected="true">Airline cabin crew</button><button type="button" role="tab" id="tab1" aria-controls="case" aria-selected="false" tabindex="-1">Hotel front desk</button><button type="button" role="tab" id="tab2" aria-controls="case" aria-selected="false" tabindex="-1">Duty-free &amp; fashion</button><button type="button" role="tab" id="tab3" aria-controls="case" aria-selected="false" tabindex="-1">Hospital coordinator</button><button type="button" role="tab" id="tab4" aria-controls="case" aria-selected="false" tabindex="-1">Café manager</button><button type="button" role="tab" id="tab5" aria-controls="case" aria-selected="false" tabindex="-1">Public service desk</button><button type="button" role="tab" id="tab6" aria-controls="case" aria-selected="false" tabindex="-1">Bank teller</button><button type="button" role="tab" id="tab7" aria-controls="case" aria-selected="false" tabindex="-1">Call centre</button><button type="button" role="tab" id="tab8" aria-controls="case" aria-selected="false" tabindex="-1">Airport ground staff</button><button type="button" role="tab" id="tab9" aria-controls="case" aria-selected="false" tabindex="-1">Cruise ship crew</button></div>
+<nav class="steps" aria-label="Choose a stage"><button type="button" aria-pressed="true"><i>1</i>Introduction</button><button type="button" aria-pressed="false"><i>2</i>Experience</button><button type="button" aria-pressed="false"><i>3</i>Situations</button><button type="button" aria-pressed="false"><i>4</i>Role-play</button><button type="button" aria-pressed="false"><i>5</i>Final interview</button></nav>
+<main id="case" role="tabpanel" aria-labelledby="tab0">
+  <section class="scene"><canvas id="talk" role="img" aria-label="3D interviewer looking at you"></canvas><div class="who">Interviewer</div>
+    <div class="mood" id="mood"><span>Interest <b>40</b></span><i></i></div>
+    <div class="cap" id="cap" aria-live="polite"><b>AI interviewer</b><span></span></div></section>
+  <section class="me"><div id="ph"><h1><span id="cName">Airline cabin crew</span> interview</h1><p><b id="sName"></b><br><span id="sUse"></span><span id="cUse" hidden></span></p><div class="pick"><button class="btn" id="go" type="button" hidden></button><button class="btn" id="go-en" type="button">Start the interview</button></div><p id="cam-off" hidden>Practising by voice, without a camera</p></div>
+    <video id="cam" autoplay muted playsinline hidden></video>
+    <figure class="cand" aria-hidden="true"><img loading="lazy" src="/images/biz3d/real-a.webp" alt=""><img loading="lazy" src="/images/biz3d/real-b.webp" alt=""></figure>
+    <div class="who">You</div><div id="mine" aria-live="polite"></div></section>
+  <div class="dock"><button id="mic" type="button" aria-label="Turn on the microphone and answer"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button><div><p id="cState" role="status"></p><p id="cHint"></p></div><button id="ex" class="btn w" type="button">Hear an example</button></div>
+</main>
+<script>window.TALK_OPT={cast:'job',photo:1,mine:'mine',woman:[1,1,1,1,1,1,1,1,1,1],steps5:1,bg:['bg-airline','bg-hotel','bg-retail','bg-hospital','cafe','bg-public','bg-public','bg-room','bg-openday','bg-cruise'],audio:'/audio/job/',start:40,steps:[40,34,30,66,62,82,90]};window.BIZ_TALK=[["Airline cabin crew","",[""]],["Hotel front desk","",[""]],["Duty-free & fashion","",[""]],["Hospital coordinator","",[""]],["Café manager","",[""]],["Public service desk","",[""]],["Bank teller","",[""]],["Call centre","",[""]],["Airport ground staff","",[""]],["Cruise ship crew","",[""]]];</script>
+<script src="/js/voice-play.js?v=1"></script>
+<script src="/js/biz-cast.js?v=20"></script>
+<script src="/js/job-q.js?v=1"></script>
+<script src="/js/biz-talk.js?v=11"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},cam=$('cam'),st=null;
+  // 내 얼굴은 이 화면에만 보이고 어디에도 보내지 않는다
+  function face(){if(st||!navigator.mediaDevices)return off();navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280}}}).then(function(s){st=s;cam.srcObject=s;cam.hidden=false;$('ph').hidden=true},off)}
+  function off(){if(!st)$('cam-off').hidden=false}
+  function start(en){talkLang(en);history.replaceState(null,'',location.search.replace(/[?&]lang=\w+/,'').replace(/^(?!\?)/,'?')+(en?'&lang=en':'&lang=ko'));document.body.classList.add('on');$('mic').click();face()}
+  $('go').onclick=function(){start(0)};$('go-en').onclick=function(){start(1)};
+  document.querySelectorAll('.tabs button').forEach(function(b,i){b.addEventListener('click',function(){var l=(/[?&](lang=\w+)/.exec(location.search)||[])[1];history.replaceState(null,'','?job='+i+(l?'&'+l:'')+((/[?&]step=\d/.exec(location.search)||[''])[0].replace('?','&')));if(!document.body.classList.contains('on')){document.body.classList.add('on');face()}})});
+  // 면접 단계 고르기
+  var sb=[].slice.call(document.querySelectorAll('.steps button')),T=JOBQ.steps[document.documentElement.lang==='en'?'en':'ko'];
+  function mark(n){sb.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)});$('sName').textContent=T[n][0];$('sUse').textContent=T[n][1];var q=sb[n],p=q.parentNode;p.scrollLeft=q.offsetLeft-(p.clientWidth-q.offsetWidth)/2}
+  mark(Math.max(0,Math.min(4,+(/[?&]step=(\d)/.exec(location.search)||[0,1])[1]-1)));
+  sb.forEach(function(b,n){b.onclick=function(){mark(n);talkStep(n);history.replaceState(null,'',location.search.replace(/[?&]step=\d/,'').replace(/^(?!\?)/,'?').replace(/^\?&/,'?')+(location.search.replace(/[?&]step=\d/,'').length>1?'&':'')+'step='+(n+1));if(document.body.classList.contains('on'))$('mic').click()}});
+  var on=document.querySelector('.tabs [aria-selected=true]');if(on)on.parentNode.scrollLeft=on.offsetLeft-20;
+  addEventListener('pagehide',function(){if(st)st.getTracks().forEach(function(t){t.stop()})});
+})();
+</script>
+</body>
+</html>

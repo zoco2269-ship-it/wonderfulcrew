@@ -2,6 +2,7 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import makeInside from '/js/inside3d.js?v=1';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const C = { mint: '#2BB5AE', mint2: '#7FD3CB', deep: '#0F7F7C', brick: '#D9886A', sand: '#DCC09A', sand2: '#EAD8BC', cream: '#F6EBD8', stone: '#E9DCC4', white: '#FBFAF5', wood: '#C98F56', wood2: '#E2B47E', grass: '#A3BF85', grass2: '#8DAE72', soil: '#C9A27A', rock: '#B58C66', road: '#D9CDB8', tar: '#BFC6C2', coral: '#F2735E', yellow: '#F6C761', dark: '#22484A', leaf: '#6C9F66', leaf2: '#578C5F', leaf3: '#8BB574', skin: '#F3C6A0' };
@@ -200,6 +201,9 @@ export default function (cv) {
   const who = SP.map((p, i) => [p, i]).filter(q => (q[1] * 7 + 3) % 10 < 6 && !(q[0][0] < 3 && Math.abs(q[0][1]) < 1)), fly = new People(who.length); cab.add(fly.g); const att = new People(1); cab.add(att.g); att.p.body.setColorAt(0, col.set(C.mint)); att.p.a.setColorAt(0, col); att.p.c.setColorAt(0, col);
   cab.add(new T.HemisphereLight('#FFFDF5', '#D9C7A6', 1.7)); const cl = new T.DirectionalLight('#FFF1D6', 1.3); cl.position.set(-4, 7, 3); cab.add(cl); const outs = Array.from({ length: 14 }, (_, i) => { const m = new T.Mesh(new T.SphereGeometry(.16, 10, 8), new T.MeshBasicMaterial({ color: '#fff' })); m.scale.set(1.2, .5, .1); m.userData = { x: R(2, 20), z: i % 2 ? 1.8 : -1.8, y: R(1.08, 1.36) }; return m; });
 
+  // 다른 일터의 안쪽
+  const inn = makeInside(T, { Batch, People, C, plain, env }), DOOR = 1.75;
+
   // ── 카메라 길
   const doorW = V(13.2 + DX, .05 + PY + .16, -.6 + PR), smooth = x => x * x * (3 - 2 * x);
   const KEYS = [[0], [.85, V(-2, 11, 26), V(9, 2, -1)], [1.55, V(5.6, 3.4, 12.6), V(8.8, 2.2, .5)], [2.25, V(doorW.x - .2, 1.75, 6.6), V(doorW.x, 2.2, 1)], [2.8, V(doorW.x, 2.75, 3), V(doorW.x, 2.4, 0)], [3.2, V(doorW.x, 2.45, 1.1), V(doorW.x, 2.35, -1.4)]];
@@ -211,6 +215,8 @@ export default function (cv) {
   const api = {
     // 기내를 미리 준비해 두어 들어가는 순간 멈추지 않게 한다
     warm() { return gl.compileAsync(cab, cam).then(() => { gl.render(cab, cam); gl.render(town, cam); }); },
+    // 다른 일터 안쪽도 한 곳씩 미리 지어 둔다
+    inside(id) { const r = inn.make(id); return gl.compileAsync(r.s, cam).then(() => { if (hold) return; r.tick(0); gl.render(r.s, cam); gl.render(town, cam); }); }, rooms: inn.ids,
     // 가까이·멀리: d>0 이면 (x, y)가 가리키는 곳으로 다가간다. 화면 좌표는 -1~1
     zoom(d, x = 0, y = 0) { const z = Math.max(0, Math.min(1, zt + d)); if (z > zt) { ray.setFromCamera(new T.Vector2(x, y), cam); const g = ray.ray.intersectPlane(floor, V(0, 0, 0)); if (g) { g.x = Math.max(-21, Math.min(21, g.x)); g.z = Math.max(-13, Math.min(13, g.z)); ft.lerp(g, zt < .02 ? 1 : Math.min(1, (z - zt) * 2)); } } zt = z; return z; },
     zoomTo(z) { zt = Math.max(0, Math.min(1, z)); if (!zt) ft.set(0, 0, 0); },
@@ -221,10 +227,11 @@ export default function (cv) {
     // p: 스크롤 위치, id: 고른 직업, mx·my: 마우스, t: 초. 이름표 자리를 돌려준다
     frame(p, id, rs, mx, my, t) {
       const dt = Math.min(.05, Math.max(0, t - last)); last = t; const slim = W / H < 1.2, far = (slim ? 62 / Math.max(.42, W / H) * .98 : Math.max(70, 122 / Math.max(1.2, W / H))) * .86; yaw += vy; vy *= .9; if (Math.abs(vy) < .0004) yaw *= 1 - dt * .35; yaw = Math.max(-1.1, Math.min(1.1, yaw)); zm += (zt - zm) * Math.min(1, dt * 6); fo.lerp(ft, Math.min(1, dt * 6)); const near = Math.max(0, 1 - p / .7), ya = (yaw + Math.sin(t * .16) * .1) * smooth(near) + mx * .05 * near, el = .53 - my * .03 * near - zm * .1;
-      const base = V(Math.sin(ya) * Math.cos(el) * far, Math.sin(el) * far, Math.cos(ya) * Math.cos(el) * far), look = slim ? V(0, -far * .055, 0) : W / H < 1.55 ? V(.2, -2.2, 0) : V(-4.6, -.9, 0); if (zm > .001) { base.multiplyScalar(1 - .68 * zm); look.lerp(V(fo.x, 1.6, fo.z), Math.min(1, zm * 1.5)); base.add(V(fo.x, 0, fo.z).multiplyScalar(Math.min(1, zm * 1.5))); } if (p < .001) hold = null; else if (!hold) hold = [base.clone(), look.clone()]; if (hold) { base.copy(hold[0]); look.copy(hold[1]); } KEYS[0] = [0, base, look]; const inside = id === 'crew' && p > 3.2;
-      if (inside) { follow(CAB, p); pos.y += Math.sin(t * 1.4) * .008; cam.fov = slim ? 74 : 58; cam.near = .05; }
-      else { if (id === 'crew') follow(KEYS, p); else { const q = B[id], a = RY[id] || 0, k = V(Math.sin(a), 0, Math.cos(a)), e = V(q[0], 0, q[1]), A = [[0, base, look], [rs * .55, tmp.copy(e).addScaledVector(k, 17).add(V(0, 7, 0)).clone(), e.clone().add(V(0, q[3] * .42, 0))], [rs + .3, e.clone().addScaledVector(k, 5.4).add(V(0, 1.5, 0)), e.clone().add(V(0, 1.3, 0))]]; follow(A, p); } cam.fov = 32 + 14 * smooth(Math.min(1, p / 1.4)); cam.near = .15; }
+      const base = V(Math.sin(ya) * Math.cos(el) * far, Math.sin(el) * far, Math.cos(ya) * Math.cos(el) * far), look = slim ? V(0, -far * .055, 0) : W / H < 1.55 ? V(.2, -2.2, 0) : V(-4.6, -.9, 0); if (zm > .001) { base.multiplyScalar(1 - .68 * zm); look.lerp(V(fo.x, 1.6, fo.z), Math.min(1, zm * 1.5)); base.add(V(fo.x, 0, fo.z).multiplyScalar(Math.min(1, zm * 1.5))); } if (p < .001) hold = null; else if (!hold) hold = [base.clone(), look.clone()]; if (hold) { base.copy(hold[0]); look.copy(hold[1]); } KEYS[0] = [0, base, look]; const crewIn = id === 'crew', inside = p > (crewIn ? 3.2 : DOOR);
+      if (inside) { follow(crewIn ? CAB : inn.path(DOOR, rs + .6), p); pos.y += Math.sin(t * 1.4) * .008; cam.fov = slim ? 74 : 58; cam.near = .05; }
+      else { if (id === 'crew') follow(KEYS, p); else { const q = B[id], a = RY[id] || 0, k = V(Math.sin(a), 0, Math.cos(a)), e = V(q[0], 0, q[1]), A = [[0, base, look], [DOOR * .56, tmp.copy(e).addScaledVector(k, 17).add(V(0, 7, 0)).clone(), e.clone().add(V(0, q[3] * .42, 0))], [DOOR + .15, e.clone().addScaledVector(k, 5.4).add(V(0, 1.5, 0)), e.clone().add(V(0, 1.3, 0))]]; follow(A, p); } cam.fov = 32 + 14 * smooth(Math.min(1, p / 1.4)); cam.near = .15; }
       cam.updateProjectionMatrix(); cam.position.copy(pos); cam.lookAt(aim); cam.position.x += inside ? 0 : mx * near * .8;
+      if (inside && !crewIn) { const r = inn.make(id); r.tick(t); gl.render(r.s, cam); return null; }
       if (inside) {
         who.forEach(([s], i) => fly.put(i, s[0] - .02, -.02 + Math.sin(t * 1.3 + i) * .004, s[1], -PI / 2, 0, .98, true, Math.sin(t * .5 + i * 2.1) * .5 + (s[1] > 0 ? -.2 : .2))); fly.done(); const ax = 14.5 + Math.sin(t * .22) * 3, dir = Math.cos(t * .22) > 0; att.put(0, ax, 0, 0, dir ? PI / 2 : -PI / 2, t * 5, 1.18); att.done(); gl.render(cab, cam); return null;
       }

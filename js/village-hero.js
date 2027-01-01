@@ -1,16 +1,16 @@
 // 홈 첫 화면: 살아 있는 3D 직업 마을. 직업을 누른 때에만, 화면을 바꾸지 않고 그 자리에서 일터 안까지 이어서 날아간다
 const $ = s => document.querySelector(s), hero = $('#vhero'), cv = $('#vh-cv'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, EN = document.documentElement.lang === 'en';
 const ss = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-// 날아가는 끝: 승무원은 비행기 안을 지나 면접관까지, 나머지는 건물 앞까지
-const CREW = { rs: 4.44, end: 5.14, ms: 6200 }, OTHER = { rs: 1.36, end: 1.5, ms: 1900 };
-const ROOMS = [['항공사 승무원', 'bg-openday', 0], ['호텔 프런트', 'bg-hotel', 1], ['면세점 판매', 'bg-retail', 2], ['병원 코디네이터', 'bg-hospital', 3], ['카페 매니저', 'cafe', 4], ['공공기관 민원', 'bg-public', 5]];
+// 날아가는 길: 문(door)을 지나 일터 안을 보며 걷다가 면접관(rs)을 만난다
+const CREW = { door: 3.2, rs: 4.44, end: 5.14, ms: 6200 }, OTHER = { door: 1.75, rs: 3.15, end: 3.85, ms: 5400 };
+const ROOMS = [['항공사 승무원', 'bg-openday', 0, 'Cabin crew'], ['호텔 프런트', 'bg-hotel', 1, 'Hotel front desk'], ['면세점 판매', 'bg-retail', 2, 'Duty-free'], ['병원 코디네이터', 'bg-hospital', 3, 'Hospital'], ['카페 매니저', 'cafe', 4, 'Café manager'], ['공공기관 민원', 'bg-public', 5, 'Public service'], ['크루즈 승무원', 'bg-cruise', 9, 'Cruise crew']].map(r => EN ? [r[3], r[1], r[2]] : r);
 const MODES = EN ? [['Small talk', '/smalltalk-en'], ['Video interview', '/video-practice-en'], ['Discussion', '/discussion-hub-en'], ['Role-play', '/roleplay-practice-en'], ['Final interview', '/final-en']] : [['스몰톡', '/smalltalk'], ['비디오면접', '/video-practice'], ['디스커션', '/discussion-hub'], ['롤플레이', '/roleplay-practice'], ['파이널면접', '/final']];
 const HOME = [['일반 면접', '/interview-practice?type=interview'], ['비디오면접', '/video-practice?mode=domestic&lang=ko'], ['디스커션', '/discussion-practice-ko'], ['롤플레이', '/roleplay-practice-ko'], ['임원면접', '/interview-practice?type=executive']];
 // 면접관이 하는 말 (목소리 파일 이름, 자막)
-const SAY = EN ? { crew: ['en-crew', 'Hello, and welcome! Which interview would you like to practise today?'] } : { crew: ['ko-crew', '안녕하세요, 반갑습니다! 국내 항공사와 외국 항공사 중 어디를 준비하고 계세요?'], home: ['ko-home', '국내 항공사군요, 좋습니다. 어떤 면접부터 연습해 볼까요?'], away: ['ko-away', '외국 항공사군요, 멋지네요. 어떤 면접부터 연습해 볼까요?'], job: ['ko-job', '안녕하세요, 반갑습니다! 한국어와 영어 중 어떤 언어로 면접을 보시겠어요?'] };
+const SAY = EN ? { crew: ['en-crew', 'Hello, and welcome! Which interview would you like to practise today?'], job: ['en-job', 'Hello, and welcome! Which part of the interview would you like to practise today?'] } : { crew: ['ko-crew', '안녕하세요, 반갑습니다! 국내 항공사와 외국 항공사 중 어디를 준비하고 계세요?'], home: ['ko-home', '국내 항공사군요, 좋습니다. 어떤 면접부터 연습해 볼까요?'], away: ['ko-away', '외국 항공사군요, 멋지네요. 어떤 면접부터 연습해 볼까요?'], job: ['ko-job', '안녕하세요, 반갑습니다! 한국어와 영어 중 어떤 언어로 면접을 보시겠어요?'], step: ['ko-step', '좋습니다. 다섯 단계 가운데 어디부터 연습해 볼까요?'] };
 const CSS = `body.fly{overflow:hidden}body.fly #vh-cv{position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;z-index:5000;transition:none!important;cursor:default!important}
 #vh-mist,#vr{position:fixed;inset:0;z-index:5002;opacity:0;visibility:hidden;pointer-events:none}#vh-mist{background:#FFFBF1}#vr{overflow:hidden;outline:0;color:#0C2F30;font:600 19px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;text-align:left}#vr.on{pointer-events:auto}
-#vr *{box-sizing:border-box}#vr .st{position:absolute;inset:0;perspective:1500px;cursor:${EN ? 'default' : 'grab'};touch-action:pan-y;user-select:none;background:#E8D9BE}#vr .st.drag{cursor:grabbing}#vr .pn{position:absolute;inset:0;backface-visibility:hidden}#vr .pn.img{background:50% 50%/cover no-repeat;visibility:hidden}#vr .pn canvas{width:100%;height:100%;display:block}#vr .wall{position:absolute;top:0;bottom:0;width:64px;margin-left:-32px;left:0;visibility:hidden;background:linear-gradient(90deg,#1b9c99,#2BB5AE 22%,#E2B47E 22%,#C98F56 78%,#2BB5AE 78%,#1b9c99);box-shadow:0 0 50px rgba(8,50,52,.35)}
+#vr *{box-sizing:border-box}#vr .st{position:absolute;inset:0;perspective:1500px;cursor:grab;touch-action:pan-y;user-select:none;background:#E8D9BE}#vr .st.drag{cursor:grabbing}#vr .pn{position:absolute;inset:0;backface-visibility:hidden}#vr .pn.img{background:50% 50%/cover no-repeat;visibility:hidden}#vr .pn canvas{width:100%;height:100%;display:block}#vr .wall{position:absolute;top:0;bottom:0;width:64px;margin-left:-32px;left:0;visibility:hidden;background:linear-gradient(90deg,#1b9c99,#2BB5AE 22%,#E2B47E 22%,#C98F56 78%,#2BB5AE 78%,#1b9c99);box-shadow:0 0 50px rgba(8,50,52,.35)}
 #vr .cd{position:absolute;left:6%;top:50%;transform:translateY(-50%);width:min(440px,86%);background:#fff;border-radius:26px;padding:30px 32px;box-shadow:0 20px 60px rgba(8,50,52,.22);transition:opacity .3s}#vr .drag+.cd{opacity:0}#vr .cd b{display:inline-block;background:#D9F3F1;border-radius:10px;padding:4px 14px;font-size:1.05rem;margin-bottom:12px}#vr h2{margin:0;font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.25;letter-spacing:-.03em;font-weight:800;color:#0C2F30}#vr p{margin:10px 0 20px;font-size:1.08rem;color:#0C2F30}
 #vr .md{display:grid;gap:10px}#vr a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 20px;border-radius:14px;background:#F4EBDD;font-weight:800;font-size:1.1rem;color:#0C2F30;text-decoration:none}#vr a::after{content:"";width:9px;height:9px;border:solid #0A6E71;border-width:3px 3px 0 0;transform:rotate(45deg)}#vr a:hover{background:#1FBBB8}#vr .md a.go{background:#1FBBB8}#vr .md a.go:hover{background:#F2D9A8}
 #vr button{position:absolute;border:0;background:#fff;color:#0C2F30;font:inherit;font-weight:800;font-size:1.05rem;border-radius:16px;min-height:52px;padding:0 24px;cursor:pointer;box-shadow:0 8px 24px rgba(8,70,72,.16)}#vr button:hover{background:#D9F3F1}#vr .cd .re{position:static;box-shadow:none;min-height:44px;padding:0;margin-top:12px;font-size:1.02rem;color:#0A6E71;background:none}#vr .cd .re:hover{background:none;text-decoration:underline}#vr .bk{right:28px;top:20px}#vr .pv,#vr .nx{bottom:26px;right:28px}#vr .pv{right:220px}#vr .pv,#vr .nx{width:180px;padding:0 10px}#vr :focus-visible{outline:4px solid #0A6E71;outline-offset:3px}
@@ -18,7 +18,7 @@ const CSS = `body.fly{overflow:hidden}body.fly #vh-cv{position:fixed!important;i
 
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 
-const go = () => import('/js/village3d.js?v=8').then(m => {
+const go = () => import('/js/village3d.js?v=9').then(m => {
   const v = m.default(cv), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
   const size = () => { if (fl) return; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; v.size(W, H, Math.min(devicePixelRatio || 1, 1.25)); };
   let fl = null; // 비행 중: {id, K, p, vel(방향), top0, h0}
@@ -34,52 +34,53 @@ const go = () => import('/js/village3d.js?v=8').then(m => {
   // ── 일터 안 (면접관). 첫 화면이 뜬 뒤 미리 준비해 두어 들어갈 때 멈추지 않는다
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: CSS }));
   const mist = document.createElement('div'), vr = document.createElement('div'); mist.id = 'vh-mist'; vr.id = 'vr'; vr.inert = true; vr.tabIndex = -1; vr.setAttribute('role', 'dialog'); vr.setAttribute('aria-label', EN ? 'Interview room' : '면접실');
-  vr.innerHTML = `<div class="st"><div class="pn img" data-s="-1"></div><div class="pn cur"><canvas role="img" aria-label="${EN ? '3D interviewer waiting for you' : '일터에서 기다리는 3D 면접관'}"></canvas></div><div class="pn img" data-s="1"></div><div class="wall"></div></div><div class="cd"></div><button type="button" class="bk">${EN ? 'Back to the village' : '마을로 돌아가기'}</button>${EN ? '' : '<button type="button" class="pv"></button><button type="button" class="nx"></button>'}`;
+  vr.innerHTML = `<div class="st"><div class="pn img" data-s="-1"></div><div class="pn cur"><canvas role="img" aria-label="${EN ? '3D interviewer waiting for you' : '일터에서 기다리는 3D 면접관'}"></canvas></div><div class="pn img" data-s="1"></div><div class="wall"></div></div><div class="cd"></div><button type="button" class="bk">${EN ? 'Back to the village' : '마을로 돌아가기'}</button><button type="button" class="pv"></button><button type="button" class="nx"></button>`;
   document.body.append(mist, vr); const st = vr.querySelector('.st'), cur = vr.querySelector('.cur'), side = { '-1': vr.querySelector('[data-s="-1"]'), 1: vr.querySelector('[data-s="1"]') }, wall = vr.querySelector('.wall'), card = vr.querySelector('.cd'); let room = null, ready = null, at = 0, way = '';
   const nth = i => (i + ROOMS.length) % ROOMS.length, pic = i => `/images/biz3d/${ROOMS[i][1]}.webp?v=6`;
+  const line = () => at ? way ? 'step' : 'job' : way || 'crew';
   const info = () => {
-    const R = ROOMS[at], key = at ? 'job' : way || 'crew', list = EN || way === 'away' ? MODES : way === 'home' ? HOME : null, go = list || (at ? [['한국어 면접', '/job-interview?job=' + R[2] + '&lang=ko'], ['영어 면접', '/job-interview?job=' + R[2] + '&lang=en']] : [['국내 항공사', 'home'], ['외국 항공사', 'away']]);
-    card.innerHTML = `${EN ? '' : `<b>${R[0]}</b>`}<h2>${EN ? 'Your interviewer<br>is ready for you' : '면접관이 <br>기다리고 있습니다'}</h2><p>${SAY[key][1]}</p><div class="md${list ? ' five' : ''}">${go.map(q => `<a href="${q[1][0] === '/' ? q[1] : '#'}"${q[1][0] === '/' ? '' : ` data-w="${q[1]}" role="button"`}>${q[0]}</a>`).join('')}</div>${way ? '<button type="button" class="re">← 항공사 다시 고르기</button>' : ''}`; card.classList.toggle('li', !!list);
+    const R = ROOMS[at], lang = at ? EN ? 'en' : way : '', list = at ? lang && window.JOBQ ? JOBQ.steps[EN ? 'en' : 'ko'].map((s, i) => [s[0], EN ? `/job-interview-en?job=${R[2]}&step=${i + 1}` : `/job-interview?job=${R[2]}&lang=${lang}&step=${i + 1}`]) : null : EN || way === 'away' ? MODES : way === 'home' ? HOME : null, go = list || (at ? [['한국어 면접', 'ko'], ['영어 면접', 'en']] : [['국내 항공사', 'home'], ['외국 항공사', 'away']]);
+    card.innerHTML = `<b>${R[0]}</b><h2>${EN ? 'Your interviewer<br>is ready for you' : '면접관이 <br>기다리고 있습니다'}</h2><p>${SAY[line()][1]}</p><div class="md${list ? ' five' : ''}">${go.map(q => `<a href="${q[1][0] === '/' ? q[1] : '#'}"${q[1][0] === '/' ? '' : ` data-w="${q[1]}" role="button"`}>${q[0]}</a>`).join('')}</div>${way ? `<button type="button" class="re">← ${at ? '언어' : '항공사'} 다시 고르기</button>` : ''}`; card.classList.toggle('li', !!list);
     card.querySelectorAll('[data-w]').forEach(a => { a.onclick = e => { e.preventDefault(); way = a.dataset.w; info(); speak(); card.querySelector('.md a').focus({ preventScroll: true }); }; }); const re = card.querySelector('.re'); if (re) re.onclick = () => { way = ''; info(); speak(); };
-    if (!EN) { vr.querySelector('.pv').textContent = '← ' + ROOMS[nth(at - 1)][0]; vr.querySelector('.nx').textContent = ROOMS[nth(at + 1)][0] + ' →'; side[-1].style.backgroundImage = `url(${pic(nth(at - 1))})`; side[1].style.backgroundImage = `url(${pic(nth(at + 1))})`; }
+    { vr.querySelector('.pv').textContent = '← ' + ROOMS[nth(at - 1)][0]; vr.querySelector('.nx').textContent = ROOMS[nth(at + 1)][0] + ' →'; side[-1].style.backgroundImage = `url(${pic(nth(at - 1))})`; side[1].style.backgroundImage = `url(${pic(nth(at + 1))})`; }
   };
   // 면접관이 직접 말을 건다. 소리를 낼 수 없으면 입모양과 글로만 말한다
   let turn = 0; const hush = () => { turn++; if (window.VoicePlay) VoicePlay.stop(); if (room) { room.c.level = null; room.c.say(0); room.c.set(0); } };
   const speak = () => {
-    if (!room) return; hush(); const id = turn, q = SAY[at ? 'job' : way || 'crew'], end = () => { if (id === turn) { room.c.level = null; room.c.set(0); } }; room.c.set(1);
+    if (!room) return; hush(); const id = turn, q = SAY[line()], end = () => { if (id === turn) { room.c.level = null; room.c.set(0); } }; room.c.set(1);
     VoicePlay.play('/audio/village/' + q[0] + '.mp3', lv => { if (id === turn) room.c.level = () => { const s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; }).then(end, () => { if (id !== turn) return; const sec = q[1].length * (EN ? .07 : .12); room.c.say(sec); setTimeout(end, sec * 1000); });
   };
-  const prepare = () => ready || (ready = Promise.all([window.BizCast ? 0 : script('/js/biz-cast.js?v=20'), window.VoicePlay ? 0 : script('/js/voice-play.js?v=1')]).then(() => {
+  const prepare = () => ready || (ready = Promise.all([window.BizCast ? 0 : script('/js/biz-cast.js?v=20'), window.VoicePlay ? 0 : script('/js/voice-play.js?v=1'), window.JOBQ ? 0 : script('/js/job-q.js?v=1')]).then(() => {
     room = new BizCast(cur.firstChild, { cast: 'crew', bg: ROOMS[at][1], scroll: 'live', layout: (W, H) => { const n = W < 760; return { bg: [.5, .5], c: [n ? .5 : .66, n ? Math.min(H * .8, W * 1.25) : Math.min(H * .84, W * .7)], s: null }; } });
     room.s.show = room.s.showT = 0; room.playing = false; return room.ready.then(() => { room.draw(); info(); });
   }));
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); setTimeout(() => idle(() => v.warm().catch(() => { }).then(() => prepare()).catch(e => console.warn('[room]', e && e.message))), 900);
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); setTimeout(() => idle(() => v.warm().catch(() => { }).then(() => prepare()).catch(e => console.warn('[room]', e && e.message)).then(() => v.rooms.reduce((p, id) => p.then(() => new Promise(r => idle(r))).then(() => fl ? 0 : v.inside(id)), Promise.resolve())).catch(() => { })), 900);
 
   // ── 비행: 첫 화면의 그 구도에서 시작해 화면 전체로 넓어지며 그대로 나아간다
   const A = .16, Z = .24, AREA = 1 - A / 2 - Z / 2, speed = x => Math.max(.012, Math.min(ss(0, A, x), 1 - ss(1 - Z, 1, x)));
   const frame = () => {
-    const { id, K, p, top, h } = fl, full = innerHeight, e = ss(0, K === CREW ? .9 : .7, p), crew = id === 'crew';
+    const { id, K, p, top, h } = fl, full = innerHeight, e = ss(0, .9, p);
     v.view(innerWidth, full, top * (1 - e), h + (full - h) * e); const c = ss(0, .28, p); cv.style.clipPath = c < 1 ? `inset(${Math.max(0, top) * (1 - c)}px 0 ${Math.max(0, full - top - h) * (1 - c)}px 0)` : '';
-    const r = crew ? ss(K.rs + .16, K.rs + .58, p) : 0; if (r < 1) v.frame(Math.min(p, K.rs + .3), id, K.rs, 0, 0, clock);
-    const g = Math.max(crew ? 1 - ss(0, .2, Math.abs(p - 3.2)) : 0, ss(K.rs - .16, K.rs + .12, p)); mist.style.opacity = g; mist.style.visibility = g > .004 ? 'visible' : 'hidden';
-    vr.style.opacity = r; vr.style.visibility = r > .004 ? 'visible' : 'hidden'; if (room && crew) { const on = p > K.rs - .1; if (on !== room.playing) { room.playing = on; if (on) room.go(); } }
+    const r = ss(K.rs + .16, K.rs + .58, p); if (r < 1) v.frame(Math.min(p, K.rs + .3), id, K.rs, 0, 0, clock);
+    const g = Math.max(1 - ss(0, .2, Math.abs(p - K.door)), ss(K.rs - .16, K.rs + .12, p)); mist.style.opacity = g; mist.style.visibility = g > .004 ? 'visible' : 'hidden';
+    vr.style.opacity = r; vr.style.visibility = r > .004 ? 'visible' : 'hidden'; if (room) { const on = p > K.rs - .1; if (on !== room.playing) { room.playing = on; if (on) room.go(); } }
   };
   const flight = dt => {
     const f = fl; f.x = Math.min(1, f.x + dt / (f.back ? f.K.ms * .5 : f.K.ms)); let s = speed(f.x) * dt / (f.back ? f.K.ms * .5 : f.K.ms) / AREA * f.K.end;
     f.p = f.back ? Math.max(0, f.p - s) : Math.min(f.K.end, f.p + s); if (f.x >= 1) f.p = f.back ? 0 : f.K.end;
     // 면접실이 아직 준비되지 않았으면 밝은 화면에서 기다린다
-    if (!f.back && f.id === 'crew' && !f.ok) f.p = Math.min(f.p, f.K.rs + .14);
-    frame(); if (!f.back && f.p >= f.K.end) { f.rest = true; if (f.href) location.href = f.href; else { vr.inert = false; vr.classList.add('on'); vr.focus({ preventScroll: true }); speak(); } } else if (f.back && f.p <= 0) reset(); else if (f.x >= 1) { f.x = .9; }
+    if (!f.back && !f.ok) f.p = Math.min(f.p, f.K.rs + .14);
+    frame(); if (!f.back && f.p >= f.K.end) { f.rest = true; { vr.inert = false; vr.classList.add('on'); vr.focus({ preventScroll: true }); speak(); } } else if (f.back && f.p <= 0) reset(); else if (f.x >= 1) { f.x = .9; }
   };
   const reset = () => { fl = null; document.body.classList.remove('fly'); cv.style.clipPath = ''; mist.style.visibility = vr.style.visibility = 'hidden'; vr.inert = true; vr.classList.remove('on'); if (room) room.playing = false; size(); run(); };
   const fly = a => {
-    if (fl) return; const r = cv.getBoundingClientRect(), id = a.dataset.id, crew = id === 'crew'; fl = { id, K: crew ? CREW : OTHER, p: 0, x: 0, top: r.top, h: r.height, href: crew ? '' : a.href, ok: !crew }; x0 = null; way = '';
-    if (crew) { if (window.VoicePlay) VoicePlay.unlock(); if (at) { at = 0; if (room) room.bg(ROOMS[0][1]); } prepare().then(() => { if (fl) fl.ok = true; info(); }, () => { location.href = a.href; }); history.pushState({ fly: 1 }, ''); }
+    if (fl) return; const r = cv.getBoundingClientRect(), id = a.dataset.id, n = id === 'crew' ? 0 : ROOMS.findIndex(q => 'job' + q[2] === id); fl = { id, K: n ? OTHER : CREW, p: 0, x: 0, top: r.top, h: r.height, ok: false }; x0 = null; way = '';
+    if (window.VoicePlay) VoicePlay.unlock(); const moved = at !== n; at = n; prepare().then(() => moved ? room.bg(ROOMS[at][1]) : 0).then(() => { if (fl) fl.ok = true; info(); }, () => { location.href = a.href; }); history.pushState({ fly: 1 }, '');
     v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); document.body.classList.add('fly'); frame(); run();
   };
   const back = () => { if (!fl || fl.back) return; hush(); fl.back = true; fl.rest = false; fl.x = 0; vr.inert = true; vr.classList.remove('on'); if (still) reset(); else run(); };
   vr.querySelector('.bk').onclick = () => history.back(); addEventListener('popstate', back); addEventListener('keydown', e => { if (e.key === 'Escape' && fl && fl.rest) history.back(); });
-  addEventListener('pageshow', e => { if (e.persisted && fl && fl.href) reset(); }); addEventListener('resize', () => { if (fl) { v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); if (fl.rest) frame(); } });
+  addEventListener('pageshow', e => { if (e.persisted && fl && !fl.rest) reset(); }); addEventListener('resize', () => { if (fl) { v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); if (fl.rest) frame(); } });
   if (history.state && history.state.fly) history.replaceState(null, '');
   // 이름표를 눌렀을 때만 들어간다. 끌다가 놓은 것은 누른 것으로 치지 않는다
   let dx = 0, dy = 0; hero.addEventListener('pointerdown', e => { dx = e.clientX; dy = e.clientY; }, true);
@@ -95,7 +96,7 @@ const go = () => import('/js/village3d.js?v=8').then(m => {
     busy = true; hush(); way = ''; at = nth(at + d); const s = side[d]; room.c.show = room.c.showT = 0; room.bg(ROOMS[at][1]).then(() => new Promise(r => setTimeout(r, 430))).then(() => { off = to = 0; cur.style.transform = ''; wall.style.visibility = 'hidden'; room.c.showT = 1; s.style.transition = 'opacity .35s'; s.style.opacity = 0; setTimeout(() => { s.style.transition = ''; s.style.visibility = 'hidden'; info(); busy = false; speak(); }, 360); });
   };
   const spin = now => { turning = 0; const dt = Math.min(34, now - spin.t || 16); spin.t = now; off += (to - off) * (1 - Math.exp(-dt / 130)); if (!grab && Math.abs(to - off) < .002) { off = to; pose(); if (to) arrive(-to); return; } pose(); turning = requestAnimationFrame(spin); }, wake = () => { if (!turning) { spin.t = performance.now(); turning = requestAnimationFrame(spin); } };
-  if (!EN) {
+  {
     st.addEventListener('pointerdown', e => { if (busy || Math.abs(to) === 1) return; grab = { x: e.clientX, l: e.clientX, v: 0, o: off }; st.setPointerCapture(e.pointerId); st.classList.add('drag'); });
     st.addEventListener('pointermove', e => { if (!grab) return; grab.v = grab.v * .7 + (e.clientX - grab.l) * .3; grab.l = e.clientX; grab.t = performance.now(); to = Math.max(-.96, Math.min(.96, grab.o + (e.clientX - grab.x) / st.clientWidth * 1.15)); wake(); });
     ['pointerup', 'pointercancel'].forEach(n => st.addEventListener(n, () => { if (!grab) return; const fast = performance.now() - (grab.t || 0) < 90 && grab.v * to > 0, q = to + (fast ? grab.v * .02 : 0); grab = null; st.classList.remove('drag'); to = q < -.22 ? -1 : q > .22 ? 1 : 0; wake(); }));

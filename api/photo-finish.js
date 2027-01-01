@@ -5,14 +5,14 @@ const MODELS = ['gemini-3.1-flash-lite-image', 'gemini-3.1-flash-image'];
 
 // 지시어는 짧고 분명하게: 머리 → 옷 → 표정 → 배경 순서, 마지막에 점검표
 // 첫 화면 배경 시안 (정해 둔 장면만)
-const LOOK = ' Breathtaking, dreamlike and aspirational, high-end airline campaign photography, photorealistic, crisp fine detail, clean bright natural colors. Calm open sky on the left third. Exactly one airplane. No people, no other vehicles, no text, no letters, no logos, no toy look, no cartoon, no pink buildings.';
+const LOOK = ' Style exactly like image 0: an exquisite high-end architectural scale model photographed in a studio, cream and pale beige stone, white curved roofs, tall glass walls glowing with warm golden interior light, tiny olive trees, soft pale mint sky, gentle daylight and soft shadows, shallow depth of field, very refined and expensive, photorealistic render. Only one airport, no other buildings such as hotels, hospitals or ships. No text, no labels, no letters, no logos, no people close up.';
 const SCENES = [
-  'Wide photo of an airport apron at golden sunrise. One elegant wide-body passenger airplane, pearl white with a fresh mint turquoise tail, stands large on the right in three-quarter front view. Glossy wet tarmac mirrors the airplane and a huge luminous sky of warm gold melting into clear pale aqua blue. Only a faint distant glass terminal on the horizon.',
-  'Wide photo of one pearl white wide-body passenger airplane with a fresh mint turquoise tail lifting off on the right side, seen from the side and slightly below, above a long runway beside a sparkling turquoise sea, radiant morning light, magnificent white clouds and a clear bright blue sky.',
-  'Wide photo through the floor-to-ceiling glass wall of a magnificent modern white airport hall at sunrise, soaring curved white ribs, polished pale floor with long golden reflections, and right outside the glass one very large pearl white passenger airplane with a fresh mint turquoise tail under a golden and aqua sky.'
+  'An elegant modern airport terminal stretches symmetrically across the background, seen straight from the front. In front of it, exactly in the center, one very large passenger airplane faces the camera head-on: nose, cockpit windows and both wings spread left and right symmetrically, two engines. The whole airplane is painted glossy mint turquoise with a white belly. It fills most of the width of the picture, standing on a pale polished apron.',
+  'Front view from a low eye level: one huge glossy mint turquoise passenger airplane points its nose directly at the viewer in the middle of the picture, wings spread symmetrically to both edges, landing gear on a pale beige apron. Behind it, parallel to the picture, a long luxurious glass airport terminal with a flowing white roof and a slim control tower, glowing warm inside.',
+  'Slightly raised front view: a glossy mint turquoise passenger airplane, large, centered, nose toward the camera, symmetric wings, on a pale stone apron with fine guide lines leading to the viewer. Directly behind it a grand curved glass airport terminal embraces the airplane from both sides, warm golden lights inside.'
 ];
-async function scene(n, seed) {
-  const f = new FormData(); f.append('prompt', SCENES[n] + LOOK); f.append('width', '1536'); f.append('height', '864'); if (seed) f.append('seed', String(seed));
+async function scene(n, seed, ref) {
+  const f = new FormData(); f.append('prompt', SCENES[n] + LOOK); f.append('width', '1536'); f.append('height', '864'); if (seed) f.append('seed', String(seed)); if (ref) f.append('input_image_0', new Blob([Buffer.from(ref, 'base64')], { type: 'image/jpeg' }), 'a.jpg');
   const r = new Response(f), x = await globalThis.__AI.run('@cf/black-forest-labs/flux-2-klein-9b', { multipart: { body: r.body, contentType: r.headers.get('content-type') } });
   return x && x.image;
 }
@@ -89,7 +89,7 @@ module.exports = async function handler(req, res) {
   if (!key) return res.status(500).json({ error: 'AI 키가 설정되지 않았어요. (GEMINI_API_KEY)' });
 
   let body = req.body;
-  if (SCENES[body.scene - 1] && globalThis.__AI) { try { return res.status(200).json({ image: 'data:image/jpeg;base64,' + await scene(body.scene - 1, +body.seed || 0) }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); } }
+  if (SCENES[body.scene - 1] && globalThis.__AI) { try { return res.status(200).json({ image: 'data:image/jpeg;base64,' + await scene(body.scene - 1, +body.seed || 0, String(body.small || '')) }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); } }
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 

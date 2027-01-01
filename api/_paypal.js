@@ -11,7 +11,7 @@ const { createClient } = require('@supabase/supabase-js');
 const CURRENCY = 'USD';
 const PLANS = {
   basic:   { plan_id: 'P-9JL43710PT858793CNM3YU7I', amount: '29.00',   interval_unit: 'MONTH', interval_count: 1, name: 'WonderfulCrew Basic — Monthly',  desc: '15 hours of practice a month' },
-  elite:   { amount: '99.00',   interval_unit: 'MONTH', interval_count: 1, name: 'WonderfulCrew Unlimited — Monthly',  desc: 'Unlimited practice' },
+  elite:   { plan_id: 'P-4BR38596T77883448NM3Z4KY', amount: '99.00',   interval_unit: 'MONTH', interval_count: 1, name: 'WonderfulCrew Unlimited — Monthly',  desc: 'Unlimited practice' },
   premium: { amount: '1850.00', name: 'WonderfulCrew Premium Success Package (1 Year)', desc: 'One-time payment · 1 year access' }, // one-time
   kids_premium: { amount: '9.99',  name: 'Learn Korean Kids — Premium (Lifetime)', desc: 'All lessons + all languages, one-time' } // one-time
 };

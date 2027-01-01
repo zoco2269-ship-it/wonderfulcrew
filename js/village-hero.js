@@ -23,8 +23,8 @@ const CSS = `body.fly{overflow:hidden}body.fly #vh-cv{position:fixed!important;i
 
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 
-const go = () => import('/js/land3d.js?v=3').then(async m => {
-  const v = await m.default(cv, ONE), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
+const go = () => import('/js/land3d.js?v=4').then(async m => {
+  const v = await m.default(cv, ONE && hero.dataset.one !== 'big'), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
   const size = () => { if (fl) return; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; v.size(W, H, Math.min(devicePixelRatio || 1, 1.5)); };
   let fl = null; // 비행 중: {id, K, p, vel(방향), top0, h0}
   // 이름표는 화면 밖으로 나가거나 서로 겹치지 않게 놓는다
@@ -118,7 +118,8 @@ const go = () => import('/js/land3d.js?v=3').then(async m => {
     ['pointerup', 'pointercancel'].forEach(n => st.addEventListener(n, () => { if (!grab) return; const fast = performance.now() - (grab.t || 0) < 90 && grab.v * to > 0, q = to + (fast ? grab.v * .02 : 0); grab = null; st.classList.remove('drag'); to = q < -.22 ? -1 : q > .22 ? 1 : 0; wake(); }));
   }
   window.__v = { get p() { return fl && fl.p; }, get at() { return at; }, get off() { return off; } };
+  if (window.__tap && !fl) fly(window.__tap); // 준비되기 전에 누른 것도 그대로 들어간다
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); seen = false; if (fl) reset(); hero.classList.remove('on'); });
-}).catch(e => { uncover(); console.warn('[3d]', e && e.message); });
+}).catch(e => { uncover(); console.warn('[3d]', e && e.message); window.__v = window.__v || {}; if (window.__tap) location.href = window.__tap.href; });
 const all = $('#all'), more = $('#vh-more'); if (all && more) { more.onclick = () => all.showModal(); all.onclick = e => { if (e.target === all) all.close(); }; }
 requestAnimationFrame(() => setTimeout(go, 0)); // 아래쪽 사진을 기다리지 않고 바로 시작

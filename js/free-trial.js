@@ -613,7 +613,7 @@ function renderTrialBadge(containerId) {
   function _requireProfileForFree(){
     try {
       var _pg = location.pathname.split('/').pop() || '';
-      if (['','index.html','index-en.html','practice-foreign','practice-foreign.html','practice-foreign-en','practice-foreign-en.html','plans','plans.html','plans-en','plans-en.html','pricing','pricing.html'].indexOf(_pg) !== -1) return;
+      if (['','index.html','index-en.html','cabin-crew','cabin-crew.html','cabin-crew-en','cabin-crew-en.html','practice-foreign','practice-foreign.html','practice-foreign-en','practice-foreign-en.html','plans','plans.html','plans-en','plans-en.html','pricing','pricing.html'].indexOf(_pg) !== -1) return;
       if (typeof isAdmin === 'function' && isAdmin()) return;
       if (localStorage.getItem('wc_paid') === 'true') return;
       var _td = getTrialData();

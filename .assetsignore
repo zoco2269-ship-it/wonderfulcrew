@@ -12,3 +12,4 @@ _worker.js
 .gitignore
 .vercelignore
 add-buttons.js
+voice-tools

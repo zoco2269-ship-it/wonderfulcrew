@@ -74,11 +74,11 @@ async function _gcSaved(text, lang, gender) {
 
 // 다음에 나올 문장을 미리 받아 둔다 (받은 것은 gcSpeak 이 캐시에서 바로 쓴다)
 async function gcPrepare(text, lang, gender, voice) {
-  var t = text.substring(0, 500), k = t + '|' + lang + '|' + gender + '|v2' + (voice ? '|' + voice : '');
+  var t = text.substring(0, 500), k = t + '|' + lang + '|' + gender + '|v3' + (voice ? '|' + voice : '');
   try {
     if (!voice && await _gcSaved(t, lang, gender) || await _gcTtsCacheGet(k)) return;
     var r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(11000), body: JSON.stringify({ text: t, lang: lang, gender: gender, style: voice || (gender === 'male' ? 'Puck' : 'Sulafat'), mood: 'natural' }) });
-    var d = r.ok && await r.json(); if (d && d.audioContent) await _gcTtsCacheSet(k, d.audioContent);
+    var d = r.ok && await r.json(); if (d && d.audioContent && (d.human || t && ['en-GB', 'en-US', 'ko-KR'].indexOf(lang) < 0)) await _gcTtsCacheSet(k, d.audioContent);
   } catch(e) {}
 }
 
@@ -94,7 +94,7 @@ async function gcSpeak(text, lang, gender, onEnd, voice) {
   var selLang = lang || 'en-GB';
   var selGender = gender || 'female';
   var human = ['en-GB', 'en-US', 'ko-KR'].indexOf(selLang) >= 0;
-  var cacheKey = trimmedText + '|' + selLang + '|' + selGender + (human ? '|v2' : '') + (voice ? '|' + voice : '');
+  var cacheKey = trimmedText + '|' + selLang + '|' + selGender + (human ? '|v3' : '') + (voice ? '|' + voice : '');
 
   var savedUrl = voice ? '' : await _gcSaved(trimmedText, selLang, selGender);
   if (mySeq !== _gcTtsSeq) { if (onEnd) onEnd(); return false; }
@@ -127,7 +127,7 @@ async function gcSpeak(text, lang, gender, onEnd, voice) {
       var data = await res.json();
       if (mySeq !== _gcTtsSeq) { if (onEnd) onEnd(); return false; }
       if (data.audioContent) {
-        _gcTtsCacheSet(cacheKey, data.audioContent);
+        if (data.human || !human) _gcTtsCacheSet(cacheKey, data.audioContent);
         _gcTtsPlay(new Audio('data:audio/mp3;base64,' + data.audioContent), text, lang, gender, onEnd);
         return true;
       }

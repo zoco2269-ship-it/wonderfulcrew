@@ -18,14 +18,27 @@ function _ttsCacheSet(key, value) {
   _ttsCache.set(key, value);
 }
 
+const RATE = { 'en-GB': 0.86, 'en-US': 0.86, 'ko-KR': 0.98 }; // 면접에서 실제로 말하는 빠르기
+
 // 한 번 만든 음성은 30일 동안 다시 쓴다 (같은 질문을 여러 사람이 들어도 비용은 한 번)
-async function edge(key, value) {
+async function edge(key, value, keep) {
   try {
     if (typeof caches === 'undefined' || !caches.default) return null;
     const id = require('crypto').createHash('sha256').update(key).digest('hex'), url = 'https://www.wonderfulcrew.com/_voice/' + id;
-    if (value) { await caches.default.put(url, new Response(value, { headers: { 'Cache-Control': 'public, max-age=2592000' } })); return null; }
+    if (value) { await caches.default.put(url, new Response(value, { headers: { 'Cache-Control': 'public, max-age=' + (keep || 2592000) } })); return null; }
     const hit = await caches.default.match(url); return hit ? await hit.text() : null;
   } catch (e) { return null; }
+}
+
+// 자연스러운 목소리의 하루 한도가 차면 기억해 두고, 풀릴 때까지 같은 사람의 기본 목소리로만 말한다 (중간에 목소리가 바뀌지 않게)
+let restUntil = 0;
+async function resting() {
+  if (Date.now() < restUntil) return true;
+  restUntil = +(await edge('human-rest')) || 0; return Date.now() < restUntil;
+}
+async function rest(why) {
+  const m = /retry in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/.exec(why), sec = m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 600;
+  restUntil = Date.now() + Math.min(3600, Math.max(30, sec)) * 1000; await edge('human-rest', String(restUntil), 3600);
 }
 
 // 말투 지시는 서버에만 둔다 (mood 이름만 받는다)
@@ -64,6 +77,7 @@ module.exports = async function(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method === 'GET') { res.setHeader('Cache-Control', 'no-store'); return res.json({ human: !(await resting()) }); }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
   const { text, lang, gender, style, mood } = req.body || {};
@@ -94,7 +108,7 @@ module.exports = async function(req, res) {
   const langCode = voiceConfig.lang || selectedLang;
   const trimmedText = text.substring(0, 1000);
   const warm = styled && MOOD[mood] && trimmedText.length <= 300 ? mood : '';
-  const cacheKey = trimmedText + '|' + langCode + '|' + voiceName + '|' + warm;
+  const cacheKey = trimmedText + '|' + langCode + '|' + voiceName + '|' + warm + '|r' + (RATE[langCode] || 1);
 
   const cached = _ttsCacheGet(cacheKey);
   if (cached) return res.json({ audioContent: cached });
@@ -102,8 +116,9 @@ module.exports = async function(req, res) {
   if (kept) { _ttsCacheSet(cacheKey, kept); res.setHeader('x-voice', 'kept'); return res.json({ audioContent: kept, human: warm ? 1 : undefined }); }
 
   // 사람처럼 말하는 목소리를 먼저 시도하고, 늦거나 안 되면 아래 기본 음성으로 이어 간다
-  if (warm) {
+  if (warm && !(await resting())) {
     const wav = await humanVoice(trimmedText, style, selectedLang, warm);
+    if (wav && /^429/.test(wav.why || '')) await rest(wav.why);
     if (wav && wav.why) { res.setHeader('x-voice', wav.why.replace(/[^ -~]/g, '')); if (!wav.wav) console.warn('[tts] human', wav.why); }
     if (wav && wav.wav) { _ttsCacheSet(cacheKey, wav.wav); await edge(cacheKey, wav.wav); return res.json({ audioContent: wav.wav, human: 1 }); }
   }
@@ -122,7 +137,7 @@ module.exports = async function(req, res) {
           },
           audioConfig: {
             audioEncoding: 'MP3',
-            speakingRate: 1.08,
+            speakingRate: RATE[langCode] || 1,
             // Google TTS Thai 는 여성 voice 만 지원 — 남성 요청 시 pitch 낮춰 흉내
             ...(styled ? {} : { pitch: (selectedLang === 'th-TH' && selectedGender === 'male') ? -6.0 : 0 })
           }

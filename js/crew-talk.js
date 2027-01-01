@@ -41,7 +41,9 @@
     if (Date.now() - since > (phone ? 2600 : 2000)) window.stopAnswer();
   }, 250);
 // 시작 전 안내: 한 번 녹음해 둔 음성을 그대로 쓴다. 저절로 나오는 것은 처음 한 번뿐이고, 시작을 누르면 바로 멈춘다
-  var INTRO = '/audio/say/cv-drop-intro.mp3', KEY = 'wc_intro_smalltalk', wait = null; VoicePlay.load(INTRO).catch(function () { });
+  var INTRO = '/audio/say/cv-drop-intro.mp3', KEY = 'wc_intro_smalltalk', wait = null;
+  // 대화에 쓸 목소리가 기본 목소리인 날에는 안내도 같은 목소리로 녹음한 것을 쓴다
+  var same = fetch('/api/tts').then(function (r) { return r.json(); }).then(function (d) { if (d.human === false) INTRO = '/audio/say/cv-drop-intro-b.mp3'; }).catch(function () { }).then(function () { VoicePlay.load(INTRO).catch(function () { }); });
   function intro(auto) {
     window.gcStop(); var id = seq;
     return VoicePlay.play(INTRO, function (lv) { if (id !== seq) return; try { localStorage.setItem(KEY, '1'); } catch (e) { } cast.c.level = function () { var s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; pose(1); }).catch(function (e) {
@@ -52,5 +54,5 @@
   function drop() { if (wait) removeEventListener('pointerup', wait); wait = null; }
   $('btn-hello').onclick = function () { drop(); unlock(); intro(); };
   var first = true; try { first = !localStorage.getItem(KEY) && !!localStorage.getItem('wc_user'); } catch (e) { }
-  if (first) Promise.resolve(cast.ready).catch(function () { }).then(function () { setTimeout(function () { if (!active && !document.hidden) intro(true); }, 700); });
+  if (first) Promise.all([cast.ready, same]).catch(function () { }).then(function () { setTimeout(function () { if (!active && !document.hidden) intro(true); }, 700); });
 })();

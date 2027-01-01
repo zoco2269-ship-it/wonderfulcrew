@@ -26,7 +26,7 @@
 
   // ── v4 실시간 구간 전사 ─────────────────────────────
   var RATE = 16000;
-  var LIVE_INTERVAL_MS = 1100;   // 말하는 중 전송 간격
+  var LIVE_INTERVAL_MS = 600;    // 말하는 중 전송 간격
   var SILENCE_CUT_SEC = 0.6;    // 이만큼 쉬면 구간 확정
   var MAX_SEG_SEC = 7;         // 쉬지 않고 말해도 이 길이에서 확정
   var PRE_ROLL_SEC = 0.4;       // 말 시작 직전 여유 (첫 음절 보존)
@@ -146,7 +146,7 @@
   };
   LiveSTT.prototype.tick = function(){
     var c = this.cur;
-    if(!c || c.inflight >= 2 || c.sec < 0.7 || c.sec - c.sentSec < 0.4 || Date.now() - c.sentAt < LIVE_INTERVAL_MS + c.sec * 150) return;
+    if(!c || c.inflight >= 2 || c.sec < 0.9 || c.sec - c.sentSec < 0.4 || Date.now() - c.sentAt < LIVE_INTERVAL_MS + c.sec * 120) return;
     if(c.quiet > 0.1 && c.quiet < 0.3) return; // 곧 확정될 구간은 기다렸다 한 번만 보냄
     c.last = this.send(c, false);
   };

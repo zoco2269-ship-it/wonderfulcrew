@@ -15,8 +15,11 @@
     window.gcStop(); var id = seq, sec = Math.max(1.5, text.split(/\s+/).length * .38); cap.textContent = text;
     function done() { if (id !== seq) return; cast.c.level = null; pose(0); if (onEnd) onEnd(); }
     try {
-      var r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, lang: lang || 'en-GB', gender: 'female', style: 'Sulafat', mood: 'interviewer' }), signal: AbortSignal.timeout(11000) });
-      var d = await r.json(); if (id !== seq) return; if (!d.audioContent) throw Error('tts');
+      var saved = window._gcSaved ? await window._gcSaved(text, lang || 'en-GB', 'female') : ''; if (id !== seq) return;
+      var d = { audioContent: saved };
+      if (!saved) { var r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, lang: lang || 'en-GB', gender: 'female', style: 'Sulafat', mood: 'interviewer' }), signal: AbortSignal.timeout(11000) });
+      d = await r.json(); if (id !== seq) return; }
+      if (!d.audioContent) throw Error('tts');
       await VoicePlay.play(d.audioContent, function (lv) { if (id !== seq) return; cast.c.level = function () { var s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; pose(1); });
       done();
     } catch (e) { if (id !== seq) return; pose(1); cast.c.say(sec); setTimeout(done, sec * 1000); }

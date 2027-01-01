@@ -60,6 +60,18 @@ function _gcTtsPlay(audio, text, lang, gender, onEnd) {
   }); }
 }
 
+// 정해진 문장은 미리 만들어 둔 파일로 재생 (비용 0원, 바로 나옴). 목록에 없는 문장만 새로 만든다
+var _gcSavedList = null;
+async function _gcSaved(text, lang, gender) {
+  try {
+    if (!_gcSavedList) _gcSavedList = fetch('/audio/say/list.json').then(function(r) { return r.ok ? r.json() : []; }).then(function(a) { return new Set(a); }).catch(function() { return new Set(); });
+    var list = await _gcSavedList; if (!list.size) return '';
+    var h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text + '|' + lang + '|' + gender)));
+    var id = Array.from(h.slice(0, 8), function(b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    return list.has(id) ? '/audio/say/' + id + '.mp3' : '';
+  } catch(e) { return ''; }
+}
+
 async function gcSpeak(text, lang, gender, onEnd) {
   // 이전 요청·오디오 완전 취소
   _gcTtsSeq++;
@@ -73,6 +85,10 @@ async function gcSpeak(text, lang, gender, onEnd) {
   var selGender = gender || 'female';
   var human = ['en-GB', 'en-US', 'ko-KR'].indexOf(selLang) >= 0;
   var cacheKey = trimmedText + '|' + selLang + '|' + selGender + (human ? '|v2' : '');
+
+  var savedUrl = await _gcSaved(trimmedText, selLang, selGender);
+  if (mySeq !== _gcTtsSeq) { if (onEnd) onEnd(); return false; }
+  if (savedUrl) { _gcTtsPlay(new Audio(savedUrl), text, lang, gender, onEnd); return true; }
 
   // 캐시에 이미 있는 문장이면 네트워크 호출 없이 바로 재생
   try {

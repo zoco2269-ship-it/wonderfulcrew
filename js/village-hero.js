@@ -4,6 +4,7 @@ const ss = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); retur
 // 날아가는 길: 문(door)을 지나 일터 안을 보며 걷다가 면접관(rs)을 만난다
 const CREW = { door: 3.2, rs: 4.44, end: 5.14, ms: 6200 }, OTHER = { door: 1.75, rs: 3.15, end: 3.85, ms: 5400 };
 if (EN) { CREW.ms = 3900; OTHER.ms = 3500; }
+if (innerWidth >= 760) { CREW.ms = 2600; OTHER.ms = 2400; } // 컴퓨터는 두 언어 모두 짧게
 const ROOMS = [['항공사 승무원', 'bg-openday', 0, 'Cabin crew'], ['호텔 프런트', 'bg-hotel', 1, 'Hotel front desk'], ['면세점 판매', 'bg-retail', 2, 'Duty-free'], ['병원 코디네이터', 'bg-hospital', 3, 'Hospital'], ['카페 매니저', 'cafe', 4, 'Café manager'], ['공공기관 민원', 'bg-public', 5, 'Public service'], ['크루즈 승무원', 'bg-cruise', 9, 'Cruise crew']].map(r => EN ? [r[3], r[1], r[2]] : r);
 const MODES = EN ? [['Small talk', '/smalltalk-en'], ['Video interview', '/video-practice-en'], ['Discussion', '/discussion-hub-en'], ['Role-play', '/roleplay-practice-en'], ['Final interview', '/final-en']] : [['스몰톡', '/smalltalk'], ['비디오면접', '/video-practice'], ['디스커션', '/discussion-hub'], ['롤플레이', '/roleplay-practice'], ['파이널면접', '/final']];
 const HOME = [['일반 면접', '/interview-practice?type=interview'], ['비디오면접', '/video-practice?mode=domestic&lang=ko'], ['디스커션', '/discussion-practice-ko'], ['롤플레이', '/roleplay-practice-ko'], ['임원면접', '/interview-practice?type=executive']];
@@ -25,7 +26,7 @@ const go = () => import('/js/village3d.js?v=9').then(m => {
   let fl = null; // 비행 중: {id, K, p, vel(방향), top0, h0}
   const put = L => { if (L) tags.forEach(a => { const q = L[a.dataset.id]; if (!q) return; a.style.setProperty('--x', q[0].toFixed(1) + 'px'); a.style.setProperty('--y', q[1].toFixed(1) + 'px'); }); };
   const draw = dt => { if (fl) return flight(dt); put(v.frame(0, 'crew', 5.14, 0, 0, clock)); };
-  const loop = now => { raf = 0; const dt = Math.min(34, Math.max(0, now - last)); last = now; if (!still) clock += dt / 1000; draw(dt); if (!still && !document.hidden && (fl ? !fl.rest : seen)) raf = requestAnimationFrame(loop); }, run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  const loop = now => { raf = 0; const dt = Math.min(fl ? 90 : 34, Math.max(0, now - last)); last = now; if (!still) clock += dt / 1000; draw(dt); if (!document.hidden && (fl ? !fl.rest : !still && seen)) raf = requestAnimationFrame(loop); }, run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   size(); draw(0); hero.classList.add('on'); new ResizeObserver(() => { size(); run(); }).observe(cv); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) run(); }).observe(cv); document.addEventListener('visibilitychange', run); run();
   cv.addEventListener('pointerdown', e => { if (!fl) x0 = e.clientX; }); addEventListener('pointermove', e => { if (x0 === null) return; v.turn((x0 - e.clientX) * .0009); x0 = e.clientX; run(); }); ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { x0 = null; }));
   // 화면을 내리면 마을로 다가가고, 두 손가락으로 벌리면 가까이 본다. 일터에는 들어가지 않는다
@@ -55,7 +56,7 @@ const go = () => import('/js/village3d.js?v=9').then(m => {
     room = new BizCast(cur.firstChild, { cast: 'crew', bg: ROOMS[at][1], scroll: 'live', layout: (W, H) => { const n = W < 760; return { bg: [.5, .5], c: [n ? .5 : .66, n ? Math.min(H * .8, W * 1.25) : Math.min(H * .84, W * .7)], s: null }; } });
     room.s.show = room.s.showT = 0; room.playing = false; return room.ready.then(() => { room.draw(); info(); });
   }));
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); setTimeout(() => idle(() => v.warm().catch(() => { }).then(() => prepare()).catch(e => console.warn('[room]', e && e.message)).then(() => v.rooms.reduce((p, id) => p.then(() => new Promise(r => idle(r))).then(() => fl ? 0 : v.inside(id)), Promise.resolve())).catch(() => { })), 900);
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); setTimeout(() => idle(() => v.warm().catch(() => { }).then(() => prepare()).catch(e => console.warn('[room]', e && e.message)).then(() => v.rooms.reduce((p, id) => p.then(() => new Promise(r => idle(r))).then(() => fl ? 0 : v.inside(id)), Promise.resolve())).catch(() => { })), innerWidth >= 760 ? 150 : 900);
 
   // ── 비행: 첫 화면의 그 구도에서 시작해 화면 전체로 넓어지며 그대로 나아간다
   const A = .16, Z = .24, AREA = 1 - A / 2 - Z / 2, speed = x => Math.max(.012, Math.min(ss(0, A, x), 1 - ss(1 - Z, 1, x)));
@@ -79,13 +80,13 @@ const go = () => import('/js/village3d.js?v=9').then(m => {
     if (window.VoicePlay) VoicePlay.unlock(); const moved = at !== n; at = n; prepare().then(() => moved ? room.bg(ROOMS[at][1]) : 0).then(() => { if (fl) fl.ok = true; info(); }, () => { location.href = a.href; }); history.pushState({ fly: 1 }, '');
     v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); document.body.classList.add('fly'); frame(); run();
   };
-  const back = () => { if (!fl || fl.back) return; hush(); fl.back = true; fl.rest = false; fl.x = 0; vr.inert = true; vr.classList.remove('on'); if (still) reset(); else run(); };
+  const back = () => { if (!fl || fl.back) return; hush(); fl.back = true; fl.rest = false; fl.x = 0; vr.inert = true; vr.classList.remove('on'); run(); };
   addEventListener('popstate', back); addEventListener('keydown', e => { if (e.key === 'Escape' && fl && fl.rest) history.back(); });
   addEventListener('pageshow', e => { if (e.persisted && fl && !fl.rest) reset(); }); addEventListener('resize', () => { if (fl) { v.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.25)); if (fl.rest) frame(); } });
   if (history.state && history.state.fly) history.replaceState(null, '');
   // 이름표를 눌렀을 때만 들어간다. 끌다가 놓은 것은 누른 것으로 치지 않는다
   let dx = 0, dy = 0; hero.addEventListener('pointerdown', e => { dx = e.clientX; dy = e.clientY; }, true);
-  tags.forEach(a => { a.draggable = false; a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; if (e.detail && Math.hypot(e.clientX - dx, e.clientY - dy) > 8) { e.preventDefault(); return; } if (still) return; e.preventDefault(); fly(a); }); });
+  tags.forEach(a => { a.draggable = false; a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; if (e.detail && Math.hypot(e.clientX - dx, e.clientY - dy) > 8) { e.preventDefault(); return; } e.preventDefault(); fly(a); }); });
 
   // ── 끌면 옆방이 보인다: 두 방이 기둥을 사이에 두고 이어져 돌아간다
   let off = 0, to = 0, grab = null, turning = 0, busy = false;

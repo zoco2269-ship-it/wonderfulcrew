@@ -7,9 +7,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#C9A84C;--gold-l:#E8C96A;--navy:#1A2340;--navy-2:#243056;--cream:#FAF7F0;--ink:#161616;--line:#EbE3D0;--muted:#6A6255;}
+:root{--gold:#0A6E71;--gold-l:#4FD0CD;--navy:#0C2F30;--navy-2:#0F8683;--cream:#FAF7F0;--ink:#161616;--line:#EbE3D0;--muted:#6A6255;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;}
+body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;--gold:#0A6E71;--gold-light:#0E8A87}
 a{text-decoration:none;color:inherit;}
 button{font-family:inherit;cursor:pointer;}
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(250,247,240,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
@@ -24,26 +24,26 @@ button{font-family:inherit;cursor:pointer;}
 
 /* 좌우 반반 — 실제 화상 면접처럼 */
 .call{display:flex;gap:12px;}
-.pane{flex:1;position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#26355f,#161d34);box-shadow:0 16px 40px -18px rgba(26,35,64,0.5);}
+.pane{flex:1;position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#0F8683,#086361);box-shadow:0 16px 40px -18px rgba(4,60,62,0.5);--gold:#FFE3A0;--gold-light:#FFE9B5}
 .pane #avatar,.pane video{position:absolute;inset:0;width:100%;height:100%;}
 .pane video{object-fit:cover;transform:scaleX(-1);}
-.pane .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,0.62);font-family:'Noto Sans KR',sans-serif;font-size:0.82rem;text-align:center;padding:10px;line-height:1.5;}
+.pane .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.92);font-family:'Noto Sans KR',sans-serif;font-size:0.82rem;text-align:center;padding:10px;line-height:1.5;}
 .pane-name{position:absolute;left:10px;bottom:10px;z-index:3;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:0.74rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.6);}
 .badge{position:absolute;left:10px;top:10px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,0.42);color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:0.68rem;font-weight:700;padding:5px 11px;border-radius:14px;}
 .badge i{width:7px;height:7px;border-radius:50%;background:#4FD07A;}
 .badge.speaking i{background:#F4B23E;animation:pulse 1s infinite;}
 @keyframes pulse{50%{opacity:0.3;}}
-.cap{margin-top:14px;background:var(--navy);color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:0.98rem;line-height:1.55;text-align:center;padding:13px 18px;border-radius:14px;}
+.cap{margin-top:14px;background:#0B7A78;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:0.98rem;line-height:1.55;text-align:center;padding:13px 18px;border-radius:14px;--gold:#FFE3A0;--gold-light:#FFE9B5}
 .cap b{color:var(--gold-l);}
 
 .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px auto 0;}
-.btn{padding:12px 22px;border-radius:26px;font-family:'Noto Sans KR',sans-serif;font-size:0.92rem;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--navy);}
-.btn.primary{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#fff;border-color:transparent;}
-.btn.dark{background:var(--navy);color:#fff;border-color:transparent;}
+.btn{padding:12px 22px;border-radius:26px;font-family:'Noto Sans KR',sans-serif;font-size:0.92rem;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--navy);--gold:#0A6E71;--gold-light:#0E8A87}
+.btn.primary{background:linear-gradient(135deg,var(--gold-l),#1FBBB8);color:#0C2F30;border-color:transparent;}
+.btn.dark{background:#0B7A78;color:#fff;border-color:transparent;--gold:#FFE3A0;--gold-light:#FFE9B5}
 .btn:disabled{opacity:0.5;}
 .hintline{text-align:center;font-family:'Noto Sans KR',sans-serif;font-size:0.78rem;color:var(--muted);margin-top:12px;line-height:1.6;}
 
-.tiers{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;font-family:'Noto Sans KR',sans-serif;}
+.tiers{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;font-family:'Noto Sans KR',sans-serif;--gold:#0A6E71;--gold-light:#0E8A87}
 .tiers h3{font-family:'DM Serif Display',serif;color:var(--navy);font-size:1.05rem;margin-bottom:12px;}
 .tier{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:0.86rem;color:#333;line-height:1.6;}
 .tier:first-of-type{border-top:none;}
@@ -71,17 +71,17 @@ button{font-family:inherit;cursor:pointer;}
       <!-- 면접관 아바타 -->
       <svg id="avatar" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="bg" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#2c3d6b"/><stop offset="100%" stop-color="#151d34"/></radialGradient>
+          <radialGradient id="bg" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#0C2F30"/><stop offset="100%" stop-color="#0C2F30"/></radialGradient>
           <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6D9C0"/><stop offset="100%" stop-color="#EFC5A6"/></linearGradient>
           <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a2c22"/><stop offset="100%" stop-color="#241a14"/></linearGradient>
-          <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#243056"/><stop offset="100%" stop-color="#1a2340"/></linearGradient>
+          <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0C2F30"/><stop offset="100%" stop-color="#0B7A78"/></linearGradient>
         </defs>
         <rect width="400" height="250" fill="url(#bg)"/>
         <!-- 어깨/정장 -->
         <path d="M120 250 Q130 190 200 188 Q270 190 280 250 Z" fill="url(#suit)"/>
         <path d="M186 250 L186 205 L200 224 L214 205 L214 250 Z" fill="#fff" opacity="0.95"/>
         <!-- 스카프(항공) -->
-        <path d="M182 202 Q200 214 218 202 L214 210 Q200 222 186 210 Z" fill="#C9A84C"/>
+        <path d="M182 202 Q200 214 218 202 L214 210 Q200 222 186 210 Z" fill="#1FBBB8"/>
         <!-- 목 -->
         <rect x="188" y="172" width="24" height="26" rx="10" fill="#EFC5A6"/>
         <!-- 머리 그룹(살짝 흔들림) -->
@@ -245,6 +245,6 @@ $('camBtn').addEventListener('click',async function(){
   }catch(e){ alert('카메라를 열 수 없어요. 모바일은 주소가 https 여야 카메라가 작동해요.'); }
 });
 </script>
-<script src="/js/cam-beauty.js?v=3"></script>
+<script src="/js/cam-beauty.js?v=90"></script>
 </body>
 </html>

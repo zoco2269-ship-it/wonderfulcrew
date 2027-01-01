@@ -78,7 +78,7 @@
         '<div style="flex:1;height:' + h + 'px;border-radius:' + h + 'px;background:rgba(255,255,255,0.16);overflow:hidden;">' +
           '<div id="wcfc-f-' + key + '" style="height:100%;width:0%;border-radius:' + h + 'px;background:#5BD08A;transition:width .25s,background .25s;"></div>' +
         '</div>' +
-        (big ? '<span id="wcfc-v-' + key + '" style="font-size:0.78rem;font-weight:800;color:#E8C96A;width:30px;text-align:right;flex-shrink:0;">–</span>' : '') +
+        (big ? '<span id="wcfc-v-' + key + '" style="font-size:0.78rem;font-weight:800;color:#FFE3A0;width:30px;text-align:right;flex-shrink:0;">–</span>' : '') +
       '</div>';
     }
 
@@ -107,17 +107,17 @@
         '<div style="flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,0.16);overflow:hidden;">' +
           '<div id="wcfc-f-' + key + '" style="height:100%;width:0%;border-radius:8px;background:#5BD08A;transition:width .25s,background .25s;"></div>' +
         '</div>' +
-        '<span id="wcfc-v-' + key + '" style="font-size:13px;font-weight:800;color:#E8C96A;width:32px;text-align:right;flex-shrink:0;white-space:nowrap;">–</span>' +
+        '<span id="wcfc-v-' + key + '" style="font-size:13px;font-weight:800;color:#FFE3A0;width:32px;text-align:right;flex-shrink:0;white-space:nowrap;">–</span>' +
       '</div>';
     }
     function buildSlot(){
       box.style.cssText = 'display:none;pointer-events:none;box-sizing:border-box;width:100%;height:100%;padding:12px 16px;text-align:left;overflow:hidden;' +
-        'background:#10162A;border:1px solid rgba(201,168,76,0.45);border-radius:12px;font-family:"Noto Sans KR",sans-serif;';
+        'background:#086361;border:1px solid rgba(201,168,76,0.45);border-radius:12px;font-family:"Noto Sans KR",sans-serif;';
       box.innerHTML =
         '<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;line-height:1.3;">' +
           '<div style="display:flex;align-items:center;gap:7px;">' +
             '<span id="wcfc-dot" style="width:8px;height:8px;border-radius:50%;background:#E8524A;flex-shrink:0;"></span>' +
-            '<span style="font-size:12px;font-weight:800;letter-spacing:0.06em;color:#E8C96A;white-space:nowrap;">' + MSG.title + '</span>' +
+            '<span style="font-size:12px;font-weight:800;letter-spacing:0.06em;color:#FFE3A0;white-space:nowrap;">' + MSG.title + '</span>' +
           '</div>' +
           slotRow('smile', MSG.smile) + slotRow('gaze', EN ? 'Eyes' : MSG.gaze) + slotRow('tilt', MSG.tilt) + slotRow('voice', MSG.voice) +
           (hasPace() ? slotRow('pace', MSG.pace) : '') +
@@ -143,7 +143,7 @@
       return '<div id="wcfc-c-' + key + '" style="min-width:0;">' +
         '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:3px;margin-bottom:4px;white-space:nowrap;line-height:1.3;">' +
           '<span style="font-size:' + (EN ? 11 : 12) + 'px;color:rgba(255,255,255,0.82);">' + label + '</span>' +
-          '<span id="wcfc-v-' + key + '" style="font-size:12px;font-weight:800;color:#E8C96A;">–</span>' +
+          '<span id="wcfc-v-' + key + '" style="font-size:12px;font-weight:800;color:#FFE3A0;">–</span>' +
         '</div>' +
         '<div style="height:6px;border-radius:6px;background:rgba(255,255,255,0.16);overflow:hidden;">' +
           '<div id="wcfc-f-' + key + '" style="height:100%;width:0%;border-radius:6px;background:#5BD08A;transition:width .25s,background .25s;"></div>' +
@@ -153,12 +153,12 @@
     function buildBelow(narrow){ // narrow: 카드 안쪽 등 좁은 칸 → 막대 2×2
       box.style.cssText = 'display:none;pointer-events:none;box-sizing:border-box;flex-shrink:0;' +
         'width:' + (narrow ? '100%' : 'calc(100% - 28px)') + ';max-width:480px;margin:0 auto 10px;padding:9px 12px;text-align:left;' +
-        'background:#10162A;border:1px solid rgba(201,168,76,0.45);border-radius:12px;' +
+        'background:#086361;border:1px solid rgba(201,168,76,0.45);border-radius:12px;' +
         'font-family:"Noto Sans KR",sans-serif;';
       box.innerHTML =
         '<div style="display:flex;align-items:center;gap:6px;height:22px;margin-bottom:5px;white-space:nowrap;">' +
           '<span id="wcfc-dot" style="width:7px;height:7px;border-radius:50%;background:#E8524A;flex-shrink:0;"></span>' +
-          '<span style="font-size:' + (narrow ? '10px;letter-spacing:0' : '11px;letter-spacing:0.06em') + ';font-weight:800;color:#E8C96A;">' + MSG.title + '</span>' +
+          '<span style="font-size:' + (narrow ? '10px;letter-spacing:0' : '11px;letter-spacing:0.06em') + ';font-weight:800;color:#FFE3A0;">' + MSG.title + '</span>' +
           '<span id="wcfc-pill" style="visibility:hidden;margin-left:auto;font-size:' + (narrow ? '10px;padding:3px 7px' : '11px;padding:3px 9px') + ';font-weight:800;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;border-radius:12px;"></span>' +
         '</div>' +
         '<div style="display:grid;grid-template-columns:repeat(' + (narrow ? 2 : (hasPace() ? 5 : 4)) + ',minmax(0,1fr));gap:7px ' + (hasPace() ? 8 : 12) + 'px;">' +
@@ -196,14 +196,14 @@
       box = document.createElement('div');
       box.id = 'wc-face-coach';
       box.style.cssText = 'position:fixed;z-index:9000;display:none;pointer-events:none;' +
-        'background:rgba(16,22,42,0.88);backdrop-filter:blur(6px);border:1px solid rgba(201,168,76,0.45);' +
+        'background:rgba(8,97,99,0.88);backdrop-filter:blur(6px);border:1px solid rgba(201,168,76,0.45);' +
         'border-radius:14px;padding:' + (big ? '18px 20px' : '8px 12px') + ';' +
         'width:' + (big ? '280px' : '180px') + ';' +
         'font-family:"Noto Sans KR",sans-serif;box-shadow:0 8px 30px rgba(0,0,0,0.4);';
       box.innerHTML =
         '<div style="display:flex;align-items:center;gap:7px;margin-bottom:' + (big ? '14px' : '6px') + ';">' +
           '<span id="wcfc-dot" style="width:8px;height:8px;border-radius:50%;background:#E8524A;display:inline-block;"></span>' +
-          '<span style="font-size:' + (big ? '0.74rem' : '0.66rem') + ';font-weight:800;letter-spacing:0.12em;color:#E8C96A;">' + MSG.title + '</span>' +
+          '<span style="font-size:' + (big ? '0.74rem' : '0.66rem') + ';font-weight:800;letter-spacing:0.12em;color:#FFE3A0;">' + MSG.title + '</span>' +
         '</div>' +
         barRow('smile', MSG.smile, big) +
         barRow('gaze', MSG.gaze, big) +

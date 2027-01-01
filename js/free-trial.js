@@ -137,18 +137,18 @@ function showTrialToast(remaining) {
   if (existing) existing.remove();
   var toast = document.createElement('div');
   toast.id = 'wc-trial-toast';
-  toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1A2340;color:#fff;padding:12px 24px;border-radius:28px;font-size:0.84rem;font-family:inherit;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.2);display:flex;align-items:center;gap:8px;';
+  toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#0B7A78;color:#fff;padding:12px 24px;border-radius:28px;font-size:0.84rem;font-family:inherit;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.2);display:flex;align-items:center;gap:8px;--gold:#FFE3A0;--gold-light:#FFE9B5';
   if (remaining > 0) {
     if (_wcIsEn()) {
-      toast.innerHTML = '<span style="color:#C9A84C;font-weight:700;">Free Trial</span> ' + remaining + ' left';
+      toast.innerHTML = '<span style="color:var(--gold,#0A6E71);font-weight:700;">Free Trial</span> ' + remaining + ' left';
     } else {
-      toast.innerHTML = '<span style="color:#C9A84C;font-weight:700;">무료체험</span> ' + remaining + '회 남음';
+      toast.innerHTML = '<span style="color:var(--gold,#0A6E71);font-weight:700;">무료체험</span> ' + remaining + '회 남음';
     }
   } else {
     if (_wcIsEn()) {
-      toast.innerHTML = '<span style="color:#C9A84C;font-weight:700;">Free Trial</span> all used';
+      toast.innerHTML = '<span style="color:var(--gold,#0A6E71);font-weight:700;">Free Trial</span> all used';
     } else {
-      toast.innerHTML = '<span style="color:#C9A84C;font-weight:700;">무료체험</span> 모두 사용 완료';
+      toast.innerHTML = '<span style="color:var(--gold,#0A6E71);font-weight:700;">무료체험</span> 모두 사용 완료';
     }
   }
   document.body.appendChild(toast);
@@ -173,12 +173,12 @@ function showSubscribePopup() {
     cta: '구독 플랜 보기',
     close: '닫기'
   };
-  overlay.innerHTML = '<div style="background:#fff;border-radius:16px;padding:40px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);">' +
+  overlay.innerHTML = '<div style="background:#fff;border-radius:16px;padding:40px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);--gold:#0A6E71;--gold-light:#0E8A87">' +
     '<div style="font-size:2rem;margin-bottom:12px;">✨</div>' +
-    '<h2 style="font-family:\'DM Serif Display\',serif;font-size:1.4rem;color:#1A2340;margin-bottom:8px;">' + _msgs.title + '</h2>' +
+    '<h2 style="font-family:\'DM Serif Display\',serif;font-size:1.4rem;color:#0C2F30;margin-bottom:8px;">' + _msgs.title + '</h2>' +
     '<p style="font-size:0.88rem;color:#5A5048;line-height:1.7;margin-bottom:24px;">' + _msgs.desc + '</p>' +
     '<div style="display:flex;flex-direction:column;gap:10px;">' +
-      '<a href="' + _wcPage('plans.html') + '" style="display:block;padding:14px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border-radius:28px;font-size:0.92rem;font-weight:700;text-decoration:none;">' + _msgs.cta + '</a>' +
+      '<a href="' + _wcPage('plans.html') + '" style="display:block;padding:14px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border-radius:28px;font-size:0.92rem;font-weight:700;text-decoration:none;">' + _msgs.cta + '</a>' +
       '<button onclick="this.closest(\'#wc-subscribe-popup\').remove();" style="padding:10px;background:none;border:1px solid #e8e0d0;border-radius:28px;font-size:0.84rem;color:#5A5048;cursor:pointer;font-family:inherit;">' + _msgs.close + '</button>' +
     '</div>' +
   '</div>';
@@ -241,10 +241,10 @@ function renderTrialBadge(containerId) {
   var _en = _wcIsEn();
   // 영문 요금: 29달러는 이번 달 이용 시간, 99달러는 무제한
   if (_en && (localStorage.getItem('wc_paid') === 'true' || isSubscribed())) {
-    el.innerHTML = '<span style="font-weight:600;color:#0A6E71;">Subscribed ✓</span>';
+    el.innerHTML = '<span style="font-weight:600;color:inherit;">Subscribed ✓</span>';
     if (window.wcUseTime) window.wcUseTime(false).then(function(d){
       if (!d || (d.plan !== 'basic' && d.plan !== 'elite')) return;
-      el.innerHTML = '<span style="font-weight:600;color:#0A6E71;">' + (d.cap ? 'Monthly ✓ ' + (Math.round(d.used / 6) / 10) + ' of ' + d.cap / 60 + ' hours used this month' : d.plan === 'elite' ? 'Unlimited ✓' : 'Subscribed ✓') + '</span>';
+      el.innerHTML = '<span style="font-weight:600;color:inherit;">' + (d.cap ? 'Monthly ✓ ' + (Math.round(d.used / 6) / 10) + ' of ' + d.cap / 60 + ' hours used this month' : d.plan === 'elite' ? 'Unlimited ✓' : 'Subscribed ✓') + '</span>';
     }).catch(function(){});
     return;
   }
@@ -255,14 +255,14 @@ function renderTrialBadge(containerId) {
       var cap = PLAN_USAGE_CAP[_usageCache.plan] || 500;
       var rem = Math.max(0, cap - _usageCache.value);
       if (_en) {
-        el.innerHTML = '<span style="color:#C9A84C;font-weight:600;font-size:0.82rem;">Subscribed ('+planName+') ✓ <span style="color:#5A5048;font-weight:400;">· <b style="color:#C9A84C;">'+rem+'</b> / '+cap+' uses left this month</span></span>';
+        el.innerHTML = '<span style="color:var(--gold,#0A6E71);font-weight:600;font-size:0.82rem;">Subscribed ('+planName+') ✓ <span style="color:#5A5048;font-weight:400;">· <b style="color:var(--gold,#0A6E71);">'+rem+'</b> / '+cap+' uses left this month</span></span>';
       } else {
-        el.innerHTML = '<span style="color:#C9A84C;font-weight:600;font-size:0.82rem;">구독 중 ('+planName+') ✓ <span style="color:#5A5048;font-weight:400;">· 이번 달 <b style="color:#C9A84C;">'+rem+'</b> / '+cap+' 회 남음</span></span>';
+        el.innerHTML = '<span style="color:var(--gold,#0A6E71);font-weight:600;font-size:0.82rem;">구독 중 ('+planName+') ✓ <span style="color:#5A5048;font-weight:400;">· 이번 달 <b style="color:var(--gold,#0A6E71);">'+rem+'</b> / '+cap+' 회 남음</span></span>';
       }
     } else {
       el.innerHTML = _en
-        ? '<span style="color:#C9A84C;font-weight:600;font-size:0.82rem;">Subscribed ✓</span>'
-        : '<span style="color:#C9A84C;font-weight:600;font-size:0.82rem;">구독 중 ✓</span>';
+        ? '<span style="color:var(--gold,#0A6E71);font-weight:600;font-size:0.82rem;">Subscribed ✓</span>'
+        : '<span style="color:var(--gold,#0A6E71);font-weight:600;font-size:0.82rem;">구독 중 ✓</span>';
     }
     // 2차 서버에서 실 사용량 fetch 후 갱신
     getMonthlyUsage().then(function(u){
@@ -271,9 +271,9 @@ function renderTrialBadge(containerId) {
       var rem2 = Math.max(0, cap2 - u.value);
       var label = PLAN_LABEL[u.plan] || u.plan;
       if (_en) {
-        el.innerHTML = '<span style="color:#C9A84C;font-weight:600;font-size:0.82rem;">Subscribed ('+label+') ✓ <span style="color:#5A5048;font-weight:400;">· <b style="color:#C9A84C;">'+rem2+'</b> / '+cap2+' uses left this month</span></span>';
+        el.innerHTML = '<span style="color:var(--gold,#0A6E71);font-weight:600;font-size:0.82rem;">Subscribed ('+label+') ✓ <span style="color:#5A5048;font-weight:400;">· <b style="color:var(--gold,#0A6E71);">'+rem2+'</b> / '+cap2+' uses left this month</span></span>';
       } else {
-        el.innerHTML = '<span style="color:#C9A84C;font-weight:600;font-size:0.82rem;">구독 중 ('+label+') ✓ <span style="color:#5A5048;font-weight:400;">· 이번 달 <b style="color:#C9A84C;">'+rem2+'</b> / '+cap2+' 회 남음</span></span>';
+        el.innerHTML = '<span style="color:var(--gold,#0A6E71);font-weight:600;font-size:0.82rem;">구독 중 ('+label+') ✓ <span style="color:#5A5048;font-weight:400;">· 이번 달 <b style="color:var(--gold,#0A6E71);">'+rem2+'</b> / '+cap2+' 회 남음</span></span>';
       }
     });
     return;
@@ -285,8 +285,8 @@ function renderTrialBadge(containerId) {
       : '<span style="font-size:0.82rem;color:#C62828;font-weight:700;">무료체험 종료 · 요금제를 선택해주세요</span>';
   } else {
     el.innerHTML = _en
-      ? '<span style="font-size:0.82rem;color:#5A5048;">Free Trial <b style="color:#C9A84C;">' + left + '</b> left</span>'
-      : '<span style="font-size:0.82rem;color:#5A5048;">무료체험 <b style="color:#C9A84C;">' + left + '회</b> 남음</span>';
+      ? '<span style="font-size:0.82rem;color:#5A5048;">Free Trial <b style="color:var(--gold,#0A6E71);">' + left + '</b> left</span>'
+      : '<span style="font-size:0.82rem;color:#5A5048;">무료체험 <b style="color:var(--gold,#0A6E71);">' + left + '회</b> 남음</span>';
   }
 }
 
@@ -474,7 +474,7 @@ function renderTrialBadge(containerId) {
     if (document.getElementById('wc-locked-gate')) return;
     var g = document.createElement('div');
     g.id = 'wc-locked-gate';
-    g.style.cssText = 'position:fixed;inset:0;background:rgba(10,15,30,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:auto;';
+    g.style.cssText = 'position:fixed;inset:0;background:rgba(11,122,120,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:auto;--gold:#FFE3A0;--gold-light:#FFE9B5';
     var _lg = _wcIsEn() ? {
       title: 'Subscriber-Only Content',
       desc: 'You have used all 10 free trials.<br>Subscribe to a plan to unlock instantly.',
@@ -486,12 +486,12 @@ function renderTrialBadge(containerId) {
       cta: '요금제 보러가기 →',
       home: '홈으로 돌아가기'
     };
-    g.innerHTML = '<div style="background:#fff;border-radius:20px;padding:44px 36px;max-width:420px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.5);pointer-events:auto;filter:none;">' +
+    g.innerHTML = '<div style="background:#fff;border-radius:20px;padding:44px 36px;max-width:420px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.5);pointer-events:auto;filter:none;--gold:#0A6E71;--gold-light:#0E8A87">' +
       '<div style="font-size:2.4rem;margin-bottom:14px;">🔒</div>' +
-      '<h2 style="font-family:\'DM Serif Display\',serif;font-size:1.5rem;color:#1A2340;margin-bottom:10px;">' + _lg.title + '</h2>' +
+      '<h2 style="font-family:\'DM Serif Display\',serif;font-size:1.5rem;color:#0C2F30;margin-bottom:10px;">' + _lg.title + '</h2>' +
       '<p style="font-size:0.9rem;color:#5A5048;line-height:1.75;margin-bottom:26px;">' + _lg.desc + '</p>' +
       '<div style="display:flex;flex-direction:column;gap:10px;">' +
-        '<a href="' + _wcPage('plans.html') + '" style="display:block;padding:15px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border-radius:28px;font-size:0.94rem;font-weight:700;text-decoration:none;pointer-events:auto;">' + _lg.cta + '</a>' +
+        '<a href="' + _wcPage('plans.html') + '" style="display:block;padding:15px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border-radius:28px;font-size:0.94rem;font-weight:700;text-decoration:none;pointer-events:auto;">' + _lg.cta + '</a>' +
         '<a href="' + _wcPage('index.html') + '" style="display:block;padding:10px;color:#5A5048;font-size:0.82rem;text-decoration:underline;pointer-events:auto;">' + _lg.home + '</a>' +
       '</div>' +
     '</div>';
@@ -518,13 +518,13 @@ function renderTrialBadge(containerId) {
     };
     var g = document.createElement('div');
     g.id = 'wc-tier-gate';
-    g.style.cssText = 'position:fixed;inset:0;background:rgba(10,15,30,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:auto;';
-    g.innerHTML = '<div style="background:#fff;border-radius:20px;padding:44px 36px;max-width:440px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.5);pointer-events:auto;filter:none;">' +
+    g.style.cssText = 'position:fixed;inset:0;background:rgba(11,122,120,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:auto;--gold:#FFE3A0;--gold-light:#FFE9B5';
+    g.innerHTML = '<div style="background:#fff;border-radius:20px;padding:44px 36px;max-width:440px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.5);pointer-events:auto;filter:none;--gold:#0A6E71;--gold-light:#0E8A87">' +
       '<div style="font-size:2.4rem;margin-bottom:14px;">⭐</div>' +
-      '<h2 style="font-family:\'DM Serif Display\',serif;font-size:1.5rem;color:#1A2340;margin-bottom:10px;">' + _tg.title + '</h2>' +
+      '<h2 style="font-family:\'DM Serif Display\',serif;font-size:1.5rem;color:#0C2F30;margin-bottom:10px;">' + _tg.title + '</h2>' +
       '<p style="font-size:0.9rem;color:#5A5048;line-height:1.75;margin-bottom:26px;">' + _tg.desc + '</p>' +
       '<div style="display:flex;flex-direction:column;gap:10px;">' +
-        '<a href="' + _wcPage('plans.html') + '" style="display:block;padding:15px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border-radius:28px;font-size:0.94rem;font-weight:700;text-decoration:none;pointer-events:auto;">' + _tg.cta + '</a>' +
+        '<a href="' + _wcPage('plans.html') + '" style="display:block;padding:15px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border-radius:28px;font-size:0.94rem;font-weight:700;text-decoration:none;pointer-events:auto;">' + _tg.cta + '</a>' +
         '<a href="' + _wcPage('index.html') + '" style="display:block;padding:10px;color:#5A5048;font-size:0.82rem;text-decoration:underline;pointer-events:auto;">' + _tg.home + '</a>' +
       '</div>' +
     '</div>';
@@ -685,7 +685,7 @@ function renderTrialBadge(containerId) {
     if (!d || !d.cap || d.used < d.cap || (typeof isAdmin === 'function' && isAdmin())) return;
     var n = new Date(), next = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }), g = document.createElement('div');
     g.id = 'wc-time-gate'; g.style.cssText = 'position:fixed;inset:0;background:rgba(8,50,52,.55);z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:auto;padding:16px';
-    g.innerHTML = '<div style="background:#fff;color:#0C2F30;border-radius:24px;padding:36px 28px;max-width:420px;width:100%;text-align:center;font-size:1.05rem;line-height:1.6"><h2 style="font-size:1.5rem;line-height:1.3;margin:0 0 12px;color:#0C2F30">You have used your ' + d.cap / 60 + ' hours this month</h2><p style="margin:0 0 22px;color:#0C2F30">Move to Unlimited to keep practising now, or come back on ' + next + '.</p><a href="plans-en.html" style="display:block;padding:15px;background:#1FBBB8;color:#0C2F30;border-radius:16px;font-weight:700;text-decoration:none">See Unlimited</a><a href="/practice-foreign-en" style="display:block;padding:14px 0 0;color:#0A6E71;text-decoration:underline">Back to home</a></div>';
+    g.innerHTML = '<div style="background:#fff;color:#0C2F30;border-radius:24px;padding:36px 28px;max-width:420px;width:100%;text-align:center;font-size:1.05rem;line-height:1.6;--gold:#0A6E71;--gold-light:#0E8A87"><h2 style="font-size:1.5rem;line-height:1.3;margin:0 0 12px;color:#0C2F30">You have used your ' + d.cap / 60 + ' hours this month</h2><p style="margin:0 0 22px;color:#0C2F30">Move to Unlimited to keep practising now, or come back on ' + next + '.</p><a href="plans-en.html" style="display:block;padding:15px;background:#1FBBB8;color:#0C2F30;border-radius:16px;font-weight:700;text-decoration:none">See Unlimited</a><a href="/practice-foreign-en" style="display:block;padding:14px 0 0;color:#0A6E71;text-decoration:underline">Back to home</a></div>';
     document.body.style.pointerEvents = 'none'; document.body.appendChild(g);
   }).catch(function(){});
 })();

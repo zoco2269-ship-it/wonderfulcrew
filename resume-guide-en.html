@@ -19,25 +19,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 html,body{overflow-x:hidden;max-width:100vw;-webkit-text-size-adjust:100%;text-size-adjust:100%;}@media(max-width:768px){html{font-size:17px!important;}html.is-chrome{font-size:20.5px!important;}}img,video,iframe{max-width:100%;height:auto;}
-:root{--gold:#C9A84C;--gold-light:#E8C96A;--gold-pale:#F5E9C8;--cream:#FAF7F0;--navy:#1A2340;--text-dark:#1A1A1A;--text-mid:#4A4438;--text-muted:#5A5048;}
+:root{--gold:#0A6E71;--gold-light:#0E8A87;--gold-pale:#F5E9C8;--cream:#FAF7F0;--navy:#0C2F30;--text-dark:#1A1A1A;--text-mid:#4A4438;--text-muted:#5A5048;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--text-dark);}
+body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--text-dark);--gold:#0A6E71;--gold-light:#0E8A87}
 a{color:inherit;text-decoration:none;}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;background:rgba(250,247,240,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;background:rgba(250,247,240,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(31,187,184,0.2);}
 .nav-logo{font-family:"DM Serif Display",serif;font-size:1.5rem;font-weight:400;color:var(--navy);}
 .nav-logo span{color:var(--gold);}
 .nav-links{display:flex;gap:28px;align-items:center;}
 .nav-links>a{line-height:72px;}.nav-links a{font-size:0.82rem;color:var(--text-mid);}
 .nav-links a:hover{color:var(--gold);}
-.nav-cta{padding:10px 24px;border-radius:24px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;font-size:0.82rem;font-weight:600;}
-.hero{background:var(--navy);color:#fff;padding:140px 5% 80px;text-align:center;}
+.nav-cta{padding:10px 24px;border-radius:24px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;font-size:0.82rem;font-weight:600;}
+.hero{background:#0B7A78;color:#fff;padding:140px 5% 80px;text-align:center;--gold:#FFE3A0;--gold-light:#FFE9B5}
 .hero .label{font-family:'DM Serif Display',serif;font-size:0.8rem;letter-spacing:0.3em;color:var(--gold-light);text-transform:uppercase;margin-bottom:14px;}
 .hero h1{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:300;margin-bottom:12px;line-height:1.25;}
 .hero h1 em{font-style:normal;color:var(--gold-light);font-weight:600;}
-.hero p{color:rgba(255,255,255,0.7);font-size:0.95rem;max-width:600px;margin:0 auto;line-height:1.8;}
+.hero p{color:rgba(255,255,255,.92);font-size:0.95rem;max-width:600px;margin:0 auto;line-height:1.8;}
 .tab-bar{max-width:1000px;margin:0 auto;padding:40px 5% 0;display:flex;gap:6px;flex-wrap:wrap;}
-.tab-btn{flex:1;min-width:120px;padding:12px 8px;text-align:center;font-family:'DM Serif Display',serif;font-size:0.88rem;color:var(--text-muted);background:#fff;border:1px solid var(--gold-pale);cursor:pointer;border-radius:20px;}
-.tab-btn.active{background:var(--navy);color:var(--gold-light);border-color:var(--navy);}
+.tab-btn{flex:1;min-width:120px;padding:12px 8px;text-align:center;font-family:'DM Serif Display',serif;font-size:0.88rem;color:var(--text-muted);background:#fff;border:1px solid var(--gold-pale);cursor:pointer;border-radius:20px;--gold:#0A6E71;--gold-light:#0E8A87}
+.tab-btn.active{background:#0B7A78;color:var(--gold-light);border-color:var(--navy);--gold:#FFE3A0;--gold-light:#FFE9B5}
 .tab-content{display:none;}
 .tab-content.active{display:block;}
 section{padding:50px 5% 80px;}
@@ -45,20 +45,20 @@ section{padding:50px 5% 80px;}
 .sec-label{font-family:'DM Serif Display',serif;font-size:0.72rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;font-weight:700;}
 .sec-title{font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:400;color:var(--navy);margin-bottom:10px;}
 .sec-title em{font-style:normal;color:var(--gold);}
-.gold-line{width:36px;height:1.5px;background:var(--gold);margin:16px 0 40px;}
-.card{background:#fff;border:1px solid var(--gold-pale);border-left:4px solid var(--gold);padding:32px;margin-bottom:28px;}
+.gold-line{width:36px;height:1.5px;background:#1FBBB8;margin:16px 0 40px;}
+.card{background:#fff;border:1px solid var(--gold-pale);border-left:4px solid var(--gold);padding:32px;margin-bottom:28px;--gold:#0A6E71;--gold-light:#0E8A87}
 .card h3{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--navy);margin-bottom:14px;}
 .card p,.card li{font-family:'Noto Sans KR',sans-serif;font-size:0.9rem;color:var(--text-mid);line-height:1.85;}
 .card ul,.card ol{padding-left:20px;margin:10px 0;}
 .card li{margin-bottom:6px;}
 .card li strong{color:var(--navy);}
-.tip{margin:16px 0;padding:16px 18px;background:rgba(201,168,76,0.06);border-left:3px solid var(--gold);font-size:0.86rem;color:var(--text-mid);line-height:1.75;}
+.tip{margin:16px 0;padding:16px 18px;background:rgba(31,187,184,0.06);border-left:3px solid var(--gold);font-size:0.86rem;color:var(--text-mid);line-height:1.75;}
 .tip b{color:var(--navy);}
-.sample-box{margin:24px 0;padding:24px;background:var(--cream);border:1px solid var(--gold-pale);border-radius:8px;}
+.sample-box{margin:24px 0;padding:24px;background:var(--cream);border:1px solid var(--gold-pale);border-radius:8px;--gold:#0A6E71;--gold-light:#0E8A87}
 .sample-box h4{font-size:0.88rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;font-family:'DM Serif Display',serif;}
 .sample-box .content{font-family:'Noto Sans KR',sans-serif;font-size:0.88rem;color:var(--text-dark);line-height:1.9;white-space:pre-wrap;}
-.sample-label{display:inline-block;padding:4px 12px;background:var(--gold);color:#fff;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;border-radius:12px;margin-bottom:12px;}
-footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-align:center;font-size:0.82rem;}
+.sample-label{display:inline-block;padding:4px 12px;background:#1FBBB8;color:#0C2F30;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;border-radius:12px;margin-bottom:12px;}
+footer{padding:50px 5%;background:#0B7A78;color:rgba(255,255,255,.92);text-align:center;font-size:0.82rem;--gold:#FFE3A0;--gold-light:#FFE9B5}
 @media(max-width:900px){.nav-cta{font-size:0.78rem!important;padding:6px 12px!important;}.nav-links{display:none;}}
 @media(max-width:768px){
   .hero{padding:140px 5% 50px!important;}
@@ -80,9 +80,9 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 }
 /* WC-EN-NAV-FIX-V4 */@media(max-width:768px){html,body{overflow-x:hidden!important;max-width:100vw!important;width:100%!important;}nav{flex-wrap:wrap!important;height:auto!important;min-height:auto!important;padding:6px 10px!important;gap:4px!important;width:100vw!important;max-width:100vw!important;box-sizing:border-box!important;align-items:center!important;justify-content:space-between!important;}.nav-logo{font-size:1.15rem!important;flex-shrink:0!important;letter-spacing:0!important;white-space:nowrap!important;}.nav-links{display:none!important;}nav>div:last-child{flex-basis:100%!important;width:100%!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:center!important;gap:6px!important;margin:4px 0 0 0!important;padding:0!important;}nav>div:last-child>a{font-size:0.72rem!important;padding:5px 10px!important;letter-spacing:0!important;white-space:nowrap!important;flex-shrink:0!important;border-radius:14px!important;}nav>div:last-child>a.nav-cta{font-size:0.74rem!important;padding:6px 14px!important;}nav>div:last-child>a:last-child{font-size:0.66rem!important;padding:4px 8px!important;border-radius:12px!important;}}@media(max-width:380px){.nav-logo{font-size:1rem!important;}nav>div:last-child>a{font-size:0.66rem!important;padding:5px 8px!important;}nav>div:last-child>a.nav-cta{font-size:0.68rem!important;padding:5px 11px!important;}nav>div:last-child>a:last-child{font-size:0.6rem!important;padding:3px 7px!important;}}nav>div:last-child{flex-shrink:0!important;gap:6px!important;margin-left:auto!important;}nav>div:last-child>a{font-size:0.72rem!important;padding:5px 10px!important;letter-spacing:0!important;white-space:nowrap!important;}nav>div:last-child>a.nav-cta,nav>div:last-child>a[href*="login"],nav>div:last-child>a[href*="my-progress"],nav>div:last-child>a.wc-my-btn{font-size:0.72rem!important;padding:5px 10px!important;}nav>div:last-child>a[href="index.html"]:not(.nav-logo),nav>div:last-child>a[href="resume-guide.html"],nav>div:last-child>a[href$=".html"]:not([href*="leveltest"]):not([href*="login"]):not([href*="my-progress"]){font-size:0.62rem!important;padding:3px 7px!important;}.nav-logo{font-size:1.1rem!important;flex-shrink:0!important;}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-client.js?v=8"></script>
+<script src="js/supabase-client.js?v=9"></script>
 <script src="js/auth-gate.js?v=9"></script>
-<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1A2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"></head>
+<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1FBBB8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"></head>
 <body>
 
 <nav>
@@ -107,7 +107,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 </div>
 
 <div style="max-width:1000px;margin:0 auto;padding:24px 5% 0;">
-  <div style="border:2px solid #C9A84C;padding:18px 22px;background:rgba(232,201,106,0.06);font-size:0.88rem;color:var(--text-mid);line-height:1.7;">WonderfulCrew AI is a professional coaching engine trained on the firsthand experience of an Emirates First Class veteran and an Advisory Board of 22 active cabin crew members worldwide. The cover letters and CVs created here are fully optimized for cabin crew and high-end service interviews.</div>
+  <div style="border:2px solid var(--gold,#0A6E71);padding:18px 22px;background:rgba(31,187,184,0.06);font-size:0.88rem;color:var(--text-mid);line-height:1.7;">WonderfulCrew AI is a professional coaching engine trained on the firsthand experience of an Emirates First Class veteran and an Advisory Board of 22 active cabin crew members worldwide. The cover letters and CVs created here are fully optimized for cabin crew and high-end service interviews.</div>
 </div>
 <div class="tab-bar" style="flex-wrap:wrap;">
   <button class="tab-btn active" onclick="showTab('photo')">ID Photo</button>
@@ -142,14 +142,14 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
     <p style="text-align:center;font-size:1rem;color:var(--gold);font-weight:600;margin-bottom:20px;line-height:1.6;">The foundation of cabin crew is the smile!<br>Leave a strong first impression with a bright, open expression.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:500px;margin:0 auto;">
       <div style="text-align:center;">
-        <div style="width:200px;height:267px;margin:0 auto;border:3px solid var(--gold);border-radius:4px;overflow:hidden;background:var(--cream);display:flex;align-items:center;justify-content:center;">
+        <div style="width:200px;height:267px;margin:0 auto;border:3px solid var(--gold);border-radius:4px;overflow:hidden;background:var(--cream);display:flex;align-items:center;justify-content:center;--gold:#0A6E71;--gold-light:#0E8A87">
           <img src="images/photo-good.png" alt="Good example" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=color:var(--text-muted);font-size:0.82rem;padding:20px;>Good example<br>(image coming)</div>';">
         </div>
         <div style="margin-top:10px;font-size:0.84rem;color:#2E7D32;font-weight:600;">✅ Good Example</div>
         <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.5;margin-top:4px;">Open smile showing upper teeth<br>Tidy hair, clean attire</div>
       </div>
       <div style="text-align:center;">
-        <div style="width:200px;height:267px;margin:0 auto;border:3px solid #ccc;border-radius:4px;overflow:hidden;background:var(--cream);display:flex;align-items:center;justify-content:center;">
+        <div style="width:200px;height:267px;margin:0 auto;border:3px solid #ccc;border-radius:4px;overflow:hidden;background:var(--cream);display:flex;align-items:center;justify-content:center;--gold:#0A6E71;--gold-light:#0E8A87">
           <img src="images/photo-bad.png" alt="Bad example" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=color:var(--text-muted);font-size:0.82rem;padding:20px;>Bad example<br>(image coming)</div>';">
         </div>
         <div style="margin-top:10px;font-size:0.84rem;color:#C62828;font-weight:600;">❌ Bad Example</div>
@@ -161,7 +161,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
   <div class="card">
     <h3>International Airline Photo Tips</h3>
     <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
-      <div style="width:200px;height:267px;border:3px solid var(--gold);border-radius:4px;overflow:hidden;flex-shrink:0;background:var(--cream);display:flex;align-items:center;justify-content:center;">
+      <div style="width:200px;height:267px;border:3px solid var(--gold);border-radius:4px;overflow:hidden;flex-shrink:0;background:var(--cream);display:flex;align-items:center;justify-content:center;--gold:#0A6E71;--gold-light:#0E8A87">
         <img src="images/photo-good-global.png" alt="International airline example" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=color:var(--text-muted);font-size:0.82rem;padding:20px;text-align:center;>Image<br>coming</div>';">
       </div>
       <div style="flex:1;min-width:200px;">
@@ -295,9 +295,9 @@ Travel: Visited 12 countries across Asia and Europe</div>
     <input type="text" id="aw-keyword" placeholder="e.g. service passion, overseas experience, teamwork" style="width:100%;padding:10px;border:1px solid var(--gold-pale);border-radius:8px;font-family:inherit;font-size:0.88rem;margin-bottom:12px;">
     <label style="display:block;font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:4px;">Your Experience (brief)</label>
     <textarea id="aw-exp" placeholder="Hotel front desk 3 years, cafe barista 2 years, TOEIC 900, fluent English, etc." style="width:100%;min-height:80px;padding:10px;border:1px solid var(--gold-pale);border-radius:8px;font-family:inherit;font-size:0.88rem;margin-bottom:12px;resize:vertical;"></textarea>
-    <button onclick="aiWrite()" style="padding:12px 28px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border:none;border-radius:24px;font-family:inherit;font-size:0.88rem;font-weight:600;cursor:pointer;">Generate Cover Letter Draft with WonderfulCrew AI</button>
+    <button onclick="aiWrite()" style="padding:12px 28px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border:none;border-radius:24px;font-family:inherit;font-size:0.88rem;font-weight:600;cursor:pointer;">Generate Cover Letter Draft with WonderfulCrew AI</button>
     <span style="font-size:0.78rem;color:var(--text-muted);margin-left:10px;">2 tokens (free during beta)</span>
-    <div id="aw-result" style="display:none;margin-top:18px;padding:20px;background:var(--cream);border-left:4px solid var(--gold);font-size:0.9rem;line-height:1.9;color:var(--text-dark);white-space:pre-wrap;"></div>
+    <div id="aw-result" style="display:none;margin-top:18px;padding:20px;background:var(--cream);border-left:4px solid var(--gold);font-size:0.9rem;line-height:1.9;color:var(--text-dark);white-space:pre-wrap;--gold:#0A6E71;--gold-light:#0E8A87"></div>
     <div id="aw-note" style="display:none;margin-top:10px;font-size:0.78rem;color:var(--text-muted);">This cover letter was written by WonderfulCrew AI to align with the airline's interview standards.</div>
   </div>
 </div>
@@ -314,9 +314,9 @@ Travel: Visited 12 countries across Asia and Europe</div>
     <input type="text" id="ac-name" placeholder="Jane Kim" style="width:100%;padding:10px;border:1px solid var(--gold-pale);border-radius:8px;font-family:inherit;font-size:0.88rem;margin-bottom:12px;">
     <label style="display:block;font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:4px;">Experience (brief)</label>
     <textarea id="ac-exp" placeholder="Hotel front desk 3 years, Cafe barista 2 years, TOEIC 900, Korean (Native), English (Fluent)" style="width:100%;min-height:80px;padding:10px;border:1px solid var(--gold-pale);border-radius:8px;font-family:inherit;font-size:0.88rem;margin-bottom:12px;resize:vertical;"></textarea>
-    <button onclick="aiCV()" style="padding:12px 28px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border:none;border-radius:24px;font-family:inherit;font-size:0.88rem;font-weight:600;cursor:pointer;">Generate CV Draft with WonderfulCrew AI</button>
+    <button onclick="aiCV()" style="padding:12px 28px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border:none;border-radius:24px;font-family:inherit;font-size:0.88rem;font-weight:600;cursor:pointer;">Generate CV Draft with WonderfulCrew AI</button>
     <span style="font-size:0.78rem;color:var(--text-muted);margin-left:10px;">2 tokens (free during beta)</span>
-    <div id="ac-result" style="display:none;margin-top:18px;padding:20px;background:var(--cream);border-left:4px solid var(--gold);font-size:0.88rem;line-height:1.8;color:var(--text-dark);white-space:pre-wrap;"></div>
+    <div id="ac-result" style="display:none;margin-top:18px;padding:20px;background:var(--cream);border-left:4px solid var(--gold);font-size:0.88rem;line-height:1.8;color:var(--text-dark);white-space:pre-wrap;--gold:#0A6E71;--gold-light:#0E8A87"></div>
     <div id="ac-note" style="display:none;margin-top:10px;font-size:0.78rem;color:var(--text-muted);">This CV was written by WonderfulCrew AI for the airline's hiring standards.</div>
   </div>
 </div>
@@ -329,9 +329,9 @@ Travel: Visited 12 countries across Asia and Europe</div>
   <div class="card">
     <label style="display:block;font-size:0.82rem;color:var(--text-muted);font-weight:600;margin-bottom:4px;">Paste your CV or cover letter</label>
     <textarea id="ae-text" placeholder="Paste the full text of your CV or cover letter here." style="width:100%;min-height:160px;padding:12px;border:1px solid var(--gold-pale);border-radius:8px;font-family:inherit;font-size:0.88rem;margin-bottom:12px;resize:vertical;"></textarea>
-    <button onclick="aiEdit()" style="padding:12px 28px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border:none;border-radius:24px;font-family:inherit;font-size:0.88rem;font-weight:600;cursor:pointer;">Get WonderfulCrew AI Edit</button>
+    <button onclick="aiEdit()" style="padding:12px 28px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border:none;border-radius:24px;font-family:inherit;font-size:0.88rem;font-weight:600;cursor:pointer;">Get WonderfulCrew AI Edit</button>
     <span style="font-size:0.78rem;color:var(--text-muted);margin-left:10px;">1 token (free during beta)</span>
-    <div id="ae-result" style="display:none;margin-top:18px;padding:20px;background:var(--cream);border-left:4px solid var(--gold);font-size:0.9rem;line-height:1.9;color:var(--text-dark);white-space:pre-wrap;"></div>
+    <div id="ae-result" style="display:none;margin-top:18px;padding:20px;background:var(--cream);border-left:4px solid var(--gold);font-size:0.9rem;line-height:1.9;color:var(--text-dark);white-space:pre-wrap;--gold:#0A6E71;--gold-light:#0E8A87"></div>
     <div id="ae-note" style="display:none;margin-top:10px;font-size:0.78rem;color:var(--text-muted);">Edited from the perspective of a senior cabin crew interviewer.</div>
   </div>
 </div>
@@ -339,7 +339,7 @@ Travel: Visited 12 countries across Asia and Europe</div>
 </div>
 </section>
 
-<footer>© 2026 WonderfulCrew. Premium Cabin Crew Coaching.<br><span style="font-size:0.72rem;color:rgba(255,255,255,0.35);">Business Registration No. 441-87-03214 &middot; Mail-Order License: 2024-Seoul-Mapo-3057</span></footer>
+<footer>© 2026 WonderfulCrew. Premium Cabin Crew Coaching.<br><span style="font-size:0.72rem;color:rgba(255,255,255,.92);">Business Registration No. 441-87-03214 &middot; Mail-Order License: 2024-Seoul-Mapo-3057</span></footer>
 
 <script>
 function showTab(tab){

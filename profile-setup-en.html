@@ -8,12 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 html,body{overflow-x:hidden;max-width:100vw;}
-:root{--gold:#C9A84C;--gold-light:#E8C96A;--gold-pale:#F5E9C8;--cream:#FAF7F0;--cream-dark:#F0EAD8;--navy:#1A2340;--navy-light:#2A3455;--text-dark:#1A1A1A;--text-mid:#3A3430;--text-muted:#5A5048;}
+:root{--gold:#0A6E71;--gold-light:#0E8A87;--gold-pale:#F5E9C8;--cream:#FAF7F0;--cream-dark:#F0EAD8;--navy:#0C2F30;--navy-light:#0A6E71;--text-dark:#1A1A1A;--text-mid:#3A3430;--text-muted:#5A5048;}
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{font-family:"Noto Sans KR",sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}
+body{font-family:"Noto Sans KR",sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;--gold:#0A6E71;--gold-light:#0E8A87}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:0 5%;height:68px;background:rgba(250,247,240,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:0 5%;height:68px;background:rgba(250,247,240,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(31,187,184,0.2);}
 .nav-logo{font-family:'DM Serif Display',serif;font-size:1.5rem;font-weight:400;color:var(--navy);text-decoration:none;}
 .nav-logo span{color:var(--gold);}
 #app{padding-top:68px;animation:fadeUp 0.4s ease;}
@@ -21,28 +21,28 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:ce
 .step-title{font-family:"Noto Serif KR",serif;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:400;color:var(--navy);line-height:1.35;margin-bottom:10px;}
 .step-title em{font-style:normal;color:var(--gold);}
 .step-sub{font-size:0.9rem;color:var(--text-muted);line-height:1.75;font-weight:400;margin-bottom:36px;}
-.gold-bar{width:36px;height:2px;background:var(--gold);margin-bottom:36px;}
+.gold-bar{width:36px;height:2px;background:#1FBBB8;margin-bottom:36px;}
 .trial-msg{background:#DDF3EF;color:#123B3A;padding:16px 20px;border-radius:12px;margin-bottom:24px;text-align:center;font-size:0.88rem;line-height:1.6;}
 .trial-msg b{color:#0B6F6C;font-weight:700;}
 .field{margin-bottom:18px;}
 .field-label{display:block;font-size:0.8rem;font-weight:700;color:var(--text-mid);margin-bottom:7px;}
 .field-label em{color:var(--gold);font-style:normal;}
-.field-input{width:100%;background:#fff;border:1.5px solid rgba(201,168,76,0.3);padding:11px 15px;color:var(--text-dark);font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;}
+.field-input{width:100%;background:#fff;border:1.5px solid rgba(31,187,184,0.3);padding:11px 15px;color:var(--text-dark);font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;--gold:#0A6E71;--gold-light:#0E8A87}
 .field-input:focus{border-color:var(--gold);}
 .radio-group{display:flex;flex-direction:column;gap:8px;}
-.radio-opt{display:flex;align-items:center;gap:12px;padding:11px 16px;background:#fff;border:1.5px solid rgba(201,168,76,0.25);cursor:pointer;transition:all 0.2s;}
-.radio-opt:hover{border-color:rgba(201,168,76,0.5);}
-.radio-opt.sel{border-color:var(--gold);background:rgba(201,168,76,0.05);}
+.radio-opt{display:flex;align-items:center;gap:12px;padding:11px 16px;background:#fff;border:1.5px solid rgba(31,187,184,0.25);cursor:pointer;transition:all 0.2s;--gold:#0A6E71;--gold-light:#0E8A87}
+.radio-opt:hover{border-color:rgba(31,187,184,0.5);}
+.radio-opt.sel{border-color:var(--gold);background:rgba(31,187,184,0.05);}
 .radio-opt input{accent-color:var(--gold);width:15px;height:15px;flex-shrink:0;}
 .radio-text{font-size:0.87rem;color:var(--text-mid);}
 .radio-opt.sel .radio-text{color:var(--navy);font-weight:600;}
-.btn-gold{width:100%;padding:14px;background:var(--gold);color:#fff;font-size:0.9rem;font-weight:700;letter-spacing:0.08em;border:none;cursor:pointer;font-family:inherit;transition:all 0.2s;margin-top:4px;}
-.btn-gold:hover:not(:disabled){background:var(--gold-light);}
-.btn-gold:disabled{background:#D9D2C0;color:rgba(255,255,255,0.85);cursor:not-allowed;opacity:0.7;}
+.btn-gold{width:100%;padding:14px;background:#1FBBB8;color:#0C2F30;font-size:0.9rem;font-weight:700;letter-spacing:0.08em;border:none;cursor:pointer;font-family:inherit;transition:all 0.2s;margin-top:4px;}
+.btn-gold:hover:not(:disabled){background:#4FD0CD;}
+.btn-gold:disabled{background:#D9D2C0;color:rgba(255,255,255,.92);cursor:not-allowed;opacity:0.7;}
 .notice{font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:14px;line-height:1.6;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-client.js?v=8"></script>
+<script src="js/supabase-client.js?v=9"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 </head>
@@ -327,12 +327,12 @@ async function submitProfile(){
   // 환영
   var ov=document.createElement('div');
   ov.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;';
-  ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:40px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);">'+
+  ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:40px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);--gold:#0A6E71;--gold-light:#0E8A87">'+
     '<div style="font-size:2.4rem;margin-bottom:14px;">🎉</div>'+
-    '<h2 style="font-family:DM Serif Display,serif;font-size:1.3rem;color:#1A2340;margin-bottom:10px;">Welcome, '+safe+'!</h2>'+
-    '<p style="font-size:0.9rem;color:#5A5048;line-height:1.7;margin-bottom:6px;">You have <b style="color:#C9A84C;">10 free practice sessions</b>.</p>'+
+    '<h2 style="font-family:DM Serif Display,serif;font-size:1.3rem;color:#0C2F30;margin-bottom:10px;">Welcome, '+safe+'!</h2>'+
+    '<p style="font-size:0.9rem;color:#5A5048;line-height:1.7;margin-bottom:6px;">You have <b style="color:var(--gold,#0A6E71);">10 free practice sessions</b>.</p>'+
     '<p style="font-size:0.82rem;color:#8A8070;line-height:1.6;margin-bottom:24px;">Use them on any stage: small talk, role-play, discussion or the final interview.</p>'+
-    '<button onclick="location.href=NEXT" style="padding:14px 36px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border:none;border-radius:28px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:inherit;">Start practising →</button>'+
+    '<button onclick="location.href=NEXT" style="padding:14px 36px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border:none;border-radius:28px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:inherit;">Start practising →</button>'+
     '<div style="margin-top:12px;"><a href="leveltest-en.html" style="color:#8A8070;font-size:0.82rem;text-decoration:none;">Check my English level first</a></div>'+
     '</div>';
   document.body.appendChild(ov);

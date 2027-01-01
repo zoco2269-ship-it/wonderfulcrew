@@ -28,67 +28,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 html,body{overflow-x:hidden;max-width:100vw;-webkit-text-size-adjust:100%;text-size-adjust:100%;}@media(max-width:768px){html{font-size:17px!important;}html.is-chrome{font-size:20.5px!important;}}img,video,iframe{max-width:100%;height:auto;}
-:root{--gold:#C9A84C;--gold-light:#E8C96A;--gold-pale:#F5E9C8;--cream:#FAF7F0;--navy:#1A2340;--text-dark:#1A1A1A;--text-mid:#4A4438;--text-muted:#5A5048;}
+:root{--gold:#0A6E71;--gold-light:#0E8A87;--gold-pale:#F5E9C8;--cream:#FAF7F0;--navy:#0C2F30;--text-dark:#1A1A1A;--text-mid:#4A4438;--text-muted:#5A5048;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--text-dark);}
+body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--text-dark);--gold:#0A6E71;--gold-light:#0E8A87}
 a{color:inherit;text-decoration:none;}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;background:rgba(250,247,240,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;background:rgba(250,247,240,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(31,187,184,0.2);}
 .nav-logo{font-family:"DM Serif Display",serif;font-size:1.5rem;font-weight:400;color:var(--navy);}
 .nav-logo span{color:var(--gold);}
 .nav-links{display:flex;gap:28px;align-items:center;}
 .nav-links>a{line-height:72px;}.nav-links a{font-size:0.82rem;color:var(--text-mid);}
 .nav-links a:hover{color:var(--gold);}
-.nav-cta{padding:10px 24px;border-radius:24px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;font-size:0.82rem;font-weight:600;}
-.hero{background:var(--navy);color:#fff;padding:130px 5% 60px;text-align:center;}
+.nav-cta{padding:10px 24px;border-radius:24px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;font-size:0.82rem;font-weight:600;}
+.hero{background:#0B7A78;color:#fff;padding:130px 5% 60px;text-align:center;--gold:#FFE3A0;--gold-light:#FFE9B5}
 .hero .label{font-family:'DM Serif Display',serif;font-size:0.8rem;letter-spacing:0.3em;color:var(--gold-light);text-transform:uppercase;margin-bottom:14px;}
 .hero h1{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;margin-bottom:10px;}
 .hero h1 em{font-style:normal;color:var(--gold-light);font-weight:600;}
-.hero p{color:rgba(255,255,255,0.7);font-size:0.92rem;max-width:600px;margin:0 auto;line-height:1.8;}
+.hero p{color:rgba(255,255,255,.92);font-size:0.92rem;max-width:600px;margin:0 auto;line-height:1.8;}
 section{padding:60px 5%;}
 .wrap{max-width:900px;margin:0 auto;}
-.info-box{background:#fff;border-left:4px solid var(--gold);padding:28px 30px;margin-bottom:40px;}
+.info-box{background:#fff;border-left:4px solid var(--gold);padding:28px 30px;margin-bottom:40px;--gold:#0A6E71;--gold-light:#0E8A87}
 .info-box h3{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--navy);margin-bottom:12px;}
 .info-box p,.info-box li{font-family:'Noto Sans KR',sans-serif;font-size:0.88rem;color:var(--text-mid);line-height:1.8;}
 .info-box ul{padding-left:18px;margin-top:8px;}
 .info-box li{margin-bottom:4px;}
 .info-box li strong{color:var(--navy);}
-.q-card{background:#fff;border:1px solid var(--gold-pale);border-left:4px solid var(--gold);padding:30px;margin-bottom:28px;}
+.q-card{background:#fff;border:1px solid var(--gold-pale);border-left:4px solid var(--gold);padding:30px;margin-bottom:28px;--gold:#0A6E71;--gold-light:#0E8A87}
 .q-num{font-family:'DM Serif Display',serif;font-size:0.78rem;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px;}
 .q-text{font-size:1.05rem;color:var(--navy);font-weight:600;line-height:1.5;margin-bottom:6px;}
 .q-hint{font-size:0.82rem;color:var(--text-muted);margin-bottom:18px;}
 .cam-box{width:100%;max-width:480px;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;position:relative;margin:0 auto 16px;}
 .cam-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);}
-.cam-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);font-size:0.88rem;}
+.cam-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-size:0.88rem;}
 .rec-badge{display:none!important;}
-.rec-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s infinite;}
+.rec-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s infinite;--gold:#0A6E71;--gold-light:#0E8A87}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
 .btn{padding:10px 22px;border:none;border-radius:22px;font-family:inherit;font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
 .btn:disabled{opacity:0.45;cursor:not-allowed;}
-.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy{background:#0B7A78;color:#fff;--gold:#FFE3A0;--gold-light:#FFE9B5}
 .btn-navy.recording{background:#C0392B;animation:pulse-rec 1s infinite;}
 @keyframes pulse-rec{0%,100%{opacity:1}50%{opacity:0.7}}
-.btn-gold{background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;}
-.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
-.transcript{padding:12px 14px;border:1px solid var(--gold-pale);border-radius:8px;background:var(--cream);font-size:0.9rem;color:var(--text-dark);line-height:1.7;min-height:44px;margin-bottom:14px;}
+.btn-gold{background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);--gold:#0A6E71;--gold-light:#0E8A87}
+.transcript{padding:12px 14px;border:1px solid var(--gold-pale);border-radius:8px;background:var(--cream);font-size:0.9rem;color:var(--text-dark);line-height:1.7;min-height:44px;margin-bottom:14px;--gold:#0A6E71;--gold-light:#0E8A87}
 .transcript:empty::before{content:'Waiting for voice answer...';color:var(--text-muted);font-size:0.85rem;}
-.score-card{display:none;margin-top:18px;padding:20px 18px 20px 22px;background:var(--cream);border:1px solid var(--gold-pale);border-left:4px solid var(--gold);width:100%;}
+.score-card{display:none;margin-top:18px;padding:20px 18px 20px 22px;background:var(--cream);border:1px solid var(--gold-pale);border-left:4px solid var(--gold);width:100%;--gold:#0A6E71;--gold-light:#0E8A87}
 .score-card.visible{display:block;}
 .score-title{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--navy);margin-bottom:16px;}
-footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-align:center;font-size:0.82rem;}
+footer{padding:50px 5%;background:#0B7A78;color:rgba(255,255,255,.92);text-align:center;font-size:0.82rem;--gold:#FFE3A0;--gold-light:#FFE9B5}
 @media(max-width:900px){.nav-cta{font-size:0.78rem!important;padding:6px 12px!important;}}
 /* WC-EN-NAV-FIX-V4 */@media(max-width:768px){html,body{overflow-x:hidden!important;max-width:100vw!important;width:100%!important;}nav{flex-wrap:wrap!important;height:auto!important;min-height:auto!important;padding:6px 10px!important;gap:4px!important;width:100vw!important;max-width:100vw!important;box-sizing:border-box!important;align-items:center!important;justify-content:space-between!important;}.nav-logo{font-size:1.15rem!important;flex-shrink:0!important;letter-spacing:0!important;white-space:nowrap!important;}.nav-links{display:none!important;}nav>div:last-child{flex-basis:100%!important;width:100%!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:center!important;gap:6px!important;margin:4px 0 0 0!important;padding:0!important;}nav>div:last-child>a{font-size:0.72rem!important;padding:5px 10px!important;letter-spacing:0!important;white-space:nowrap!important;flex-shrink:0!important;border-radius:14px!important;}nav>div:last-child>a.nav-cta{font-size:0.74rem!important;padding:6px 14px!important;}nav>div:last-child>a:last-child{font-size:0.66rem!important;padding:4px 8px!important;border-radius:12px!important;}}@media(max-width:380px){.nav-logo{font-size:1rem!important;}nav>div:last-child>a{font-size:0.66rem!important;padding:5px 8px!important;}nav>div:last-child>a.nav-cta{font-size:0.68rem!important;padding:5px 11px!important;}nav>div:last-child>a:last-child{font-size:0.6rem!important;padding:3px 7px!important;}}nav>div:last-child{flex-shrink:0!important;gap:6px!important;margin-left:auto!important;}nav>div:last-child>a{font-size:0.72rem!important;padding:5px 10px!important;letter-spacing:0!important;white-space:nowrap!important;}nav>div:last-child>a.nav-cta,nav>div:last-child>a[href*="login"],nav>div:last-child>a[href*="my-progress"],nav>div:last-child>a.wc-my-btn{font-size:0.72rem!important;padding:5px 10px!important;}nav>div:last-child>a[href="index.html"]:not(.nav-logo),nav>div:last-child>a[href="resume-guide.html"],nav>div:last-child>a[href$=".html"]:not([href*="leveltest"]):not([href*="login"]):not([href*="my-progress"]){font-size:0.62rem!important;padding:3px 7px!important;}.nav-logo{font-size:1.1rem!important;flex-shrink:0!important;}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-client.js?v=8"></script>
+<script src="js/supabase-client.js?v=9"></script>
 <script src="js/auth-gate.js?v=9"></script>
-<script src="js/free-trial.js?v=24"></script>
+<script src="js/free-trial.js?v=25"></script>
 <script src="js/sr-dedupe.js?v=3"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice"},{"@type":"ListItem","position":3,"name":"Video Interview Practice","item":"https://www.wonderfulcrew.com/video-practice-en"}]}
 </script>
-<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1A2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/css/stage.css?v=1">
+<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1FBBB8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=2">
 </head>
 <body class="stage stage-page">
 
@@ -110,7 +110,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 
 <div class="hero" data-cast="one" data-bg="bg-openday"><div class="hero-card">
   <div class="label">Video Interview</div>
-  <div style="display:inline-block;padding:6px 18px;background:var(--gold);color:#fff;font-size:0.78rem;font-weight:800;letter-spacing:0.15em;border-radius:20px;margin-bottom:14px;">NO SMILE · NO CABIN CREW</div>
+  <div style="display:inline-block;padding:6px 18px;background:#1FBBB8;color:#0C2F30;font-size:0.78rem;font-weight:800;letter-spacing:0.15em;border-radius:20px;margin-bottom:14px;">NO SMILE · NO CABIN CREW</div>
   <h1>Video Interview <em>Practice</em></h1>
   <p style="font-size:0.86rem;font-weight:600;color:var(--gold-light);margin-top:6px;">"The most important things are SMILE · CONFIDENCE · BE YOURSELF"</p>
   <p>This stage is an image-based interview. How you say it matters far more than what you say.</p>
@@ -136,7 +136,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 
 <div style="max-width:380px;margin:0 auto 20px;text-align:left;">
   <div style="font-size:0.86rem;color:var(--gold);font-weight:700;margin-bottom:6px;letter-spacing:0.04em;">Video Interview Target</div>
-  <select id="vp-mode" onchange="onVpModeChange()" style="width:100%;padding:11px 14px;background:#fff;border:2px solid var(--gold-pale);border-radius:8px;color:var(--text-dark);font-family:inherit;font-size:0.94rem;font-weight:600;cursor:pointer;">
+  <select id="vp-mode" onchange="onVpModeChange()" style="width:100%;padding:11px 14px;background:#fff;border:2px solid var(--gold-pale);border-radius:8px;color:var(--text-dark);font-family:inherit;font-size:0.94rem;font-weight:600;cursor:pointer;--gold:#0A6E71;--gold-light:#0E8A87">
     <option value="general">General Airline Pool</option>
     <option value="emirates">Emirates</option>
     <option value="singapore">Singapore Airlines</option>
@@ -176,12 +176,12 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 </div>
 </section>
 
-<section class="seo-tips" style="background:#fff;padding:40px 5%;border-top:1px solid #F5E9C8;">
-  <details style="max-width:900px;margin:0 auto;background:#FAF7F0;border:1px solid #F5E9C8;border-radius:14px;padding:22px 28px;">
-    <summary style="cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.2rem;color:#1A2340;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;"><span style="color:#C9A84C;">✨</span> WonderfulCrew's Video Interview Success Tips <span style="font-size:0.7em;color:#5A5048;font-weight:400;margin-left:auto;">▼ Click to expand</span></summary>
+<section class="seo-tips" style="background:#fff;padding:40px 5%;border-top:1px solid #F5E9C8;--gold:#0A6E71;--gold-light:#0E8A87">
+  <details style="max-width:900px;margin:0 auto;background:#FAF7F0;border:1px solid #F5E9C8;border-radius:14px;padding:22px 28px;--gold:#0A6E71;--gold-light:#0E8A87">
+    <summary style="cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.2rem;color:#0C2F30;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;"><span style="color:var(--gold,#0A6E71);">✨</span> WonderfulCrew's Video Interview Success Tips <span style="font-size:0.7em;color:#5A5048;font-weight:400;margin-left:auto;">▼ Click to expand</span></summary>
     <div style="margin-top:22px;color:#4A4438;line-height:1.9;font-size:0.94rem;">
       <p>Cathay Pacific, AirAsia and some LCC airlines use the video interview as a first-round cutoff. Typically you self-record a 30 second to 1 minute answer and submit.</p>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">Self-Recording Setup That Passes</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">Self-Recording Setup That Passes</h2>
 <ul style="margin:8px 0 16px 18px;line-height:1.9;">
   <li><b>Lighting</b> — Front natural light or a ring light. No backlight</li>
   <li><b>Background</b> — Clean white wall or solid color</li>
@@ -189,24 +189,24 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
   <li><b>Distance</b> — Frame from chest up</li>
   <li><b>Outfit</b> — Full interview attire (no casual)</li>
 </ul>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">1-Minute Answer Structure</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">1-Minute Answer Structure</h2>
 <ul style="margin:8px 0 16px 18px;line-height:1.9;">
   <li>10 seconds — Greeting + opening</li>
   <li>40 seconds — Core message (one concrete example)</li>
   <li>10 seconds — Closing + farewell</li>
 </ul>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">Camera Eye Contact Decides It</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">Camera Eye Contact Decides It</h2>
 <p>Look at the <b>camera lens</b>, not the monitor. It is tempting to look at your own screen while answering, but that drops your gaze slightly downward — which reads as avoiding eye contact on the interviewer's side.</p>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">Related Resources</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">Related Resources</h2>
 <ul style="margin:8px 0 16px 18px;line-height:1.9;">
-  <li><a href="curriculum-cathay-en.html" style="color:#C9A84C;font-weight:600;">Cathay Pacific Interview Process →</a></li>
-  <li><a href="grooming-guide-en.html" style="color:#C9A84C;font-weight:600;">Grooming Guide →</a></li>
-  <li><a href="ai-coach-en.html" style="color:#C9A84C;font-weight:600;">Unlimited Video Answer Practice with AI Coach →</a></li>
+  <li><a href="curriculum-cathay-en.html" style="color:var(--gold,#0A6E71);font-weight:600;">Cathay Pacific Interview Process →</a></li>
+  <li><a href="grooming-guide-en.html" style="color:var(--gold,#0A6E71);font-weight:600;">Grooming Guide →</a></li>
+  <li><a href="ai-coach-en.html" style="color:var(--gold,#0A6E71);font-weight:600;">Unlimited Video Answer Practice with AI Coach →</a></li>
 </ul>
     </div>
   </details>
 </section>
-<footer>© 2026 WonderfulCrew. Premium Cabin Crew Coaching.<br><span style="font-size:0.72rem;color:rgba(255,255,255,0.35);">Business Registration No. 441-87-03214 &middot; Mail-Order License: 2024-Seoul-Mapo-3057</span></footer>
+<footer>© 2026 WonderfulCrew. Premium Cabin Crew Coaching.<br><span style="font-size:0.72rem;color:rgba(255,255,255,.92);">Business Registration No. 441-87-03214 &middot; Mail-Order License: 2024-Seoul-Mapo-3057</span></footer>
 
 <script>
 var ROLEPLAY_QS=[
@@ -596,8 +596,8 @@ window.addEventListener('beforeunload',function(){
   if(currentStream)currentStream.getTracks().forEach(function(t){t.stop();});
 });
 </script>
-<script src="js/live-face-coach.js?v=14"></script>
-<script src="/js/cam-beauty.js?v=3"></script>
+<script src="js/live-face-coach.js?v=90"></script>
+<script src="/js/cam-beauty.js?v=90"></script>
 <script src="/js/biz-cast.js?v=20"></script>
 <script src="/js/stage.js?v=2"></script>
 </body>

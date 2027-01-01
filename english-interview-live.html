@@ -7,9 +7,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#C9A84C;--gold-l:#E8C96A;--navy:#1A2340;--navy-2:#243056;--cream:#FAF7F0;--ink:#161616;--line:#EbE3D0;--muted:#6A6255;}
+:root{--gold:#0A6E71;--gold-l:#4FD0CD;--navy:#0C2F30;--navy-2:#0F8683;--cream:#FAF7F0;--ink:#161616;--line:#EbE3D0;--muted:#6A6255;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;}
+body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;--gold:#0A6E71;--gold-light:#0E8A87}
 a{text-decoration:none;color:inherit;}
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(250,247,240,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
 .logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--navy);}
@@ -23,20 +23,20 @@ a{text-decoration:none;color:inherit;}
 
 /* 면접관 아바타 | 지원자 카메라 = 반반 */
 .stage{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;}
-#didAgent{flex:1;min-width:300px;height:min(72vh,600px);background:linear-gradient(160deg,#26355f,#161d34);border-radius:18px;overflow:hidden;box-shadow:0 18px 44px -20px rgba(26,35,64,0.5);}
+#didAgent{flex:1;min-width:300px;height:min(72vh,600px);background:linear-gradient(160deg,#0F8683,#086361);border-radius:18px;overflow:hidden;box-shadow:0 18px 44px -20px rgba(4,60,62,0.5);--gold:#FFE3A0;--gold-light:#FFE9B5}
 #didAgent iframe{width:100%!important;height:100%!important;border:0!important;}
-.selfcam{flex:1;min-width:240px;position:relative;border-radius:18px;overflow:hidden;background:#0e1524;box-shadow:0 18px 44px -20px rgba(26,35,64,0.5);}
+.selfcam{flex:1;min-width:240px;position:relative;border-radius:18px;overflow:hidden;background:#086361;box-shadow:0 18px 44px -20px rgba(4,60,62,0.5);--gold:#FFE3A0;--gold-light:#FFE9B5}
 .selfcam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;}
-.selfcam .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(255,255,255,0.72);font-family:'Noto Sans KR',sans-serif;font-size:0.86rem;text-align:center;line-height:1.6;padding:16px;}
-.selfcam .ph button{padding:12px 24px;border:none;border-radius:24px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;}
+.selfcam .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(255,255,255,.92);font-family:'Noto Sans KR',sans-serif;font-size:0.86rem;text-align:center;line-height:1.6;padding:16px;}
+.selfcam .ph button{padding:12px 24px;border:none;border-radius:24px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;font-family:'Noto Sans KR',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;}
 .selfcam .lab{position:absolute;left:12px;bottom:12px;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:0.76rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.6);}
 
-.tips{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-family:'Noto Sans KR',sans-serif;font-size:0.86rem;color:#333;line-height:1.75;}
+.tips{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-family:'Noto Sans KR',sans-serif;font-size:0.86rem;color:#333;line-height:1.75;--gold:#0A6E71;--gold-light:#0E8A87}
 .tips b{color:var(--navy);}
 .tips .row{display:flex;gap:8px;align-items:flex-start;margin-top:6px;}
 .tips .row:first-of-type{margin-top:0;}
 .note{margin-top:14px;font-family:'Noto Sans KR',sans-serif;font-size:0.76rem;color:var(--muted);line-height:1.6;text-align:center;}
-footer{background:var(--navy);color:rgba(255,255,255,0.55);text-align:center;padding:30px 20px;font-family:'Noto Sans KR',sans-serif;font-size:0.78rem;}
+footer{background:#0B7A78;color:rgba(255,255,255,.92);text-align:center;padding:30px 20px;font-family:'Noto Sans KR',sans-serif;font-size:0.78rem;--gold:#FFE3A0;--gold-light:#FFE9B5}
 </style>
 </head>
 <body>
@@ -94,6 +94,6 @@ footer{background:var(--navy);color:rgba(255,255,255,0.55);text-align:center;pad
   });
 </script>
 
-<script src="/js/cam-beauty.js?v=3"></script>
+<script src="/js/cam-beauty.js?v=90"></script>
 </body>
 </html>

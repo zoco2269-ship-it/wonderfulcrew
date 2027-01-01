@@ -26,13 +26,13 @@
 <meta name="theme-color" content="#1FBBB8">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root{color-scheme:light;--mint:#1FBBB8;--deep:#0A6E71;--ink:#0C2F30;--pale:#FBF5EA;--line:#E9DDC8;--wood:#D9A66B;--coral:#F2654F;--gold:#0A6E71;--gold-light:#0A6E71}
+:root{color-scheme:light;--mint:#1FBBB8;--deep:#0A6E71;--ink:#0C2F30;--pale:#FBF5EA;--line:#E9DDC8;--wood:#D9A66B;--coral:#F2654F;--gold:#0A6E71;--gold-light:#0E8A87}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{font:19px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--pale);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-.top{border-bottom:4px solid var(--mint);display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px;background:#fff;flex:none}
+.top{border-bottom:4px solid var(--mint);display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px;background:#fff;flex:none;--gold:#0A6E71;--gold-light:#0E8A87}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.4rem;letter-spacing:-.03em}.logo img{width:42px;height:42px}
 .back{font-weight:700;padding:10px 0}
 #room{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;height:calc(100vh - 64px);height:calc(100dvh - 64px);min-height:460px}
@@ -41,30 +41,30 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .scene{background:#BFE9E6 url(/images/biz3d/bg-openday.webp?v=5) 50% 50%/cover}
 #cv3{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nogl #cv3{display:none}.nogl::before{content:"";position:absolute;inset:0;background:url(/images/biz3d/recruiter-listen.webp?v=5) 50% 100%/auto 88% no-repeat}
-.setup{position:absolute;left:36px;top:50%;transform:translateY(-50%);width:min(430px,42%);background:#fff;border-radius:24px;padding:28px 30px;box-shadow:0 14px 40px rgba(4,60,62,.2)}
+.setup{position:absolute;left:36px;top:50%;transform:translateY(-50%);width:min(430px,42%);background:#fff;border-radius:24px;padding:28px 30px;box-shadow:0 14px 40px rgba(4,60,62,.2);--gold:#0A6E71;--gold-light:#0E8A87}
 .setup h1{font-size:clamp(1.9rem,2.6vw,2.5rem);font-weight:800;line-height:1.22;letter-spacing:-.03em}.setup p{margin-top:12px;font-weight:600;font-size:1.12rem}.setup .eg{color:var(--deep);font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:14px;background:var(--mint);color:var(--ink);font-weight:800;font-size:1.08rem;white-space:nowrap}.btn:hover{background:#3CCBC8}
-.btn.w{background:#fff;border:2px solid var(--wood)}.btn.w:hover{background:var(--pale)}.btn.r{background:var(--coral);color:#3A0F07}
+.btn.w{background:#fff;border:2px solid var(--wood);--gold:#0A6E71;--gold-light:#0E8A87}.btn.w:hover{background:var(--pale)}.btn.r{background:var(--coral);color:#3A0F07}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .session,.dock{display:none}.session.active{display:block}#room.on .dock{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center}
 #my-card,#my-card video{position:absolute;inset:0;width:100%;height:100%}#my-card video{object-fit:cover}
 .cam-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;font-size:1.15rem;color:var(--deep)}
-.who{position:absolute;left:16px;top:16px;z-index:2;padding:4px 16px;border-radius:12px;background:#fff;font-weight:800;font-size:1.05rem}#room:not(.on) .who{display:none}
+.who{position:absolute;left:16px;top:16px;z-index:2;padding:4px 16px;border-radius:12px;background:#fff;font-weight:800;font-size:1.05rem;--gold:#0A6E71;--gold-light:#0E8A87}#room:not(.on) .who{display:none}
 .bub,.transcript-bar{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;border-radius:20px;padding:14px 22px;font-size:1.25rem;font-weight:600;line-height:1.45;box-shadow:0 10px 30px rgba(4,60,62,.18);max-height:45%;overflow-y:auto}
-.bub{background:#fff}.bub:has(span:empty){display:none}.transcript-bar{background:#D6F4F2}.transcript-bar:empty{display:none}#room:not(.on) .bub{display:none}
+.bub{background:#fff;--gold:#0A6E71;--gold-light:#0E8A87}.bub:has(span:empty){display:none}.transcript-bar{background:#D6F4F2}.transcript-bar:empty{display:none}#room:not(.on) .bub{display:none}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .waveform{display:none;height:54px;align-items:center;gap:5px}.waveform.active{display:flex}
 .waveform .bar{width:5px;height:22px;border-radius:3px;background:var(--mint);animation:wave .5s ease-in-out infinite alternate}@keyframes wave{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 .coach-slot:empty{display:none}#chat{display:none}
-#wc-face-coach{background:#fff!important;border:0!important;border-radius:20px!important;font-family:inherit!important}
+#wc-face-coach{background:#fff!important;border:0!important;border-radius:20px!important;font-family:inherit!important;--gold:#0A6E71;--gold-light:#0E8A87}
 #wc-face-coach span,#wcfc-msg{color:var(--ink)!important}#wc-face-coach #wcfc-pill{color:#0d3320!important}#wc-face-coach div[style*="rgba(255,255,255,0.16)"]{background:var(--line)!important}
 .coach-slot #wc-face-coach{height:auto!important;padding:12px 20px!important}.coach-slot #wc-face-coach>div{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 18px!important}
 .coach-slot #wc-face-coach>div>div{grid-column:span 2;flex-wrap:wrap;gap:4px!important}.coach-slot #wc-face-coach>div>div:first-child{grid-column:1/span 4;grid-row:1;gap:8px!important}.coach-slot #wc-face-coach>div>#wcfc-msg{grid-column:5/-1;grid-row:1;text-align:right;font-size:17px!important;height:24px!important;line-height:24px!important}
 .coach-slot #wc-face-coach span{font-size:16px!important}.coach-slot #wc-face-coach span[style*="width:44px"]{width:auto!important;flex:1!important}.coach-slot #wc-face-coach span[style*="width:32px"]{width:auto!important}.coach-slot #wc-face-coach div[style*="height:8px"]{flex:none!important;width:100%;order:3}
-.feedback-panel{display:none;position:absolute;inset:16px;overflow-y:auto;background:#fff;border-radius:22px;padding:26px 30px;font-size:1.1rem;z-index:3}.feedback-panel.active{display:block}
+.feedback-panel{display:none;position:absolute;inset:16px;overflow-y:auto;background:#fff;border-radius:22px;padding:26px 30px;font-size:1.1rem;z-index:3;--gold:#0A6E71;--gold-light:#0E8A87}.feedback-panel.active{display:block}
 .feedback-panel *{color:inherit!important;font-family:inherit!important}.feedback-panel div[style*="border-left"]{background:var(--pale)!important;border-left:0!important;border-radius:16px;font-size:1.05rem!important}.feedback-panel div[style*="0.7"]{font-size:1rem!important}
 .feedback-panel button{min-height:50px;background:var(--mint)!important;border-radius:14px!important;font-size:1.05rem!important}.feedback-panel a{font-size:1.05rem!important;font-weight:700}
-.seo-tips{background:var(--pale)!important;border:0!important}.seo-tips details{background:#fff!important;border:0!important;font-size:1.05rem}.seo-tips summary,.seo-tips h2{font-family:inherit!important;color:var(--ink)!important;font-weight:800!important}.seo-tips a{color:var(--deep)!important}
+.seo-tips{background:var(--pale)!important;border:0!important}.seo-tips details{background:#fff!important;border:0!important;font-size:1.05rem;--gold:#0A6E71;--gold-light:#0E8A87}.seo-tips summary,.seo-tips h2{font-family:inherit!important;color:var(--ink)!important;font-weight:800!important}.seo-tips a{color:var(--deep)!important}
 .seo-tips span[style*="0.7em"]{font-size:.85em!important}.seo-tips details>div{font-size:1.05rem!important;color:var(--ink)!important}.seo-tips p[style*="border-left"]{border-left:0!important;background:var(--pale)!important}
 @media(max-width:860px),(max-width:1100px) and (hover:none) and (pointer:coarse){
  .top{height:56px;padding:0 16px}#room{height:calc(100dvh - 56px);gap:8px;padding:8px}.scene,.me{border-radius:20px}
@@ -77,14 +77,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
  .feedback-panel{position:fixed;inset:64px 8px 8px;padding:20px 18px;box-shadow:0 14px 40px rgba(4,60,62,.25)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.modes{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}.modes a{flex:none;min-height:46px;display:flex;align-items:center;padding:0 20px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;text-decoration:none}.modes a:hover{background:#F0E3CF}.modes [aria-current]{background:var(--ink);color:#fff}.on .modes,body:has(#room.on) .modes{display:none}
+.modes{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}.modes a{flex:none;min-height:46px;display:flex;align-items:center;padding:0 20px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;text-decoration:none;--gold:#0A6E71;--gold-light:#0E8A87}.modes a:hover{background:#F0E3CF}.modes [aria-current]{background:var(--ink);color:#fff}.on .modes,body:has(#room.on) .modes{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/demo-mode.js?v=1"></script>
-<script src="js/supabase-client.js?v=7"></script>
+<script src="js/supabase-client.js?v=9"></script>
 <script src="js/auth-gate.js?v=7"></script>
 <script src="js/google-tts.js?v=21"></script>
-<script src="js/free-trial.js?v=21"></script>
+<script src="js/free-trial.js?v=25"></script>
 <script src="js/sr-dedupe.js?v=3"></script>
 <script src="js/mobile-sr.js?v=22"></script>
 <script type="application/ld+json">
@@ -111,12 +111,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
   <div class="dock"><div class="controls"><button class="btn" id="btn-answer" type="button" onclick="startAnswer()" style="display:none">말하기</button><button class="btn r" id="btn-stop" type="button" onclick="stopAnswer()" style="display:none">말 끝내기</button><button class="btn w" id="btn-end" type="button" onclick="endSession()" style="display:none">종료하고 피드백</button><a class="btn w" href="lecture.html">강의 영상</a><div class="waveform" id="waveform" aria-hidden="true"><div class="bar" style="animation-delay:0s"></div><div class="bar" style="animation-delay:0.1s"></div><div class="bar" style="animation-delay:0.15s"></div><div class="bar" style="animation-delay:0.2s"></div><div class="bar" style="animation-delay:0.25s"></div><div class="bar" style="animation-delay:0.3s"></div></div></div><div class="coach-slot" id="coach-slot"></div></div>
   <div id="chat"></div>
 </main>
-<section class="seo-tips" style="background:#fff;padding:40px 5%;border-top:1px solid #F5E9C8;">
-  <details style="max-width:900px;margin:0 auto;background:#FAF7F0;border:1px solid #F5E9C8;border-radius:14px;padding:22px 28px;">
-    <summary style="cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.2rem;color:#1A2340;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;"><span style="color:#C9A84C;">✨</span> 원더풀크루가 드리는 CV Drop 스몰톡 합격 팁 <span style="font-size:0.7em;color:#5A5048;font-weight:400;margin-left:auto;">▼ 펼쳐서 읽기</span></summary>
+<section class="seo-tips" style="background:#fff;padding:40px 5%;border-top:1px solid #F5E9C8;--gold:#0A6E71;--gold-light:#0E8A87">
+  <details style="max-width:900px;margin:0 auto;background:#FAF7F0;border:1px solid #F5E9C8;border-radius:14px;padding:22px 28px;--gold:#0A6E71;--gold-light:#0E8A87">
+    <summary style="cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.2rem;color:#0C2F30;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;"><span style="color:var(--gold,#0A6E71);">✨</span> 원더풀크루가 드리는 CV Drop 스몰톡 합격 팁 <span style="font-size:0.7em;color:#5A5048;font-weight:400;margin-left:auto;">▼ 펼쳐서 읽기</span></summary>
     <div style="margin-top:22px;color:#4A4438;line-height:1.9;font-size:0.94rem;">
       <p>CV Drop 스몰톡은 면접관과 지원자가 처음 마주하는 30초 남짓의 짧은 영어 회화입니다. 항공사(에미레이트·카타르·싱가폴) 면접관은 이 30초 안에서 지원자의 영어 자연스러움·자신감·서비스 마인드를 동시에 봅니다. <b>외운 티가 나지 않는 자연스러운 첫 인사</b> 가 핵심입니다.</p>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">면접관이 좋아하는 스몰톡 주제 TOP 5</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">면접관이 좋아하는 스몰톡 주제 TOP 5</h2>
 <ol style="margin:8px 0 16px 18px;line-height:1.9;">
   <li><b>날씨와 행사장</b> — "Beautiful weather today, isn't it? How is the event going so far?"</li>
   <li><b>지원자의 출신지</b> — "I'm from Seoul, have you ever been there?"</li>
@@ -124,21 +124,21 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
   <li><b>이력 한 줄 어필</b> — "I've been working in customer service for 3 years and I love meeting people from different cultures."</li>
   <li><b>지원 동기 한 줄</b> — "I've always admired Emirates' service standards."</li>
 </ol>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">절대 하면 안 되는 실수</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">절대 하면 안 되는 실수</h2>
 <ul style="margin:8px 0 16px 18px;line-height:1.9;">
   <li>외운 티 나는 스크립트 — 면접관은 0.5초만에 알아챕니다</li>
   <li>너무 길게 말하기 — 30초 안에 임팩트 있게</li>
   <li>면접관 눈을 안 보기 — 시선은 자신감의 척도</li>
   <li>"I want to be a flight attendant because..." 같은 뻔한 시작</li>
 </ul>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">합격 답변 예시</h2>
-<p style="background:#fff;padding:16px 20px;border-left:3px solid #C9A84C;border-radius:8px;font-style:italic;">"Good morning, my name is Kate, nice to meet you."</p>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">합격 답변 예시</h2>
+<p style="background:#fff;padding:16px 20px;border-left:3px solid var(--gold,#0A6E71);border-radius:8px;font-style:italic;--gold:#0A6E71;--gold-light:#0E8A87">"Good morning, my name is Kate, nice to meet you."</p>
 <p style="margin-top:16px;">짧고 자신감 있게 인사하고 CV 를 건네면, 면접관이 자연스럽게 다음 질문을 시작합니다. 길게 외운 스크립트보다 <b>짧고 진정성 있는 첫 인사</b> 가 항공사 면접관 호감을 얻습니다.</p>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">함께 보면 좋은 자료</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">함께 보면 좋은 자료</h2>
 <ul style="margin:8px 0 16px 18px;line-height:1.9;">
-  <li><a href="english-interview.html" style="color:#C9A84C;font-weight:600;">항공사 영어 면접 전체 가이드 →</a></li>
-  <li><a href="ai-coach.html" style="color:#C9A84C;font-weight:600;">AI 면접 코치로 24시간 모의 스몰톡 →</a></li>
-  <li><a href="emirates-process.html" style="color:#C9A84C;font-weight:600;">에미레이트 면접 프로세스 전체 →</a></li>
+  <li><a href="english-interview.html" style="color:var(--gold,#0A6E71);font-weight:600;">항공사 영어 면접 전체 가이드 →</a></li>
+  <li><a href="ai-coach.html" style="color:var(--gold,#0A6E71);font-weight:600;">AI 면접 코치로 24시간 모의 스몰톡 →</a></li>
+  <li><a href="emirates-process.html" style="color:var(--gold,#0A6E71);font-weight:600;">에미레이트 면접 프로세스 전체 →</a></li>
 </ul>
     </div>
   </details>
@@ -500,14 +500,14 @@ async function endSession(){
   var smileBlock='';
   var smileSet=SMILE_EMPHASIS_POOL[Math.floor(Math.random()*SMILE_EMPHASIS_POOL.length)];
   if(smilePct===null){
-    smileBlock='<div style="margin-top:10px;padding:10px 14px;background:rgba(201,168,76,0.12);border-left:3px solid var(--gold);font-size:0.84rem;line-height:1.7;">'+smileSet.low+'</div>';
+    smileBlock='<div style="margin-top:10px;padding:10px 14px;background:rgba(31,187,184,0.12);border-left:3px solid var(--gold);font-size:0.84rem;line-height:1.7;">'+smileSet.low+'</div>';
   } else {
     var lvl=smilePct>=65?'high':smilePct>=45?'mid':'low';
     var msg=smileSet[lvl];
     var color=lvl==='high'?'#2E7D32':lvl==='mid'?'#E65100':'#C62828';
-    smileBlock='<div style="margin-top:10px;padding:12px 14px;background:rgba(201,168,76,0.12);border-left:3px solid var(--gold);font-size:0.86rem;line-height:1.75;">'+
+    smileBlock='<div style="margin-top:10px;padding:12px 14px;background:rgba(31,187,184,0.12);border-left:3px solid var(--gold);font-size:0.86rem;line-height:1.75;">'+
       '<div style="font-size:0.76rem;color:var(--gold);letter-spacing:0.08em;font-weight:700;margin-bottom:6px;">SMILE SCORE · 미소 점수</div>'+
-      '<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;"><div style="font-family:DM Serif Display,serif;font-size:1.8rem;color:'+color+';">'+smilePct+'%</div><div style="font-size:0.78rem;color:rgba(255,255,255,0.55);">대화하는 동안의 평균</div></div>'+
+      '<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;"><div style="font-family:DM Serif Display,serif;font-size:1.8rem;color:'+color+';">'+smilePct+'%</div><div style="font-size:0.78rem;color:rgba(255,255,255,.92);">대화하는 동안의 평균</div></div>'+
       '<div>'+msg+'</div></div>';
   }
 
@@ -525,7 +525,7 @@ async function endSession(){
     fb.innerHTML='<b style="color:var(--gold);">스몰톡 피드백</b><br><br><div style="white-space:pre-line;">'+fbText+'</div>'+
       smileBlock+
       '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">'+
-      '<button onclick="startSmalltalk()" style="padding:10px 22px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#0C2F30;border:none;border-radius:22px;font-family:inherit;font-size:0.84rem;font-weight:700;cursor:pointer;">더 연습하기</button>'+
+      '<button onclick="startSmalltalk()" style="padding:10px 22px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border:none;border-radius:22px;font-family:inherit;font-size:0.84rem;font-weight:700;cursor:pointer;">더 연습하기</button>'+
       '<a href="'+BACK_URL+'" style="color:var(--gold);font-size:0.82rem;">← 커리큘럼으로</a>'+
       '</div>';
     // ★ 연습 기록 supabase practice_records 저장 → 마이페이지 반영 (fire-and-forget)
@@ -552,7 +552,7 @@ async function endSession(){
 </script>
 <script src="/js/voice-play.js?v=3"></script>
 <script src="/js/crew-talk.js?v=7"></script>
-<script src="js/live-face-coach.js?v=14"></script>
-<script src="/js/cam-beauty.js?v=3"></script>
+<script src="js/live-face-coach.js?v=90"></script>
+<script src="/js/cam-beauty.js?v=90"></script>
 </body>
 </html>

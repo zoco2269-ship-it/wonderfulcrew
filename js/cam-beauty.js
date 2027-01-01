@@ -48,7 +48,7 @@
     // 글자 없는 작은 아이콘. PC에서는 카메라 위에 마우스를 올렸을 때만 보인다(화면 녹화에 안 걸리게)
     '.wc-beauty-btn{position:absolute;top:8px;right:8px;z-index:20;margin:0;padding:0;width:30px;height:30px;min-width:0;' +
     'display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.3);border-radius:50%;' +
-    'background:rgba(16,22,42,0.55);color:#fff;font-size:14px;line-height:1;cursor:pointer;opacity:0.6;transition:opacity .15s;}' +
+    'background:rgba(8,97,99,0.55);color:#fff;font-size:14px;line-height:1;cursor:pointer;opacity:0.6;transition:opacity .15s;}' +
     '.wc-beauty-btn[aria-pressed="false"]{filter:grayscale(1);}' +
     '@media(hover:hover){.wc-beauty-btn{opacity:0;}*:hover>.wc-beauty-btn,.wc-beauty-btn:focus-visible{opacity:1;}}' +
     '.wc-beauty-btn:focus-visible{outline:2px solid #fff;outline-offset:1px;}';

@@ -53,13 +53,13 @@
 <style>
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}@media(max-width:768px){html{font-size:17px!important;}html.is-chrome{font-size:20.5px!important;}}
 :root {
-  --gold: #C9A84C;
-  --gold-light: #E8C96A;
+  --gold: #0A6E71;
+  --gold-light: #0E8A87;
   --gold-pale: #F5E9C8;
   --cream: #FAF7F0;
   --cream-dark: #F0EAD8;
-  --navy: #1A2340;
-  --navy-light: #2A3455;
+  --navy: #0C2F30;
+  --navy-light: #0A6E71;
   --text-dark: #1A1A1A;
   --text-mid: #4A4438;
   --text-muted: #5A5048;
@@ -67,7 +67,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}@media(max-width:768px
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 html{overflow-x:hidden;}
-body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;width:100%;}
+body{font-family:'Noto Serif KR',serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;width:100%;--gold:#0A6E71;--gold-light:#0E8A87}
 @media(max-width:900px){img,video,iframe{max-width:100%;height:auto;}section,div,nav,main,footer,article,aside{max-width:100vw;}}
 
 /* ── NAV ── */
@@ -77,7 +77,7 @@ nav {
   padding:0 5%;height:72px;
   background:rgba(250,247,240,0.92);
   backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(201,168,76,0.2);
+  border-bottom:1px solid rgba(31,187,184,0.2);
   transition:all 0.3s;
 }
 .nav-logo {
@@ -92,20 +92,20 @@ nav {
 .nav-links a:hover{color:var(--gold);}
 .nav-dropdown{position:relative;}
 .nav-dropdown>a::after{content:' ▾';font-size:0.7em;}
-.nav-dropdown-menu{display:none;position:absolute;top:100%;left:-12px;padding:0px 16px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:1px solid rgba(201,168,76,0.2);box-shadow:0 4px 16px rgba(0,0,0,0.06);min-width:160px;z-index:1001;border-radius:20px;}
+.nav-dropdown-menu{display:none;position:absolute;top:100%;left:-12px;padding:0px 16px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:1px solid rgba(31,187,184,0.2);box-shadow:0 4px 16px rgba(0,0,0,0.06);min-width:160px;z-index:1001;border-radius:20px;--gold:#0A6E71;--gold-light:#0E8A87}
 .nav-dropdown:hover .nav-dropdown-menu:not(.nav-dd-grid){display:block;}
-.nav-dropdown-menu a{display:block;padding:0px 8px!important;font-size:13px;line-height:36px!important;color:#1a2744;white-space:nowrap;}
-.nav-dropdown-menu a:hover{background:rgba(212,175,55,0.3)!important;color:#1a2744!important;border-left:5px solid #C9A84C;}
+.nav-dropdown-menu a{display:block;padding:0px 8px!important;font-size:13px;line-height:36px!important;color:#0C2F30;white-space:nowrap;}
+.nav-dropdown-menu a:hover{background:rgba(31,187,184,0.3)!important;color:#0C2F30!important;border-left:5px solid var(--gold,#0A6E71);}
 .nav-dropdown-menu a:first-child:hover{border-radius:16px 16px 0 0;}
 .nav-dropdown-menu a:last-child:hover{border-radius:0 0 16px 16px;}
 .nav-dropdown-menu a:first-child:last-child:hover{border-radius:16px;}
 .nav-cta{
   padding:10px 24px;border-radius:24px;
-  background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;
+  background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;
   font-size:0.82rem;font-weight:600;letter-spacing:0.08em;
   text-decoration:none;transition:all 0.2s;
 }
-.nav-cta:hover{background:linear-gradient(135deg,#F0D578,#D4B358);transform:translateY(-1px);box-shadow:0 4px 14px rgba(201,168,76,0.3);}
+.nav-cta:hover{background:linear-gradient(135deg,#F0D578,#D4B358);transform:translateY(-1px);box-shadow:0 4px 14px rgba(31,187,184,0.3);}
 
 /* ── HERO ── */
 #hero {
@@ -120,7 +120,7 @@ nav {
 }
 .hero-overlay {
   position:absolute;inset:0;
-  background:linear-gradient(105deg,rgba(26,35,64,0.38) 0%,rgba(26,35,64,0.08) 60%,transparent 100%);
+  background:linear-gradient(105deg,rgba(11,122,120,0.38) 0%,rgba(11,122,120,0.08) 60%,transparent 100%);
 }
 .hero-content {
   position:relative;z-index:2;
@@ -145,20 +145,20 @@ nav {
   display:block;font-weight:600;
 }
 .hero-sub {
-  font-size:1rem;color:rgba(255,255,255,0.8);
+  font-size:1rem;color:rgba(255,255,255,.92);
   line-height:1.8;margin:20px 0 40px;
   font-weight:300;max-width:480px;
 }
 .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
 .btn-gold {
   display:inline-flex;align-items:center;gap:10px;
-  padding:14px 32px;background:linear-gradient(135deg,#E8C96A,#C9A84C);
-  color:#fff;font-size:0.88rem;font-weight:600;
+  padding:14px 32px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);
+  color:#0C2F30;font-size:0.88rem;font-weight:600;
   letter-spacing:0.08em;text-decoration:none;
   border:none;cursor:pointer;border-radius:28px;
   transition:all 0.2s;font-family:inherit;
 }
-.btn-gold:hover{background:linear-gradient(135deg,#F0D578,#D4B358);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,0.35);}
+.btn-gold:hover{background:linear-gradient(135deg,#F0D578,#D4B358);transform:translateY(-2px);box-shadow:0 6px 20px rgba(31,187,184,0.35);}
 .btn-outline-white {
   display:inline-flex;align-items:center;gap:10px;
   padding:14px 32px;background:transparent;
@@ -187,12 +187,12 @@ section{padding:100px 5%;}
 }
 .sec-title em{font-style:normal;color:var(--gold);}
 .gold-line {
-  width:40px;height:1px;background:var(--gold);
+  width:40px;height:1px;background:#1FBBB8;
   margin:0 auto 60px;
 }
 
 /* ── ABOUT ── */
-#about{background:#fff;padding:100px 5%;}
+#about{background:#fff;padding:100px 5%;--gold:#0A6E71;--gold-light:#0E8A87}
 .about-inner {
   max-width:1200px;margin:0 auto;
   display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
@@ -231,7 +231,7 @@ section{padding:100px 5%;}
   background:#fff;border:1px solid var(--gold-pale);
   padding:24px 28px;
   display:grid;grid-template-columns:1fr 1fr;gap:20px;
-  box-shadow:0 8px 40px rgba(0,0,0,0.08);
+  box-shadow:0 8px 40px rgba(0,0,0,0.08);--gold:#0A6E71;--gold-light:#0E8A87
 }
 .stat-item .num {
   font-family:'DM Serif Display',serif;
@@ -241,7 +241,7 @@ section{padding:100px 5%;}
 .stat-item .lbl{font-size:0.72rem;color:var(--text-muted);margin-top:4px;letter-spacing:0.05em;}
 
 /* ── EXPERTISE ── */
-#expertise{background:var(--cream);}
+#expertise{background:var(--cream);--gold:#0A6E71;--gold-light:#0E8A87}
 .cards-row {
   max-width:1100px;margin:0 auto;
   display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
@@ -249,9 +249,9 @@ section{padding:100px 5%;}
 .exp-card {
   background:#fff;padding:44px 36px;
   border-left:3px solid var(--gold);
-  transition:transform 0.3s,box-shadow 0.3s;
+  transition:transform 0.3s,box-shadow 0.3s;--gold:#0A6E71;--gold-light:#0E8A87
 }
-.exp-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(201,168,76,0.12);}
+.exp-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(31,187,184,0.12);}
 .exp-icon {
   width:44px;height:44px;margin-bottom:24px;
   display:flex;align-items:center;justify-content:center;
@@ -273,8 +273,8 @@ section{padding:100px 5%;}
 
 /* ── NUMBERS ── */
 #numbers{
-  background:var(--navy);
-  padding:80px 5%;
+  background:#0B7A78;
+  padding:80px 5%;--gold:#FFE3A0;--gold-light:#FFE9B5
 }
 .numbers-inner {
   max-width:1100px;margin:0 auto;
@@ -287,23 +287,23 @@ section{padding:100px 5%;}
   line-height:1;letter-spacing:-0.02em;
 }
 .num-big span{font-size:0.45em;vertical-align:super;}
-.num-label{font-size:1rem;color:rgba(255,255,255,0.7);margin-top:8px;font-weight:300;letter-spacing:0.1em;}
+.num-label{font-size:1rem;color:rgba(255,255,255,.92);margin-top:8px;font-weight:300;letter-spacing:0.1em;}
 .num-right-title {
   font-family:'Noto Serif KR',serif;
   font-size:1.3rem;font-weight:400;color:#fff;
   margin-bottom:16px;padding-left:20px;
   border-left:2px solid var(--gold);
 }
-.num-right-body{font-size:0.88rem;color:rgba(255,255,255,0.6);line-height:1.9;font-weight:300;margin-bottom:32px;}
+.num-right-body{font-size:0.88rem;color:rgba(255,255,255,.92);line-height:1.9;font-weight:300;margin-bottom:32px;}
 .num-stats{display:flex;gap:48px;}
 .nstat .nval {
   font-family:'DM Serif Display',serif;
   font-size:2rem;font-weight:600;color:var(--gold);line-height:1;
 }
-.nstat .nlbl{font-size:0.72rem;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:0.1em;text-transform:uppercase;}
+.nstat .nlbl{font-size:0.72rem;color:rgba(255,255,255,.92);margin-top:4px;letter-spacing:0.1em;text-transform:uppercase;}
 
 /* ── RESOURCES ── */
-#resources{background:#fff;}
+#resources{background:#fff;--gold:#0A6E71;--gold-light:#0E8A87}
 .res-header{
   max-width:1100px;margin:0 auto 50px;
   display:flex;justify-content:space-between;align-items:flex-end;
@@ -326,7 +326,7 @@ section{padding:100px 5%;}
 .res-card:hover .res-card-img-wrap img{transform:scale(1.04);}
 .res-tag {
   position:absolute;top:12px;left:12px;
-  background:var(--gold);color:#fff;
+  background:#1FBBB8;color:#0C2F30;
   font-size:0.68rem;font-weight:500;
   padding:4px 10px;letter-spacing:0.08em;
 }
@@ -341,7 +341,7 @@ section{padding:100px 5%;}
 /* ── FOOTER ── */
 footer{
   background:var(--cream-dark);
-  border-top:1px solid rgba(201,168,76,0.3);
+  border-top:1px solid rgba(31,187,184,0.3);
   padding:64px 5% 32px;
 }
 .footer-inner{
@@ -359,7 +359,7 @@ footer{
 .footer-socials{display:flex;gap:12px;}
 .social-btn{
   width:34px;height:34px;border-radius:50%;
-  border:1px solid rgba(201,168,76,0.4);
+  border:1px solid rgba(31,187,184,0.4);
   display:flex;align-items:center;justify-content:center;
   color:var(--text-muted);font-size:0.85rem;text-decoration:none;
   transition:border-color 0.2s,color 0.2s;
@@ -379,7 +379,7 @@ footer{
 .footer-col ul li a:hover{color:var(--gold);}
 .footer-bottom{
   max-width:1100px;margin:0 auto;
-  padding-top:24px;border-top:1px solid rgba(201,168,76,0.2);
+  padding-top:24px;border-top:1px solid rgba(31,187,184,0.2);
   display:flex;justify-content:space-between;align-items:center;
 }
 .footer-bottom p{font-size:0.75rem;color:var(--text-muted);}
@@ -423,9 +423,9 @@ footer{
   .nav-dropdown{position:relative!important;}
   .nav-dropdown-menu{display:none!important;}
   /* 드롭다운 펼침 시 — 웹과 동일한 흰색 배경 */
-  .nav-dropdown.open>.nav-dropdown-menu{display:block!important;position:absolute!important;top:100%!important;left:0!important;background:#fff!important;border:1px solid rgba(201,168,76,0.35)!important;border-radius:10px!important;box-shadow:0 10px 30px rgba(0,0,0,0.12)!important;padding:6px 0!important;margin-top:4px!important;min-width:180px!important;width:auto!important;z-index:1002!important;flex-wrap:unset!important;}
+  .nav-dropdown.open>.nav-dropdown-menu{display:block!important;position:absolute!important;top:100%!important;left:0!important;background:#fff!important;border:1px solid rgba(31,187,184,0.35)!important;border-radius:10px!important;box-shadow:0 10px 30px rgba(0,0,0,0.12)!important;padding:6px 0!important;margin-top:4px!important;min-width:180px!important;width:auto!important;z-index:1002!important;flex-wrap:unset!important;--gold:#0A6E71;--gold-light:#0E8A87}
   .nav-dropdown.open>.nav-dropdown-menu a{color:var(--navy)!important;display:block!important;padding:9px 16px!important;font-size:0.88rem!important;border-radius:0!important;line-height:1.3!important;}
-  .nav-dropdown.open>.nav-dropdown-menu a:hover{background:rgba(212,175,55,0.18)!important;}
+  .nav-dropdown.open>.nav-dropdown-menu a:hover{background:rgba(31,187,184,0.18)!important;}
   /* 우측 정렬 해제 → 로고 옆에 자연스럽게 흐르고, 줄바꿈 시 왼쪽부터 시작 */
   nav>div:last-child{flex-direction:row!important;align-items:center!important;gap:5px!important;flex-shrink:0;margin-left:0!important;}
   nav>div:last-child>a,nav>div:last-child .mobile-sub-row>a{white-space:nowrap!important;}
@@ -447,9 +447,9 @@ footer{
 
 /* ── AI DEMO SECTION ── */
 #ai-demo {
-  background: var(--navy);
+  background: #0B7A78;
   padding: 90px 5%;
-  overflow: hidden;
+  overflow: hidden;--gold:#FFE3A0;--gold-light:#FFE9B5
 }
 .demo-inner {
   max-width: 1100px;
@@ -463,7 +463,7 @@ footer{
 .demo-video-col { position: relative; }
 .demo-video-frame {
   position: relative;
-  border: 2px solid rgba(201,168,76,0.45);
+  border: 2px solid rgba(31,187,184,0.45);
   background: #000;
   overflow: hidden;
   aspect-ratio: 9/16;
@@ -481,7 +481,7 @@ footer{
 .demo-video-frame:hover .demo-play-overlay { opacity: 1; }
 .demo-play-overlay {
   position: absolute; inset: 0;
-  background: rgba(26,35,64,0.45);
+  background: rgba(11,122,120,0.45);
   display: flex; align-items: center; justify-content: center;
   opacity: 0; transition: opacity 0.3s;
 }
@@ -493,18 +493,18 @@ footer{
   display: flex; align-items: center; justify-content: center;
   transition: all 0.3s;
 }
-.demo-play-btn:hover { background: var(--gold); transform: scale(1.1); }
+.demo-play-btn:hover { background: #1FBBB8; transform: scale(1.1); }
 .demo-play-btn svg { margin-left: 5px; }
 .ai-pulse-badge {
   position: absolute; top: 12px; left: 12px;
   display: flex; align-items: center; gap: 6px;
-  background: rgba(26,35,64,0.85);
+  background: rgba(11,122,120,0.85);
   padding: 5px 12px; font-size: 0.68rem;
-  color: var(--gold); font-weight: 700; letter-spacing: 0.1em;
+  color: var(--gold); font-weight: 700; letter-spacing: 0.1em;--gold:#FFE3A0;--gold-light:#FFE9B5
 }
 .ai-pulse-dot {
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--gold);
+  background: #1FBBB8;
   animation: pulse 1.4s infinite;
 }
 /* 텍스트 컬럼 */
@@ -513,12 +513,12 @@ footer{
 .demo-text-col .sec-title { color: #fff; text-align: left; font-size: clamp(1.7rem,2.8vw,2.6rem); }
 .demo-text-col .sec-title em { color: var(--gold-light); }
 .demo-text-col .gold-line { margin: 0 0 28px; }
-.demo-body { font-size: 0.94rem; color: rgba(255,255,255,0.7); line-height: 1.9; margin-bottom: 12px; }
+.demo-body { font-size: 0.94rem; color: rgba(255,255,255,.92); line-height: 1.9; margin-bottom: 12px; }
 .demo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 30px; }
 .demo-tag {
   padding: 6px 14px;
-  border: 1px solid rgba(201,168,76,0.3);
-  color: rgba(255,255,255,0.65);
+  border: 1px solid rgba(31,187,184,0.3);
+  color: rgba(255,255,255,.92);
   font-size: 0.76rem; letter-spacing: 0.06em;
 }
 .demo-cta-row { display: flex; flex-direction: column; gap: 12px; max-width: 320px; }
@@ -527,7 +527,7 @@ footer{
 }
 .demo-badge {
   flex: 1; background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(201,168,76,0.2);
+  border: 1px solid rgba(31,187,184,0.2);
   padding: 14px 12px; text-align: center;
 }
 .demo-badge-num {
@@ -535,33 +535,33 @@ footer{
   font-size: 1.55rem; font-weight: 600;
   color: var(--gold); line-height: 1;
 }
-.demo-badge-lbl { font-size: 0.67rem; color: rgba(255,255,255,0.45); margin-top: 4px; letter-spacing: 0.05em; }
+.demo-badge-lbl { font-size: 0.67rem; color: rgba(255,255,255,.92); margin-top: 4px; letter-spacing: 0.05em; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
 @media(max-width:900px){
   .demo-inner { grid-template-columns: 1fr; gap: 40px; }
   .demo-video-frame { max-width: 300px; margin: 0 auto; }
 }
 
-.nav-dd-grid{min-width:auto;width:max-content;display:none;grid-template-columns:1fr;gap:0!important;padding:0!important;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-radius:20px;}
+.nav-dd-grid{min-width:auto;width:max-content;display:none;grid-template-columns:1fr;gap:0!important;padding:0!important;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-radius:20px;--gold:#0A6E71;--gold-light:#0E8A87}
 .nav-dropdown:hover .nav-dd-grid{display:grid!important;}
 
 .rel-pages-wrap{margin:40px 0 0;}
-.rel-pages-wrap h3{font-family:'Noto Serif KR',serif;font-size:1.15rem;color:#1A2340;margin-bottom:20px;font-weight:600;letter-spacing:-0.01em;}
+.rel-pages-wrap h3{font-family:'Noto Serif KR',serif;font-size:1.15rem;color:#0C2F30;margin-bottom:20px;font-weight:600;letter-spacing:-0.01em;}
 .rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
-.rel-card{display:flex;align-items:flex-start;gap:16px;padding:22px 24px;background:#fff;border:1px solid rgba(201,168,76,0.18);border-radius:16px;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:all 0.25s;}
-.rel-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#E8C96A,#C9A84C);opacity:0;transition:opacity 0.25s;}
-.rel-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(201,168,76,0.18);border-color:rgba(201,168,76,0.45);}
+.rel-card{display:flex;align-items:flex-start;gap:16px;padding:22px 24px;background:#fff;border:1px solid rgba(31,187,184,0.18);border-radius:16px;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:all 0.25s;--gold:#0A6E71;--gold-light:#0E8A87}
+.rel-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#4FD0CD,#1FBBB8);opacity:0;transition:opacity 0.25s;}
+.rel-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,187,184,0.18);border-color:rgba(31,187,184,0.45);}
 .rel-card:hover::after{opacity:1;}
 
 .rel-card-body{flex:1;min-width:0;}
-.rel-card-title{font-family:'Noto Serif KR',serif;font-size:0.98rem;font-weight:700;color:#1A2340;margin-bottom:4px;line-height:1.4;}
+.rel-card-title{font-family:'Noto Serif KR',serif;font-size:0.98rem;font-weight:700;color:#0C2F30;margin-bottom:4px;line-height:1.4;}
 .rel-card-desc{font-family:'Noto Sans KR',sans-serif;font-size:0.78rem;color:#5A5048;line-height:1.6;font-weight:300;}
-.rel-card-arrow{flex-shrink:0;font-size:1rem;color:#C9A84C;font-weight:700;align-self:center;transition:transform 0.25s;}
+.rel-card-arrow{flex-shrink:0;font-size:1rem;color:var(--gold,#0A6E71);font-weight:700;align-self:center;transition:transform 0.25s;}
 .rel-card:hover .rel-card-arrow{transform:translateX(4px);}
 @media(max-width:600px){.rel-grid{grid-template-columns:1fr;gap:10px;}.rel-card{padding:18px 20px;}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-client.js?v=7"></script>
+<script src="js/supabase-client.js?v=9"></script>
 </head>
 <body>
 
@@ -579,8 +579,8 @@ footer{
   <div style="display:flex;align-items:center;gap:12px;">
     <a href="leveltest.html" class="nav-cta">면접 연습 시작</a>
     <div class="mobile-sub-row" style="display:contents;">
-      <a href="login.html" style="display:inline-flex;align-items:center;padding:6px 14px;border-radius:16px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;font-size:0.72rem;font-weight:700;text-decoration:none;border:none;">로그인</a>
-      <a href="practice-foreign-en.html" style="display:inline-flex;align-items:center;padding:6px 14px;border-radius:16px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;font-size:0.72rem;font-weight:700;text-decoration:none;border:none;">EN</a>
+      <a href="login.html" style="display:inline-flex;align-items:center;padding:6px 14px;border-radius:16px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;font-size:0.72rem;font-weight:700;text-decoration:none;border:none;">로그인</a>
+      <a href="practice-foreign-en.html" style="display:inline-flex;align-items:center;padding:6px 14px;border-radius:16px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;font-size:0.72rem;font-weight:700;text-decoration:none;border:none;">EN</a>
     </div>
   </div>
 </nav>
@@ -606,11 +606,11 @@ footer{
 <!-- SEARCH BAR -->
 <div style="padding:0 5%;margin-top:-40px;position:relative;z-index:10;">
   <div style="max-width:680px;margin:0 auto;position:relative;">
-    <div style="display:flex;align-items:center;background:#fff;border:2px solid var(--gold);border-radius:32px;padding:4px 6px 4px 20px;box-shadow:0 8px 32px rgba(0,0,0,0.08);">
-      <svg style="width:20px;height:20px;margin-right:12px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+    <div style="display:flex;align-items:center;background:#fff;border:2px solid var(--gold);border-radius:32px;padding:4px 6px 4px 20px;box-shadow:0 8px 32px rgba(0,0,0,0.08);--gold:#0A6E71;--gold-light:#0E8A87">
+      <svg style="width:20px;height:20px;margin-right:12px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="#1FBBB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input type="text" id="site-search" placeholder="무엇이 궁금하신가요? 예) 에미레이트 면접, 대한항공, 롤플레이, 스터디원, 항공사 채용" oninput="doSearch(this.value)" onkeydown="if(event.key==='Enter')goFirst()" style="flex:1;border:none;outline:none;font-family:inherit;font-size:0.88rem;color:var(--navy);padding:10px 0;background:transparent;">
     </div>
-    <div id="search-results" style="display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--gold-pale);border-radius:16px;margin-top:4px;box-shadow:0 8px 24px rgba(0,0,0,0.1);overflow:hidden;z-index:20;"></div>
+    <div id="search-results" style="display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--gold-pale);border-radius:16px;margin-top:4px;box-shadow:0 8px 24px rgba(0,0,0,0.1);overflow:hidden;z-index:20;--gold:#0A6E71;--gold-light:#0E8A87"></div>
   </div>
 </div>
 <script>
@@ -667,7 +667,7 @@ function doSearch(q){
   if(!matches.length){r.style.display='none';return;}
   r.style.display='block';
   r.innerHTML=matches.slice(0,6).map(function(m){
-    return '<a href="'+m.url+'" style="display:block;padding:12px 20px;font-size:0.88rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold-pale);transition:background 0.15s;" onmouseover="this.style.background=\'rgba(201,168,76,0.06)\'" onmouseout="this.style.background=\'#fff\'">'+m.title+'</a>';
+    return '<a href="'+m.url+'" style="display:block;padding:12px 20px;font-size:0.88rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold-pale);transition:background 0.15s;" onmouseover="this.style.background=\'rgba(31,187,184,0.06)\'" onmouseout="this.style.background=\'#fff\'">'+m.title+'</a>';
   }).join('');
 }
 function goFirst(){
@@ -718,7 +718,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('#site-search
         <div class="demo-play-overlay always-show" id="demo-play-overlay">
           <div class="demo-play-btn">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <polygon points="8,5 20,12 8,19" fill="#C9A84C"/>
+              <polygon points="8,5 20,12 8,19" fill="#1FBBB8"/>
             </svg>
           </div>
         </div>
@@ -764,31 +764,31 @@ document.addEventListener('click',function(e){if(!e.target.closest('#site-search
 
 <!-- RECRUITMENT -->
 <style>
-#recruitment{background:var(--cream);}
+#recruitment{background:var(--cream);--gold:#0A6E71;--gold-light:#0E8A87}
 .recruit-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;}
-.recruit-card{background:#fff;border:1px solid var(--gold-pale);padding:24px;box-shadow:0 8px 40px rgba(0,0,0,0.04);}
+.recruit-card{background:#fff;border:1px solid var(--gold-pale);padding:24px;box-shadow:0 8px 40px rgba(0,0,0,0.04);--gold:#0A6E71;--gold-light:#0E8A87}
 .recruit-card h3{font-family:'Noto Serif KR',serif;font-size:1.3rem;color:var(--navy);font-weight:600;margin-bottom:6px;}
 .recruit-card .sub{font-size:0.82rem;color:var(--text-muted);margin-bottom:24px;letter-spacing:0.03em;}
-.dday-badge{display:inline-block;padding:6px 14px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;font-size:0.75rem;font-weight:600;letter-spacing:0.05em;border-radius:14px;margin-bottom:18px;}
+.dday-badge{display:inline-block;padding:6px 14px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;font-size:0.75rem;font-weight:600;letter-spacing:0.05em;border-radius:14px;margin-bottom:18px;}
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
 .cal-month{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--navy);}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:12px;}
 .cal-dow{text-align:center;padding:6px 0;color:var(--text-muted);font-weight:700;font-size:11px;}
 .cal-day{position:relative;width:100%;height:32px;display:flex;align-items:center;justify-content:center;color:var(--text-dark);cursor:pointer;transition:background 0.15s;font-size:12px;}
-.cal-day:hover:not(.muted){background:rgba(201,168,76,0.12);width:28px;height:28px;border-radius:50%;margin:0 auto;}
+.cal-day:hover:not(.muted){background:rgba(31,187,184,0.12);width:28px;height:28px;border-radius:50%;margin:0 auto;}
 .cal-day.muted{color:#ccc;}
-.cal-day.today{background:var(--gold);color:#fff;font-weight:700;width:28px;height:28px;border-radius:50%;margin:0 auto;}
-.cal-day.event::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);}
+.cal-day.today{background:#1FBBB8;color:#0C2F30;font-weight:700;width:28px;height:28px;border-radius:50%;margin:0 auto;}
+.cal-day.event::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#1FBBB8;}
 .cal-day.event{font-weight:600;color:var(--gold);}
 .cal-day.event.today{color:#fff;}
 .cal-legend{margin-top:18px;padding-top:18px;border-top:1px solid var(--gold-pale);}
 .cal-legend li{list-style:none;display:flex;align-items:center;gap:10px;font-size:0.82rem;color:var(--text-mid);padding:6px 0;}
-.cal-legend li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.cal-legend li::before{content:'';width:6px;height:6px;border-radius:50%;background:#1FBBB8;flex-shrink:0;}
 .news-list{list-style:none;}
 .news-item{display:block;padding:18px 0;border-bottom:1px solid var(--gold-pale);text-decoration:none;color:inherit;transition:padding 0.2s;}
 .news-item:hover{padding-left:6px;}
 .news-item:last-child{border-bottom:none;}
-.news-tag{display:inline-block;padding:3px 10px;background:var(--gold-pale);color:var(--gold);font-size:0.68rem;font-weight:700;letter-spacing:0.05em;border-radius:10px;margin-bottom:8px;}
+.news-tag{display:inline-block;padding:3px 10px;background:var(--gold-pale);color:var(--gold);font-size:0.68rem;font-weight:700;letter-spacing:0.05em;border-radius:10px;margin-bottom:8px;--gold:#0A6E71;--gold-light:#0E8A87}
 .news-title{font-size:0.95rem;color:var(--navy);font-weight:600;margin-bottom:4px;line-height:1.5;}
 .news-date{font-size:0.75rem;color:var(--text-muted);}
 .recruit-more{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:var(--gold);font-size:0.9rem;font-weight:700;letter-spacing:0.05em;text-decoration:none;}
@@ -816,20 +816,20 @@ document.addEventListener('click',function(e){if(!e.target.closest('#site-search
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <input type="number" id="my-event-day" min="1" max="31" placeholder="일" style="width:50px;padding:7px 8px;border:1px solid var(--gold-pale);border-radius:6px;font-size:0.82rem;font-family:inherit;">
           <input type="text" id="my-event-text" placeholder="일정 메모 (예: 에미레이트 서류 마감)" style="flex:1;min-width:140px;padding:7px 10px;border:1px solid var(--gold-pale);border-radius:6px;font-size:0.82rem;font-family:inherit;">
-          <button onclick="addMyEvent()" style="padding:7px 16px;background:var(--navy);color:#fff;border:none;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:inherit;">추가</button>
+          <button onclick="addMyEvent()" style="padding:7px 16px;background:#0B7A78;color:#fff;border:none;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:inherit;--gold:#FFE3A0;--gold-light:#FFE9B5">추가</button>
         </div>
         <ul id="my-events" style="list-style:none;margin-top:10px;"></ul>
       </div>
       <!-- 라이브 강의 -->
       <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--gold-pale);">
         <div style="font-size:0.82rem;color:var(--navy);font-weight:600;margin-bottom:10px;">라이브 직강</div>
-        <div style="background:var(--cream);padding:12px 14px;border-left:3px solid var(--gold);font-size:0.82rem;color:var(--text-mid);line-height:1.6;margin-bottom:12px;">
+        <div style="background:var(--cream);padding:12px 14px;border-left:3px solid var(--gold);font-size:0.82rem;color:var(--text-mid);line-height:1.6;margin-bottom:12px;--gold:#0A6E71;--gold-light:#0E8A87">
           <b style="color:var(--gold);">5월 2일 (금)</b> 실전 면접 연습<br>
           <span style="font-size:0.76rem;color:var(--text-muted);">프리미엄 패키지 전용</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="home-live-btn" onclick="goLive()" style="padding:8px 16px;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#fff;border:none;border-radius:18px;font-family:inherit;font-size:0.78rem;font-weight:600;cursor:pointer;">라이브 강의 신청</button>
-          <a href="live-booking.html" style="display:inline-flex;align-items:center;padding:8px 16px;background:#fff;color:var(--navy);border:1px solid var(--gold-pale);border-radius:18px;font-size:0.78rem;font-weight:600;">더 알아보기</a>
+          <button id="home-live-btn" onclick="goLive()" style="padding:8px 16px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;border:none;border-radius:18px;font-family:inherit;font-size:0.78rem;font-weight:600;cursor:pointer;">라이브 강의 신청</button>
+          <a href="live-booking.html" style="display:inline-flex;align-items:center;padding:8px 16px;background:#fff;color:var(--navy);border:1px solid var(--gold-pale);border-radius:18px;font-size:0.78rem;font-weight:600;--gold:#0A6E71;--gold-light:#0E8A87">더 알아보기</a>
         </div>
       </div>
       <script>
@@ -851,7 +851,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('#site-search
         if(!btn)return;
         if(_hasAppliedAnyClass()){
           btn.innerHTML='✓ 신청 완료';
-          btn.style.background='linear-gradient(135deg,#1A2340,#2A3960)';
+          btn.style.background='linear-gradient(135deg,#0B7A78,#0F8683)';
           btn.onclick=function(e){e.preventDefault();return false;};
           btn.style.cursor='default';
         }
@@ -950,7 +950,7 @@ function renderMyEvents(){
   var arr=getMyEvents();var el=document.getElementById('my-events');el.innerHTML='';
   arr.forEach(function(e,idx){
     var li=document.createElement('li');
-    li.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.15);font-size:0.82rem;color:var(--text-mid);';
+    li.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(31,187,184,0.15);font-size:0.82rem;color:var(--text-mid);';
     li.innerHTML='<span>'+e.day+'일 · '+e.text+'</span><button onclick="removeMyEvent('+idx+')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.78rem;">삭제</button>';
     el.appendChild(li);
   });
@@ -1110,10 +1110,10 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- 플로팅 사이드 버튼 3개 -->
 <style>
 .side-btns{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:998;display:flex;flex-direction:column;gap:8px;transition:opacity 0.3s;}
-.side-btn{display:block;padding:10px 14px;background:rgba(255,255,255,0.25);color:#1a2744;backdrop-filter:blur(8px);border-radius:20px;font-family:'Noto Sans KR',sans-serif;font-size:0.74rem;font-weight:600;text-decoration:none;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.1);transition:all 0.3s;letter-spacing:0.02em;border:1px solid rgba(201,168,76,0.2);}
-.side-btn:hover{background:var(--gold);color:#fff;transform:translateX(-4px);}
+.side-btn{display:block;padding:10px 14px;background:rgba(255,255,255,0.25);color:#0C2F30;backdrop-filter:blur(8px);border-radius:20px;font-family:'Noto Sans KR',sans-serif;font-size:0.74rem;font-weight:600;text-decoration:none;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.1);transition:all 0.3s;letter-spacing:0.02em;border:1px solid rgba(31,187,184,0.2);}
+.side-btn:hover{background:#1FBBB8;color:#0C2F30;transform:translateX(-4px);}
 .side-btns.hero-mode .side-btn{background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.25);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,0.15);}
-.side-btns.hero-mode .side-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+.side-btns.hero-mode .side-btn:hover{background:#1FBBB8;color:#0C2F30;border-color:var(--gold);}
 @media(max-width:900px){.side-btns{right:10px;gap:6px;}.side-btn{padding:7px 10px;font-size:0.66rem;}}
 </style>
 <div class="side-btns hero-mode" id="side-btns">
@@ -1127,15 +1127,15 @@ document.addEventListener('DOMContentLoaded',function(){
 .chat-float{
   position:fixed;bottom:28px;right:28px;z-index:999;
   display:flex;align-items:center;gap:10px;
-  background:linear-gradient(135deg,#E8C96A,#C9A84C);
-  color:#1A2340;padding:8px 16px;
+  background:linear-gradient(135deg,#4FD0CD,#1FBBB8);
+  color:#0C2F30;padding:8px 16px;
   border-radius:32px;
-  box-shadow:0 4px 20px rgba(201,168,76,0.4);
+  box-shadow:0 4px 20px rgba(31,187,184,0.4);
   text-decoration:none;font-family:'Noto Sans KR',sans-serif;
   font-size:0.78rem;font-weight:700;letter-spacing:0.04em;
   transition:all 0.25s;
 }
-.chat-float:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,0.5);}
+.chat-float:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(31,187,184,0.5);}
 .chat-float-icon{font-size:1.1rem;flex-shrink:0;}
 @media(max-width:900px){.chat-float{bottom:16px;right:16px;padding:6px 12px;font-size:0.72rem;}.chat-float img{width:18px!important;height:18px!important;}}
 </style>
@@ -1144,21 +1144,21 @@ document.addEventListener('DOMContentLoaded',function(){
 </a>
 
 <!-- SEO 콘텐츠 섹션 (모바일 친화 · footer 직전 · 메인 비주얼 영향 X) -->
-<section class="seo-bottom" style="background:#fff;padding:60px 5%;border-top:1px solid #F5E9C8;">
+<section class="seo-bottom" style="background:#fff;padding:60px 5%;border-top:1px solid #F5E9C8;--gold:#0A6E71;--gold-light:#0E8A87">
   <div style="max-width:900px;margin:0 auto;">
-    <h2 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:#1A2340;margin-bottom:20px;">항공사 승무원 면접, 첫인상이 합격을 결정합니다</h2>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:#0C2F30;margin-bottom:20px;">항공사 승무원 면접, 첫인상이 합격을 결정합니다</h2>
     <p style="line-height:1.9;color:#4A4438;margin-bottom:20px;font-size:0.95rem;">에미레이트 항공·카타르 항공·싱가폴항공·캐세이퍼시픽·플라이두바이·에티하드 등 항공사 면접관은 지원자의 워킹·미소·시선·인사 톤을 그 자리에서 판단합니다. 사전 훈련 없이는 자연스럽게 만들어지지 않는 디테일입니다. 원더풀크루는 7년차 에미레이트 일등석 출신 대표가 13년간 직접 누적한 30,000건+ 코칭 케이스와 10,000건+ 실전 면접 데이터를 기반으로 합격 패턴을 체계화했습니다.</p>
     <p style="line-height:1.9;color:#4A4438;margin-bottom:32px;font-size:0.95rem;">단순 영어 시험 대비가 아닙니다. CV Drop 의 첫 인사말, Open Day 의 그룹 활동, Final Interview 의 Why 질문, 객실승무원 영어 스몰톡까지 — 항공사가 실제로 보는 디테일을 분 단위로 시뮬레이션합니다. AI 면접 코치는 24시간 모의면접을 제공하고, 1:1 코치 피드백은 영상 분석으로 워킹·표정·발음을 정밀 진단합니다.</p>
 
-    <h3 style="font-size:1.15rem;color:#1A2340;margin:40px 0 14px;font-weight:600;">어떤 항공사에 적용되나요</h3>
+    <h3 style="font-size:1.15rem;color:#0C2F30;margin:40px 0 14px;font-weight:600;">어떤 항공사에 적용되나요</h3>
     <p style="line-height:1.85;color:#4A4438;font-size:0.92rem;"><b>항공사</b>: 에미레이트 항공(Emirates), 카타르 항공(Qatar Airways), 싱가폴항공(Singapore Airlines), 캐세이퍼시픽(Cathay Pacific), 플라이두바이(flydubai), 에티하드(Etihad), 핀에어(Finnair), KLM, 루프트한자(Lufthansa), 리야드 에어(Riyadh Air), 에어아시아(AirAsia)<br><b>국내항공사</b>: 대한항공, 아시아나항공, 에어로케이, 에어부산, 에어서울, 에어프레미아, 제주항공, 진에어, 티웨이항공, 이스타항공</p>
 
-    <h3 style="font-size:1.15rem;color:#1A2340;margin:40px 0 14px;font-weight:600;">자주 묻는 질문 (FAQ)</h3>
-    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#1A2340;">영어가 부족해도 항공사 승무원 면접 가능한가요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">항공사 면접은 영어 시험이 아닌 영어로 진행되는 인성·서비스 마인드 평가입니다. 토익 점수보다 자연스러운 스몰톡, 손님 응대 시나리오를 영어로 풀어내는 능력이 훨씬 중요합니다. 원더풀크루 AI 면접 코치는 항공사 면접관이 실제로 사용하는 질문 패턴 10,000건+ 을 학습해 회화 속도와 발음을 단계별로 끌어올립니다.</div></details>
-    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#1A2340;">CV Drop 과 Open Day 차이가 뭔가요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">CV Drop 은 호텔 행사장에서 면접관에게 영문 이력서를 직접 전달하며 30초~1분 스몰톡을 나누는 1차 컷오프 단계입니다. Open Day 는 그 이후 그룹 토론·롤플레잉·임팩트 게임 등 하루 종일 진행되는 종합 평가입니다. CV Drop 에서 인상 점수가 낮으면 Open Day 진입 자체가 불가하므로 첫 단계 준비가 결정적입니다.</div></details>
-    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#1A2340;">키 / 암리치 / 문신 기준은 항공사마다 다른가요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">네, 항공사별 기준이 다릅니다. 에미레이트는 암리치 212cm 도달, 카타르는 키 160cm 이상, 싱가폴항공은 문신 노출 부위 절대 불가 등 세부 기준이 있습니다. 원더풀크루 강의 영상에서 항공사별 정확한 기준을 정리해두었습니다.</div></details>
-    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#1A2340;">무료 체험 어떻게 시작하나요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">로그인만 하시면 AI 면접 코치·롤플레이·디스커션 등 핵심 기능 10회 무료 체험이 즉시 활성화됩니다. 신용카드 등록 없이 바로 시작 가능합니다.</div></details>
-    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#1A2340;">어떤 요금제를 골라야 하나요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">독학으로 면접 연습만 필요하면 베이직, AI 코치까지 풀로 활용하려면 엘리트, 1:1 사람 코치 피드백·강의 영상·라이브 클래스까지 모두 원하면 프리미엄을 추천드립니다. <a href="plans.html" style="color:#C9A84C;font-weight:600;">요금제 자세히 보기 →</a></div></details>
+    <h3 style="font-size:1.15rem;color:#0C2F30;margin:40px 0 14px;font-weight:600;">자주 묻는 질문 (FAQ)</h3>
+    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#0C2F30;">영어가 부족해도 항공사 승무원 면접 가능한가요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">항공사 면접은 영어 시험이 아닌 영어로 진행되는 인성·서비스 마인드 평가입니다. 토익 점수보다 자연스러운 스몰톡, 손님 응대 시나리오를 영어로 풀어내는 능력이 훨씬 중요합니다. 원더풀크루 AI 면접 코치는 항공사 면접관이 실제로 사용하는 질문 패턴 10,000건+ 을 학습해 회화 속도와 발음을 단계별로 끌어올립니다.</div></details>
+    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#0C2F30;">CV Drop 과 Open Day 차이가 뭔가요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">CV Drop 은 호텔 행사장에서 면접관에게 영문 이력서를 직접 전달하며 30초~1분 스몰톡을 나누는 1차 컷오프 단계입니다. Open Day 는 그 이후 그룹 토론·롤플레잉·임팩트 게임 등 하루 종일 진행되는 종합 평가입니다. CV Drop 에서 인상 점수가 낮으면 Open Day 진입 자체가 불가하므로 첫 단계 준비가 결정적입니다.</div></details>
+    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#0C2F30;">키 / 암리치 / 문신 기준은 항공사마다 다른가요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">네, 항공사별 기준이 다릅니다. 에미레이트는 암리치 212cm 도달, 카타르는 키 160cm 이상, 싱가폴항공은 문신 노출 부위 절대 불가 등 세부 기준이 있습니다. 원더풀크루 강의 영상에서 항공사별 정확한 기준을 정리해두었습니다.</div></details>
+    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#0C2F30;">무료 체험 어떻게 시작하나요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">로그인만 하시면 AI 면접 코치·롤플레이·디스커션 등 핵심 기능 10회 무료 체험이 즉시 활성화됩니다. 신용카드 등록 없이 바로 시작 가능합니다.</div></details>
+    <details style="border-bottom:1px solid #F5E9C8;padding:14px 0;"><summary style="cursor:pointer;font-weight:600;color:#0C2F30;">어떤 요금제를 골라야 하나요?</summary><div style="padding:12px 0 4px;color:#5A5048;line-height:1.85;font-size:0.92rem;">독학으로 면접 연습만 필요하면 베이직, AI 코치까지 풀로 활용하려면 엘리트, 1:1 사람 코치 피드백·강의 영상·라이브 클래스까지 모두 원하면 프리미엄을 추천드립니다. <a href="plans.html" style="color:var(--gold,#0A6E71);font-weight:600;">요금제 자세히 보기 →</a></div></details>
 
     <div class="rel-pages-wrap">
     <h3>관련 페이지</h3>
@@ -1231,15 +1231,15 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <!-- FOOTER -->
-<section class="seo-mega" style="background:#FAF7F0;padding:60px 5%;border-top:1px solid #F5E9C8;" id="seo-mega-career">
-  <details style="max-width:900px;margin:0 auto;background:#fff;border:1px solid #F5E9C8;border-radius:14px;padding:24px 30px;">
-    <summary style="cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.25rem;color:#1A2340;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;"><span style="color:#C9A84C;">📘</span> 승무원 진로 완벽 가이드 (FAQ · 연봉 · 자격 조건) <span style="font-size:0.7em;color:#5A5048;font-weight:400;margin-left:auto;">▼ 펼쳐서 읽기</span></summary>
+<section class="seo-mega" style="background:#FAF7F0;padding:60px 5%;border-top:1px solid #F5E9C8;--gold:#0A6E71;--gold-light:#0E8A87" id="seo-mega-career">
+  <details style="max-width:900px;margin:0 auto;background:#fff;border:1px solid #F5E9C8;border-radius:14px;padding:24px 30px;--gold:#0A6E71;--gold-light:#0E8A87">
+    <summary style="cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.25rem;color:#0C2F30;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;"><span style="color:var(--gold,#0A6E71);">📘</span> 승무원 진로 완벽 가이드 (FAQ · 연봉 · 자격 조건) <span style="font-size:0.7em;color:#5A5048;font-weight:400;margin-left:auto;">▼ 펼쳐서 읽기</span></summary>
     <div style="margin-top:24px;color:#4A4438;line-height:1.95;font-size:0.94rem;"><p>승무원(객실승무원·스튜어디스)은 한국에서 가장 인기 있는 직업 중 하나입니다. 매년 수만 명이 대한항공·아시아나·항공사 채용에 도전하지만 합격률은 매우 낮습니다. 원더풀크루는 7년차 에미레이트 일등석 출신 대표가 13년간 누적한 30,000건+ 코칭 케이스로 22개국 1,000명+ 합격생을 배출한 승무원 면접 전문 플랫폼입니다.</p>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">Q. 승무원 되는 법은?</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">Q. 승무원 되는 법은?</h2>
 <p>승무원 채용은 항공사별로 절차가 다르지만 공통적으로 <b>서류전형 → 면접(1~3단계) → 영어/체력 시험 → 신체검사 → 최종 합격</b> 단계입니다. 항공사(에미레이트·카타르·싱가폴 등) 는 Open Day 또는 CV Drop 행사에서 즉석 면접으로 1차 컷오프하고, 국내항공사(대한항공·아시아나·진에어·티웨이·제주항공 등) 는 정기 공채 + 다단계 면접입니다.</p>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">Q. 승무원 연봉·월급은?</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">Q. 승무원 연봉·월급은?</h2>
 <ul style="margin:8px 0 18px 18px;line-height:1.95;">
   <li><b>항공사 (에미레이트·카타르)</b>: 초봉 약 4,000~5,000만원 + 비과세 숙소·식비 포함 실수령 6,000만원 이상</li>
   <li><b>대한항공·아시아나</b>: 신입 약 3,500만원, 경력 5년차 약 5,500만원</li>
@@ -1247,7 +1247,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <li>국제선·야간·비행 시간에 따라 수당 추가 → 실수령액 큰 차이</li>
 </ul>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">Q. 승무원 자격 조건은?</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">Q. 승무원 자격 조건은?</h2>
 <ul style="margin:8px 0 18px 18px;line-height:1.95;">
   <li><b>나이</b> — 국내 일반 만 22~28세, 항공사 만 21~38세 (제한 없는 곳도)</li>
   <li><b>키·암리치</b> — 에미레이트 암리치 212cm, 카타르 키 160cm 이상, 싱가폴 158cm 이상, 국내 158~163cm</li>
@@ -1256,10 +1256,10 @@ document.addEventListener('DOMContentLoaded',function(){
   <li><b>건강</b> — 시력 0.6 이상 (교정 가능), 색각 정상, 청력 정상, 수영 (아시아나·일부 항공사)</li>
 </ul>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">Q. 승무원 학원 / 승무원 학과 가야 하나?</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">Q. 승무원 학원 / 승무원 학과 가야 하나?</h2>
 <p>승무원 학과는 항공서비스과·항공운항서비스과 등 전문대 위주로 개설돼 있으며 졸업장이 합격을 보장하지는 않습니다. <b>실제 합격을 결정하는 건 학과/학원 출신이 아닌 본인의 면접 준비도</b> 입니다. 원더풀크루는 학원 1:1 코칭의 부담스러운 비용 없이 AI 면접 코치 + 1:1 영상 분석 + 강의 영상으로 합격 트레이닝을 제공합니다.</p>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">Q. 항공사 vs 국내항공사 어디가 좋은가?</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">Q. 항공사 vs 국내항공사 어디가 좋은가?</h2>
 <ul style="margin:8px 0 18px 18px;line-height:1.95;">
   <li><b>항공사 장점</b>: 높은 연봉, 글로벌 경험, 비과세 숙소, 다양한 노선</li>
   <li><b>항공사 단점</b>: 가족과 떨어짐, 외국 베이스 거주, 영어 회화 필수</li>
@@ -1267,13 +1267,13 @@ document.addEventListener('DOMContentLoaded',function(){
   <li><b>국내항공사 단점</b>: 연봉 낮은 편, 합격 컷 매우 높음</li>
 </ul>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">Q. 객실승무원과 스튜어디스 차이는?</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">Q. 객실승무원과 스튜어디스 차이는?</h2>
 <p>같은 직업입니다. <b>"스튜어디스(Stewardess)"</b> 는 옛 표현으로 여성 승무원만 지칭, <b>"객실승무원(Cabin Crew)"</b> 또는 <b>"승무원"</b> 이 현대 공식 명칭이며 남녀 구분 없이 사용합니다. 항공사는 거의 모두 "Cabin Crew" 라는 명칭을 사용합니다.</p>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">Q. 남승무원도 채용하나요?</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">Q. 남승무원도 채용하나요?</h2>
 <p>네, 모든 항공사가 남녀 구분 없이 채용합니다. 항공사는 남승무원 비중 약 30~40%, 국내항공사도 점차 남승무원 채용 확대 중입니다. 단 그루밍·영어 회화 기준은 동일합니다.</p>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">Q. 비행기 승무원 준비, 언제부터 시작?</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">Q. 비행기 승무원 준비, 언제부터 시작?</h2>
 <ul style="margin:8px 0 18px 18px;line-height:1.95;">
   <li><b>고등학생</b> — 영어 회화·서비스 마인드 기초 다지기</li>
   <li><b>대학 재학</b> — 영어 회화 집중 + 서비스 알바 경험</li>
@@ -1281,13 +1281,13 @@ document.addEventListener('DOMContentLoaded',function(){
   <li><b>30대 도전</b> — 항공사 가능 (만 38세까지)</li>
 </ul>
 
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#1A2340;margin:28px 0 12px;">함께 보면 좋은 자료</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.18rem;color:#0C2F30;margin:28px 0 12px;">함께 보면 좋은 자료</h2>
 <ul style="margin:8px 0 18px 18px;line-height:1.95;">
-  <li><a href="leveltest.html" style="color:#C9A84C;font-weight:600;">나에게 맞는 항공사 진단 →</a></li>
-  <li><a href="jobs.html" style="color:#C9A84C;font-weight:600;">실시간 항공사 채용 정보 →</a></li>
-  <li><a href="curriculum.html" style="color:#C9A84C;font-weight:600;">항공사별 합격 커리큘럼 →</a></li>
-  <li><a href="ai-coach.html" style="color:#C9A84C;font-weight:600;">AI 면접 코치 무료 체험 →</a></li>
-  <li><a href="plans.html" style="color:#C9A84C;font-weight:600;">요금제 안내 →</a></li>
+  <li><a href="leveltest.html" style="color:var(--gold,#0A6E71);font-weight:600;">나에게 맞는 항공사 진단 →</a></li>
+  <li><a href="jobs.html" style="color:var(--gold,#0A6E71);font-weight:600;">실시간 항공사 채용 정보 →</a></li>
+  <li><a href="curriculum.html" style="color:var(--gold,#0A6E71);font-weight:600;">항공사별 합격 커리큘럼 →</a></li>
+  <li><a href="ai-coach.html" style="color:var(--gold,#0A6E71);font-weight:600;">AI 면접 코치 무료 체험 →</a></li>
+  <li><a href="plans.html" style="color:var(--gold,#0A6E71);font-weight:600;">요금제 안내 →</a></li>
 </ul></div>
   </details>
 </section>
@@ -1370,12 +1370,12 @@ if(sideBtns&&heroSection){
 </script>
 
 <!-- 무료 라이브 모집 팝업 (추가 전용) -->
-<div id="wcLivePop" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(6,10,22,.72);align-items:center;justify-content:center;padding:20px;">
-  <div style="position:relative;max-width:430px;width:100%;background:#0B1222;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);">
+<div id="wcLivePop" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(11,122,120,.72);align-items:center;justify-content:center;padding:20px;--gold:#FFE3A0;--gold-light:#FFE9B5">
+  <div style="position:relative;max-width:430px;width:100%;background:#086361;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);--gold:#FFE3A0;--gold-light:#FFE9B5">
     <button id="wcLiveClose" aria-label="닫기" style="position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border:none;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:22px;line-height:1;cursor:pointer;">&times;</button>
     <a href="/landing" style="display:block;text-decoration:none;"><img src="/insta/insta-01.png?v=1" alt="원더풀크루 무료 라이브 클래스 - AI로 승무원 합격하기" style="width:100%;display:block;"></a>
     <div style="padding:18px 20px 22px;text-align:center;">
-      <a href="/landing" style="display:block;text-decoration:none;background:linear-gradient(135deg,#E8C96A,#C9A84C);color:#20264A;font-weight:800;font-size:19px;padding:15px;border-radius:14px;font-family:'Malgun Gothic','Noto Sans KR',sans-serif;">무료 라이브 클래스 신청하기 &rarr;</a>
+      <a href="/landing" style="display:block;text-decoration:none;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;font-weight:800;font-size:19px;padding:15px;border-radius:14px;font-family:'Malgun Gothic','Noto Sans KR',sans-serif;">무료 라이브 클래스 신청하기 &rarr;</a>
       <div style="margin-top:10px;color:#9FA9C4;font-size:14px;font-family:'Malgun Gothic','Noto Sans KR',sans-serif;">9월 20일(일) 오후 7시 · 온라인 · 무료</div>
     </div>
   </div>
@@ -1393,13 +1393,13 @@ if(sideBtns&&heroSection){
 </script>
 
 <!-- 에듀테크 우수상 수상 팝업 (추가 전용) -->
-<div id="wcAwardPop" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(6,10,22,.72);align-items:center;justify-content:center;padding:20px;">
-  <div style="position:relative;max-width:430px;width:100%;background:#FBF4E2;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35);">
+<div id="wcAwardPop" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(11,122,120,.72);align-items:center;justify-content:center;padding:20px;--gold:#FFE3A0;--gold-light:#FFE9B5">
+  <div style="position:relative;max-width:430px;width:100%;background:#FBF4E2;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35);--gold:#0A6E71;--gold-light:#0E8A87">
     <button id="wcAwardClose" aria-label="닫기" style="position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border:none;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:22px;line-height:1;cursor:pointer;">&times;</button>
     <img src="/images/award-edtech-korea-2026.png" alt="2026 에듀테크 코리아 어워드 제11회 에듀테크 비즈니스모델 공모전 우수상 수상" style="width:100%;display:block;">
     <div style="padding:20px 22px 24px;font-family:'Noto Serif KR',serif;">
-      <div style="color:#C9A84C;font-weight:700;font-size:26px;letter-spacing:.01em;font-family:'Noto Serif KR',serif;">🏆 수상 소식</div>
-      <div style="color:#1A2340;font-weight:700;font-size:19px;margin-top:6px;line-height:1.4;">2026 에듀테크 코리아 어워드<br>우수상 수상</div>
+      <div style="color:var(--gold,#0A6E71);font-weight:700;font-size:26px;letter-spacing:.01em;font-family:'Noto Serif KR',serif;">🏆 수상 소식</div>
+      <div style="color:#0C2F30;font-weight:700;font-size:19px;margin-top:6px;line-height:1.4;">2026 에듀테크 코리아 어워드<br>우수상 수상</div>
       <div style="color:#5A6480;font-size:14px;margin-top:10px;line-height:1.6;">승무원/글로벌 서비스직 취업 준비의 최선두에서 AI와 함께한 원더풀크루가 우수상을 수상했습니다.</div>
       <div style="text-align:right;margin-top:14px;"><a href="#" id="wcAwardHideToday" style="color:#8a94ab;font-size:12.5px;text-decoration:underline;">오늘 하루 보지 않기</a></div>
     </div>

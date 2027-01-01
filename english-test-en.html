@@ -26,9 +26,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 html,body{overflow-x:hidden;max-width:100vw;-webkit-text-size-adjust:100%;text-size-adjust:100%;}@media(max-width:768px){html{font-size:17px!important;}html.is-chrome{font-size:20.5px!important;}}img,video,iframe{max-width:100%;height:auto;}
-:root{--brand-primary:#C9A84C;--gold:#C9A84C;--gold-pale:#F5E9C8;--cream:#FAF7F0;--navy:#1A2340;--text-dark:#1A1A1A;--text-mid:#4A4438;--text-muted:#5A5048;}
-*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;}a{color:inherit;text-decoration:none;}
-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px;background:#fff;border-bottom:1px solid #EAEAEA;}
+:root{--brand-primary:#0A6E71;--gold:#0A6E71;--gold-pale:#F5E9C8;--cream:#FAF7F0;--navy:#0C2F30;--text-dark:#1A1A1A;--text-mid:#4A4438;--text-muted:#5A5048;}
+*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;--gold:#0A6E71;--gold-light:#0E8A87}a{color:inherit;text-decoration:none;}
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px;background:#fff;border-bottom:1px solid #EAEAEA;--gold:#0A6E71;--gold-light:#0E8A87}
 .nav-logo{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--navy);}.nav-logo span{color:var(--gold);}
 .nav-back{font-size:0.88rem;color:var(--text-muted);}
 .nav-back:hover{color:var(--navy);}
@@ -37,7 +37,7 @@ nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-co
 
 .q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
 .q-header-left,.q-header-right{font-size:1.2rem;color:#999;cursor:pointer;}
-.brand-logo{background:var(--navy);color:var(--brand-primary);padding:6px 14px;font-family:'DM Serif Display',serif;font-weight:700;letter-spacing:0.04em;font-size:0.88rem;border-radius:2px;}
+.brand-logo{background:#0B7A78;color:#FFE3A0;padding:6px 14px;font-family:'DM Serif Display',serif;font-weight:700;letter-spacing:0.04em;font-size:0.88rem;border-radius:2px;--gold:#FFE3A0;--gold-light:#FFE9B5}
 .brand-logo span{color:#fff;}
 
 .q-counter{font-family:'DM Serif Display',serif;font-size:1.6rem;color:#1A1A1A;font-weight:700;margin-bottom:22px;}
@@ -47,13 +47,13 @@ nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-co
 
 .options{display:flex;flex-direction:column;}
 .opt{padding:18px 20px;border-bottom:1px solid #EEE;display:flex;align-items:center;gap:16px;cursor:pointer;transition:background 0.15s;}
-.opt:hover{background:#FAFAFA;}
+.opt:hover{background:#FAFAFA;--gold:#0A6E71;--gold-light:#0E8A87}
 .opt-circle{width:20px;height:20px;border:1.5px solid #BBB;border-radius:50%;flex-shrink:0;position:relative;}
 .opt.sel .opt-circle{border-color:var(--brand-primary);border-width:2px;}
 .opt.sel .opt-circle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;background:var(--brand-primary);border-radius:50%;}
 .opt-text{font-size:0.94rem;color:#1A1A1A;}
 
-.progress{position:sticky;top:56px;background:#fff;height:4px;z-index:99;border-bottom:1px solid #EAEAEA;}
+.progress{position:sticky;top:56px;background:#fff;height:4px;z-index:99;border-bottom:1px solid #EAEAEA;--gold:#0A6E71;--gold-light:#0E8A87}
 .progress .bar{height:100%;background:var(--brand-primary);width:0%;transition:width 0.3s;}
 
 .btn-row{display:flex;gap:10px;margin-top:28px;justify-content:space-between;}
@@ -61,13 +61,13 @@ nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-co
 .btn:disabled{opacity:0.4;cursor:not-allowed;}
 .btn-primary{background:var(--brand-primary);color:#fff;flex:1;}
 .btn-primary:hover:not(:disabled){background:#B08A38;}
-.btn-secondary{background:#fff;color:var(--text-mid);border:1px solid #DDD;}
+.btn-secondary{background:#fff;color:var(--text-mid);border:1px solid #DDD;--gold:#0A6E71;--gold-light:#0E8A87}
 
 .intro{text-align:center;padding:50px 24px;}
 .intro .brand-logo{display:inline-block;margin-bottom:24px;}
 .intro h1{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--navy);margin-bottom:10px;line-height:1.3;}
 .intro .meta{font-size:0.92rem;color:var(--text-muted);line-height:1.8;margin-bottom:30px;}
-.intro .info-box{text-align:left;background:#fff;border:1px solid #EAEAEA;border-radius:8px;padding:20px 22px;margin-bottom:28px;font-size:0.88rem;color:var(--text-mid);line-height:1.8;}
+.intro .info-box{text-align:left;background:#fff;border:1px solid #EAEAEA;border-radius:8px;padding:20px 22px;margin-bottom:28px;font-size:0.88rem;color:var(--text-mid);line-height:1.8;--gold:#0A6E71;--gold-light:#0E8A87}
 .intro .info-box b{color:var(--navy);}
 .intro .start-btn{padding:16px 48px;background:var(--brand-primary);color:#fff;border:none;border-radius:6px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:0.02em;}
 .intro .start-btn:hover{background:#B08A38;}
@@ -79,7 +79,7 @@ nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-co
 .result-hero .score span{font-size:1.2rem;color:var(--text-muted);}
 .result-hero .grade{font-size:0.96rem;color:var(--text-mid);margin-bottom:20px;}
 .review-list{margin-top:28px;}
-.review-item{background:#fff;border:1px solid #EAEAEA;border-radius:8px;padding:18px 20px;margin-bottom:12px;}
+.review-item{background:#fff;border:1px solid #EAEAEA;border-radius:8px;padding:18px 20px;margin-bottom:12px;--gold:#0A6E71;--gold-light:#0E8A87}
 .review-item .num{font-size:0.76rem;color:var(--text-muted);font-weight:700;letter-spacing:0.08em;margin-bottom:6px;}
 .review-item .q{font-size:0.9rem;color:var(--text-dark);line-height:1.6;margin-bottom:10px;}
 .review-item .ans{font-size:0.86rem;line-height:1.7;}
@@ -89,13 +89,13 @@ nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-co
 @media(max-width:600px){.wrap{padding:20px 12px 40px;max-width:100%;}.q-counter{font-size:1.4rem;}.intro{padding:30px 10px;}.intro .info-box{padding:14px 12px;}.test-mode-grid{gap:10px!important;}.test-mode-grid button{padding:28px 10px!important;min-height:160px!important;}.test-mode-grid button>div:first-child{font-size:1.08rem!important;margin-bottom:8px!important;}.test-mode-grid button>div:last-child{font-size:0.82rem!important;}}
 /* WC-EN-NAV-FIX-V4 */@media(max-width:768px){html,body{overflow-x:hidden!important;max-width:100vw!important;width:100%!important;}nav{flex-wrap:wrap!important;height:auto!important;min-height:auto!important;padding:6px 10px!important;gap:4px!important;width:100vw!important;max-width:100vw!important;box-sizing:border-box!important;align-items:center!important;justify-content:space-between!important;}.nav-logo{font-size:1.15rem!important;flex-shrink:0!important;letter-spacing:0!important;white-space:nowrap!important;}.nav-links{display:none!important;}nav>div:last-child{flex-basis:100%!important;width:100%!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:center!important;gap:6px!important;margin:4px 0 0 0!important;padding:0!important;}nav>div:last-child>a{font-size:0.72rem!important;padding:5px 10px!important;letter-spacing:0!important;white-space:nowrap!important;flex-shrink:0!important;border-radius:14px!important;}nav>div:last-child>a.nav-cta{font-size:0.74rem!important;padding:6px 14px!important;}nav>div:last-child>a:last-child{font-size:0.66rem!important;padding:4px 8px!important;border-radius:12px!important;}}@media(max-width:380px){.nav-logo{font-size:1rem!important;}nav>div:last-child>a{font-size:0.66rem!important;padding:5px 8px!important;}nav>div:last-child>a.nav-cta{font-size:0.68rem!important;padding:5px 11px!important;}nav>div:last-child>a:last-child{font-size:0.6rem!important;padding:3px 7px!important;}}nav>div:last-child{flex-shrink:0!important;gap:6px!important;margin-left:auto!important;}nav>div:last-child>a{font-size:0.72rem!important;padding:5px 10px!important;letter-spacing:0!important;white-space:nowrap!important;}nav>div:last-child>a.nav-cta,nav>div:last-child>a[href*="login"],nav>div:last-child>a[href*="my-progress"],nav>div:last-child>a.wc-my-btn{font-size:0.72rem!important;padding:5px 10px!important;}nav>div:last-child>a[href="index.html"]:not(.nav-logo),nav>div:last-child>a[href="resume-guide.html"],nav>div:last-child>a[href$=".html"]:not([href*="leveltest"]):not([href*="login"]):not([href*="my-progress"]){font-size:0.62rem!important;padding:3px 7px!important;}.nav-logo{font-size:1.1rem!important;flex-shrink:0!important;}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-client.js?v=8"></script>
+<script src="js/supabase-client.js?v=9"></script>
 <script src="js/auth-gate.js?v=9"></script>
-<script src="js/free-trial.js?v=24"></script>
+<script src="js/free-trial.js?v=25"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WonderfulCrew","item":"https://www.wonderfulcrew.com/"},{"@type":"ListItem","position":2,"name":"Practice"},{"@type":"ListItem","position":3,"name":"English Test","item":"https://www.wonderfulcrew.com/english-test-en"}]}
 </script>
-<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1A2340"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"></head>
+<!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1FBBB8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"></head>
 <body>
 
 <nav>
@@ -112,15 +112,15 @@ nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-co
     <h1>English Test<br><span style="color:var(--brand-primary);">Cabin Crew Edition</span></h1>
     <div class="info-box" style="text-align:center;padding-top:8px;">
       <div class="test-mode-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch;">
-        <button onclick="startTest('vocab')" style="background:#fff;border:2px solid var(--brand-primary);border-radius:12px;padding:36px 14px;cursor:pointer;font-family:inherit;transition:all 0.15s;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;white-space:nowrap;">
+        <button onclick="startTest('vocab')" style="background:#fff;border:2px solid var(--brand-primary);border-radius:12px;padding:36px 14px;cursor:pointer;font-family:inherit;transition:all 0.15s;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;white-space:nowrap;--gold:#0A6E71;--gold-light:#0E8A87">
           <div style="font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--navy);font-weight:700;margin-bottom:10px;">① Vocabulary Test</div>
           <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.5;">30 questions<br>Fill in the blanks</div>
         </button>
-        <button onclick="startTest('grammar')" style="background:#fff;border:2px solid var(--brand-primary);border-radius:12px;padding:36px 14px;cursor:pointer;font-family:inherit;transition:all 0.15s;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;white-space:nowrap;">
+        <button onclick="startTest('grammar')" style="background:#fff;border:2px solid var(--brand-primary);border-radius:12px;padding:36px 14px;cursor:pointer;font-family:inherit;transition:all 0.15s;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;white-space:nowrap;--gold:#0A6E71;--gold-light:#0E8A87">
           <div style="font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--navy);font-weight:700;margin-bottom:10px;">② Grammar Test</div>
           <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.5;">20 questions<br>Multiple choice</div>
         </button>
-        <button onclick="startTest('reading')" style="background:#fff;border:2px solid var(--brand-primary);border-radius:12px;padding:36px 14px;cursor:pointer;font-family:inherit;transition:all 0.15s;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;white-space:nowrap;">
+        <button onclick="startTest('reading')" style="background:#fff;border:2px solid var(--brand-primary);border-radius:12px;padding:36px 14px;cursor:pointer;font-family:inherit;transition:all 0.15s;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;white-space:nowrap;--gold:#0A6E71;--gold-light:#0E8A87">
           <div style="font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--navy);font-weight:700;margin-bottom:10px;">③ Reading Test</div>
           <div style="font-size:0.88rem;color:var(--text-muted);line-height:1.5;">1 passage<br>8 questions</div>
         </button>
@@ -133,7 +133,7 @@ nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-co
 <div class="wrap" id="screen-passage" style="display:none;">
   <div class="q-counter" style="margin-bottom:10px;">READING PASSAGE</div>
   <h2 style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:14px;">Dolphins — Deep Thinkers?</h2>
-  <div style="background:#fff;border:1px solid var(--gold-pale);border-radius:8px;padding:22px 24px;font-size:0.9rem;line-height:1.9;color:var(--text-dark);max-height:55vh;overflow-y:auto;">
+  <div style="background:#fff;border:1px solid var(--gold-pale);border-radius:8px;padding:22px 24px;font-size:0.9rem;line-height:1.9;color:var(--text-dark);max-height:55vh;overflow-y:auto;--gold:#0A6E71;--gold-light:#0E8A87">
     <p style="margin-bottom:14px;">Dolphins have invented a range of feeding strategies that more than match the diversity of habitats in which they live. In an estuary off the coast of Brazil, tucuxi dolphins are regularly seen capturing fish by "tail whacking". They flick a fish up to 9 metres with their tail flukes and then pick the stunned prey from the water surface. Peale's dolphins in the Straits of Magellan off Patagonia forage in kelp beds, using seaweed to disguise their approach. In Galveston Bay, Texas, certain female bottlenose dolphins and their young follow shrimp boats — swimming into the shrimp nets to take live fish and then wriggling out again, a skill requiring expertise to avoid entanglement.</p>
     <p style="margin-bottom:14px;">Dolphins can also use tools to solve problems. Scientists have observed a dolphin coaxing a reluctant moray eel out of its crevice by killing a scorpion fish and using its spiny body to poke at the eel. Off the western coast of Australia, bottlenose dolphins place sponges over their snouts, which protects them from the spines of stonefish and stingrays as they forage over shallow seabeds.</p>
     <p style="margin-bottom:14px;">A dolphin's ability to invent novel behaviours was tested in a famous experiment by the renowned expert Karen Pryor. Two rough-toothed dolphins were rewarded whenever they came up with a new behaviour. It took just a few trials for both dolphins to realise what was required. A similar trial was set up with humans — they took about as long as the dolphins to figure out what was expected.</p>
@@ -348,31 +348,31 @@ function showResult(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
-<section class="seo-tips" style="background:#fff;padding:40px 5%;border-top:1px solid #F5E9C8;">
-  <details style="max-width:900px;margin:0 auto;background:#FAF7F0;border:1px solid #F5E9C8;border-radius:14px;padding:22px 28px;">
-    <summary style="cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.2rem;color:#1A2340;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;"><span style="color:#C9A84C;">✨</span> WonderfulCrew's Airline English Test Success Tips <span style="font-size:0.7em;color:#5A5048;font-weight:400;margin-left:auto;">▼ Click to expand</span></summary>
+<section class="seo-tips" style="background:#fff;padding:40px 5%;border-top:1px solid #F5E9C8;--gold:#0A6E71;--gold-light:#0E8A87">
+  <details style="max-width:900px;margin:0 auto;background:#FAF7F0;border:1px solid #F5E9C8;border-radius:14px;padding:22px 28px;--gold:#0A6E71;--gold-light:#0E8A87">
+    <summary style="cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.2rem;color:#0C2F30;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;"><span style="color:var(--gold,#0A6E71);">✨</span> WonderfulCrew's Airline English Test Success Tips <span style="font-size:0.7em;color:#5A5048;font-weight:400;margin-left:auto;">▼ Click to expand</span></summary>
     <div style="margin-top:22px;color:#4A4438;line-height:1.9;font-size:0.94rem;">
       <p>English-test formats differ entirely from carrier to carrier. Knowing the format in advance is what separates pass from fail.</p>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">Format by Carrier</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">Format by Carrier</h2>
 <ul style="margin:8px 0 16px 18px;line-height:1.9;">
   <li><b>Qatar Airways</b> — Grammar multiple choice + Vocabulary + Word Shooting (oral)</li>
   <li><b>Emirates</b> — Short essay + scenario response</li>
   <li><b>Singapore Airlines</b> — Listening + comprehension</li>
   <li><b>Cathay Pacific</b> — Video interview + written test</li>
 </ul>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">Time Strategy</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">Time Strategy</h2>
 <ul style="margin:8px 0 16px 18px;line-height:1.9;">
   <li>Multiple choice: flag unfamiliar questions and move on</li>
   <li>Essay: 5 minutes to structure, 25 minutes to write, 5 minutes to review</li>
   <li>Listening: do not panic if you miss a phrase on the first pass</li>
 </ul>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">What Matters More Than a Score</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">What Matters More Than a Score</h2>
 <p>Airline English tests rarely have a published cutoff. Evaluation combines interviewer impressions and test scores, so a weaker test result can still be recovered in the interview that follows. Never give up midway.</p>
-<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#1A2340;margin:24px 0 10px;">Related Resources</h2>
+<h2 style="font-family:'DM Serif Display',serif;font-size:1.15rem;color:#0C2F30;margin:24px 0 10px;">Related Resources</h2>
 <ul style="margin:8px 0 16px 18px;line-height:1.9;">
-  <li><a href="english-interview-en.html" style="color:#C9A84C;font-weight:600;">Airline English Interview Guide →</a></li>
-  <li><a href="word-shooting-en.html" style="color:#C9A84C;font-weight:600;">Word Shooting Practice →</a></li>
-  <li><a href="daily-english-en.html" style="color:#C9A84C;font-weight:600;">Daily English Shadowing →</a></li>
+  <li><a href="english-interview-en.html" style="color:var(--gold,#0A6E71);font-weight:600;">Airline English Interview Guide →</a></li>
+  <li><a href="word-shooting-en.html" style="color:var(--gold,#0A6E71);font-weight:600;">Word Shooting Practice →</a></li>
+  <li><a href="daily-english-en.html" style="color:var(--gold,#0A6E71);font-weight:600;">Daily English Shadowing →</a></li>
 </ul>
     </div>
   </details>

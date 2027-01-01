@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), hero = $('#vhero'), cv = $('#vh-cv'), 
 const ss = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 // 날아가는 길: 문(door)을 지나 일터 안을 보며 걷다가 면접관(rs)을 만난다
 const CREW = { door: 1.75, rs: 3.15, end: 3.85, ms: 5400 }, OTHER = { door: 1.75, rs: 3.15, end: 3.85, ms: 5400 };
-CREW.ms = 2600; OTHER.ms = 2400; // 폰과 컴퓨터, 두 언어 모두 같은 빠르기
+CREW.ms = 3900; OTHER.ms = 3900; // 폰과 컴퓨터, 두 언어 모두 같은 빠르기
 // 면접 단계에서 뒤로 오면 섬이 아니라 그 일터의 면접관 앞으로 돌아온다
 const RESUME = history.state && history.state.fly, cover = RESUME ? document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:fixed;inset:0;z-index:5003;background:#FFFBF1;transition:opacity .3s' })) : null, uncover = () => { if (cover) { cover.style.opacity = 0; setTimeout(() => cover.remove(), 320); } };
 if (RESUME) setTimeout(uncover, 9000);
@@ -22,11 +22,12 @@ const CSS = `body.fly{overflow:hidden}body.fly #vh-cv{position:fixed!important;i
 
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 
-const go = () => import('/js/village3d.js?v=11').then(m => {
+const go = () => import('/js/land3d.js?v=1').then(m => {
   const v = m.default(cv), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
-  const size = () => { if (fl) return; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; v.size(W, H, Math.min(devicePixelRatio || 1, 1.25)); };
+  const size = () => { if (fl) return; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; v.size(W, H, Math.min(devicePixelRatio || 1, 1.5)); };
   let fl = null; // 비행 중: {id, K, p, vel(방향), top0, h0}
-  const put = L => { if (L) tags.forEach(a => { const q = L[a.dataset.id]; if (!q) return; a.style.setProperty('--x', q[0].toFixed(1) + 'px'); a.style.setProperty('--y', q[1].toFixed(1) + 'px'); }); };
+  // 이름표는 화면 밖으로 나가거나 서로 겹치지 않게 놓는다
+  const put = L => { if (!L) return; const set = []; tags.map(a => [L[a.dataset.id], a]).filter(q => q[0]).sort((a, b) => a[0][1] - b[0][1]).forEach(([q, a]) => { const w = a.vw || (a.vw = a.offsetWidth), x = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, q[0])); let y = Math.max(58, q[1]); for (const r of set) if (Math.abs(r[0] - x) < (r[2] + w) / 2 + 8 && Math.abs(r[1] - y) < 54) y = r[1] + 55; set.push([x, y, w]); a.style.setProperty('--x', x.toFixed(1) + 'px'); a.style.setProperty('--y', y.toFixed(1) + 'px'); }); };
   const draw = dt => { if (fl) return flight(dt); put(v.frame(0, 'crew', 5.14, 0, 0, clock)); };
   const loop = now => { raf = 0; const dt = Math.min(fl ? 90 : 34, Math.max(0, now - last)); last = now; if (!still) clock += dt / 1000; draw(dt); if (!document.hidden && (fl ? !fl.rest : !still && seen)) raf = requestAnimationFrame(loop); }, run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   size(); draw(0); hero.classList.add('on'); new ResizeObserver(() => { size(); run(); }).observe(cv); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) run(); }).observe(cv); document.addEventListener('visibilitychange', run); run();
@@ -55,7 +56,7 @@ const go = () => import('/js/village3d.js?v=11').then(m => {
     if (!room) return; hush(); const id = turn, q = SAY[line()], end = () => { if (id === turn) { room.c.level = null; room.c.set(0); } }; room.c.set(1);
     VoicePlay.play('/audio/village/' + q[0] + '.mp3', lv => { if (id === turn) room.c.level = () => { const s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; }).then(end, () => { if (id !== turn) return; const sec = q[1].length * (EN ? .07 : .12); room.c.say(sec); setTimeout(end, sec * 1000); });
   };
-  const prepare = () => ready || (ready = Promise.all([window.BizCast ? 0 : script('/js/biz-cast.js?v=20'), window.VoicePlay ? 0 : script('/js/voice-play.js?v=3'), window.JOBQ ? 0 : script('/js/job-q.js?v=1')]).then(() => {
+  const prepare = () => ready || (ready = Promise.all([window.BizCast ? 0 : script('/js/biz-cast.js?v=21'), window.VoicePlay ? 0 : script('/js/voice-play.js?v=3'), window.JOBQ ? 0 : script('/js/job-q.js?v=1')]).then(() => {
     room = new BizCast(cur.firstChild, { cast: 'crew', bg: ROOMS[at][1], scroll: 'live', layout: (W, H) => { const n = W < 760; return { bg: [.5, .5], c: [n ? .5 : .66, n ? Math.min(H * .8, W * 1.25) : Math.min(H * .84, W * .7)], s: null }; } });
     room.s.show = room.s.showT = 0; room.playing = false; return room.ready.then(() => { room.draw(); info(); });
   }));

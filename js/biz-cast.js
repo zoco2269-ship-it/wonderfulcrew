@@ -78,6 +78,7 @@
     biz: { c: { p: [0, 1], sz: [768, 864], piv: [285, 405], t: ['customer-upset', 'customer-happy'] }, s: { one: 1, p: [2, 3], sz: [848, 864], piv: [395, 405], t: ['staff-listen', 'staff-speak'] }, cw: { p: [10, 11], sz: [768, 864], piv: [400, 395], t: ['customer-w-upset', 'customer-w-happy'] } },
     job: { c: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [7, 7], sz: [768, 864], piv: [370, 425], t: ['applicant-confident', 'applicant-confident'] }, sw: { p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] } },
     duo: { c: { one: 1, still: 1, p: [14, 9], sz: [768, 864], piv: [385, 385], t: ['recruiter-m', 'recruiter-speak'] }, cw: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } },
+    peer: { c: { still: 1, p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] }, s: { p: [13, 13], sz: [768, 864], piv: [385, 400], t: ['applicant-w-confident', 'applicant-w-confident'] } },
     crew: { c: { one: 1, still: 1, p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] }, s: { p: [8, 9], sz: [768, 864], piv: [385, 365], t: ['recruiter-listen', 'recruiter-speak'] } }
   };
   function at(p, x) { for (var i = 1; i < p.length; i++) if (x <= p[i][0]) { var a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return p[p.length - 1][1]; }
@@ -102,7 +103,7 @@
     'void part(inout vec2 p,float x0,float x1,vec4 t,vec4 u){float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),q=open*13.*pow(max(0.,4.*s*(1.-s)),.7),y=p.y-T,R=32.;if(y>0.&&y<R){if(y<q){cov=smoothstep(0.,1.,y)*smoothstep(0.,1.,q-y);ink=mix(vec3(.9,.87,.84),vec3(.3,.08,.08),smoothstep(-.5,.5,y-min(3.2,q*.32)));ink=mix(ink,vec3(.78,.36,.34),smoothstep(7.5,9.5,y));}p.y=T+max(0.,y-q)*R/(R-q);}}' +
     // 그림 하나로 말하기: 아랫입술은 모양 그대로 내려가고 턱은 조금만 따라간다. 입 모양은 오므렸다 편다
     'void talk(inout vec2 p,float x0,float x1,vec4 t,vec4 u){float c0=(x0+x1)*.5,hw=(x1-x0)*.5,Y=crv(.5,t,u);vec2 d=vec2((p.x-c0)/(hw*1.9),(p.y-Y)/46.);float g=max(0.,1.-dot(d,d));p.x=c0+(p.x-c0)*(1.+pk*g*g);' +
-    'float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),q=open*17.*pow(4.*s*(1.-s),.75),y=p.y-T;if(y<=0.||y>95.)return;if(y<q){gap=vec3(s,y,smoothstep(0.,1.2,y)*smoothstep(0.,1.4,q-y));p.y=T+(y<q*.5?0.:.6);return;}' +
+    'float s=(p.x-x0)/(x1-x0);if(s<0.||s>1.)return;float T=crv(s,t,u),q=open*17.*pow(4.*s*(1.-s),one>1.5?1.15:.75),y=p.y-T;if(y<=0.||y>95.)return;if(y<q){gap=vec3(s,y,smoothstep(0.,1.2,y)*smoothstep(0.,1.4,q-y));p.y=T+(y<q*.5?0.:.6);return;}' +
     'float a1=20.+q,a2=57.+q*.4;p.y=T+(y<a1?y-q:y<a2?20.+(y-a1)*37./(a2-a1):57.+(y-a2)*38./(95.-a2));}' +
     // 얼굴 전체의 표정: 고개를 돌리면 가운데(코·눈)가 가장자리보다 더 움직이고, 눈썹·볼·눈동자가 말을 따라간다
     'float dome(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;float q=max(0.,1.-dot(d,d));return q*q;}' +
@@ -122,7 +123,7 @@
   // 배우 한 명. pose 0/1 = 고객(화남/만족) 또는 직원(듣기/말하기)
   function Actor(who) {
     this.p = who.p; this.sz = who.sz; this.piv = who.piv; this.t = who.t; this.one = !!who.one; this.still = !!who.still; this.pk = this.pw = this.pt = 0;
-    this.f = [0, 0, 0, 0, 0, 0]; this.ft = [0, 0, 0, 0, 0, 0]; this.br = this.gt = this.loud = 0;
+    this.f = [0, 0, 0, 0, 0, 0]; this.ft = [0, 0, 0, 0, 0, 0]; this.fv = [0, 0, 0, 0, 0, 0]; this.ov = 0; this.was = false; this.br = this.gt = this.loud = 0;
     this.pose = 0; this.mix = 0; this.open = 0; this.level = null; this.left = 0; this.syl = 0; this.want = 0; this.next = rnd(1.5, 3); this.bl = -1;
     this.a = this.at = this.av = this.n = this.nt = this.nv = this.l = 0; this.beat = 0; this.show = this.showT = 1;
   }
@@ -135,23 +136,27 @@
     if (this.level) this.want = this.level();
     else if (this.left > 0) { this.left -= dt; this.syl -= dt; if (this.syl <= 0) { this.syl = rnd(.09, .17); this.want = this.want > .45 ? rnd(.05, .3) : Math.random() < .1 ? 0 : rnd(.55, 1); if (this.left <= .12) this.want = 0; } }
     else this.want = 0;
-    this.open += (this.want - this.open) * Math.min(1, dt * (this.one ? this.want > this.open ? 17 : 12 : 20));
-    if ((this.pt -= dt) <= 0) { this.pt = rnd(.16, .34); this.pw = talk && this.one ? rnd(-.03, .2) : 0; } if (!talk) this.pw = 0; this.pk += (this.pw - this.pk) * Math.min(1, dt * 10);
+    // 정면 면접관: 모든 움직임을 용수철처럼 이어서, 갑자기 밀리거나 떨리지 않게 한다
+    if (this.still) { this.ov += ((this.want - this.open) * 530 - this.ov * 46) * Math.min(dt, .02); this.open = Math.max(0, Math.min(1, this.open + this.ov * Math.min(dt, .02))); }
+    else this.open += (this.want - this.open) * Math.min(1, dt * (this.one ? this.want > this.open ? 17 : 12 : 20));
+    if ((this.pt -= dt) <= 0) { this.pt = rnd(.16, .34); this.pw = talk && this.one ? this.still ? rnd(0, .09) : rnd(-.03, .2) : 0; } if (!talk) this.pw = 0; this.pk += (this.pw - this.pk) * Math.min(1, dt * (this.still ? 6 : 10));
+    // 말을 시작할 때 반갑게 고개를 숙였다 들고 눈을 한 번 깜빡인다
+    if (this.still && talk && !this.was) { this.nt = 9; this.at = 0; this.beat = .55; this.next = .5; this.ft[2] = 5; this.br = .7; } this.was = !!talk;
     // 고개: 말할 때는 강조하듯, 들을 때는 천천히. 스프링으로 부드럽게
     this.beat -= dt;
-    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; if (this.still) { this.at *= .3; this.nt *= talk ? .55 : .5; }
+    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; if (this.still) { this.at *= talk ? .5 : .4; this.nt *= talk ? .9 : .5; if (talk) this.beat += .25; }
       // 고개를 좌우·위아래로 아주 조금 돌린다. 말할 때는 더 자주
-      var g = this.still ? talk ? .75 : .6 : .6; this.ft[0] = g * (talk ? rnd(-5, 5) : rnd(-2, 2)); this.ft[1] = g * (talk ? rnd(-3, 2.5) : rnd(-1, 1.5)); }
-    var k = talk ? 38 : 16, c = 2 * Math.sqrt(k);
+      var g = this.still ? .12 : .6; this.ft[0] = g * (talk ? rnd(-5, 5) : rnd(-2, 2)); this.ft[1] = g * (talk ? rnd(-3, 2.5) : rnd(-1, 1.5)); }
+    var k = this.still ? talk ? 26 : 12 : talk ? 38 : 16, c = 2 * Math.sqrt(k);
     this.av += ((this.at - this.a) * k - this.av * c) * dt; this.a += this.av * dt;
     this.nv += ((this.nt - this.n) * k - this.nv * c) * dt; this.n += this.nv * dt;
     this.l += ((talk ? this.still ? 0 : .011 : 0) - this.l) * Math.min(1, dt * 2.5);
     // 힘주어 말하는 순간 눈썹이 올라가고, 웃는 볼은 입을 따라 움직인다. 눈동자는 가끔 살짝 움직였다 돌아온다
     this.loud += (this.open - this.loud) * Math.min(1, dt * 3);
-    if ((this.br -= dt) <= 0) { this.br = talk ? rnd(.35, .9) : rnd(1.6, 3.2); this.ft[2] = talk ? (Math.random() < .55 ? rnd(2.4, 5) : rnd(-.6, .6)) : (Math.random() < .3 ? 2.5 : 0); }
-    this.ft[3] = talk ? 1.8 + this.loud * 4.6 : 2 + Math.sin(t * .7) * .8;
-    if ((this.gt -= dt) <= 0) { var away = Math.random() < .35; this.gt = away ? rnd(.3, .6) : rnd(.9, 2.2); this.ft[4] = away ? rnd(-2.6, 2.6) : 0; this.ft[5] = away ? rnd(-1, .8) : 0; }
-    for (var i = 0; i < 6; i++) this.f[i] += (this.ft[i] - this.f[i]) * Math.min(1, dt * [4, 4, 8, 6, 26, 26][i]);
+    if ((this.br -= dt) <= 0) { this.br = talk ? rnd(.35, .9) : rnd(1.6, 3.2); this.ft[2] = talk ? (Math.random() < .55 ? this.still ? rnd(4, 7) : rnd(2.4, 5) : this.still ? rnd(.5, 1.5) : rnd(-.6, .6)) : (Math.random() < .3 ? 2.5 : 0); }
+    this.ft[3] = talk ? this.still ? 3.4 + this.loud * 4.6 : 1.8 + this.loud * 4.6 : 2 + Math.sin(t * .7) * .8;
+    if ((this.gt -= dt) <= 0) { var away = Math.random() < .35; this.gt = away ? rnd(.3, .6) : rnd(.9, 2.2); this.ft[4] = away ? rnd(-2.6, 2.6) : 0; this.ft[5] = away ? rnd(-1, .8) : 0; if (this.still) { this.ft[4] *= .5; this.ft[5] *= .5; } }
+    for (var i = 0; i < 6; i++) if (this.still) { var q = [6, 6, 13, 9, 20, 20][i], h = Math.min(dt, .03); this.fv[i] += ((this.ft[i] - this.f[i]) * q * q - this.fv[i] * 2 * q) * h; this.f[i] += this.fv[i] * h; } else this.f[i] += (this.ft[i] - this.f[i]) * Math.min(1, dt * [4, 4, 8, 6, 26, 26][i]);
     if (this.bl >= 0) { this.bl += dt; if (this.bl > .2) { this.bl = -1; this.next = Math.random() < .15 ? .12 : rnd(1.6, 4.2); } } else if ((this.next -= dt) <= 0) this.bl = 0;
     this.blink = this.bl < 0 ? 0 : Math.sin(Math.min(1, this.bl / .2) * Math.PI); this.blink = Math.min(1, this.blink * 1.35);
     this.breath = Math.sin(t * 1.5 + this.sz[0]) * (this.still ? 1.3 : 1.6);
@@ -186,8 +191,8 @@
     function quad(a, b) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     function actor(o, pos, tx) {
       if (!pos || o.show < .01) return; var h = pos[1], w = h * o.sz[0] / 864, e = 1 - Math.pow(1 - o.show, 3);
-      box(W * pos[0] - w * o.piv[0] / o.sz[0] + (1 - e) * W * .12, H - h + 8, w, h);
-      gl.uniform1f(U.mode, 1); gl.uniform4fv(U.fa, poses[o.p[0]]); gl.uniform4fv(U.fb, poses[o.p[1]]); gl.uniform1f(U.mixv, o.mix); gl.uniform1f(U.one, o.one ? 1 : 0); gl.uniform1f(U.pk, o.pk); gl.uniform4f(U.ex, o.f[0], o.f[1], o.f[2], o.f[3]); gl.uniform2f(U.gz, o.f[4], o.f[5]); gl.uniform1f(U.blink, o.blink || 0); gl.uniform1f(U.open, o.open); gl.uniform1f(U.ang, o.a); gl.uniform1f(U.nod, o.n);
+      box(W * pos[0] - w * o.piv[0] / o.sz[0] + (1 - e) * W * .12, pos[2] === undefined ? H - h + 8 : pos[2], w, h);
+      gl.uniform1f(U.mode, 1); gl.uniform4fv(U.fa, poses[o.p[0]]); gl.uniform4fv(U.fb, poses[o.p[1]]); gl.uniform1f(U.mixv, o.mix); gl.uniform1f(U.one, o.one ? o.still ? 2 : 1 : 0); gl.uniform1f(U.pk, o.pk); gl.uniform4f(U.ex, o.f[0], o.f[1], o.f[2], o.f[3]); gl.uniform2f(U.gz, o.f[4], o.f[5]); gl.uniform1f(U.blink, o.blink || 0); gl.uniform1f(U.open, o.open); gl.uniform1f(U.ang, o.a); gl.uniform1f(U.nod, o.n);
       gl.uniform1f(U.lean, o === self.c ? o.l : -o.l); gl.uniform1f(U.breath, o.breath || 0); gl.uniform1f(U.alpha, e); gl.uniform2f(U.sz, o.sz[0], o.sz[1]); gl.uniform2f(U.piv, o.piv[0], o.piv[1]); quad(tx[0], tx[1]);
     }
     function draw() {
@@ -212,6 +217,7 @@
       var k = who.cw ? 'c' : 's', x = woman && who[k + 'w'] || who[k], o = self[k]; self.asked = x; if (o.t === x.t) return Promise.resolve();
       return Promise.all(x.t.map(tex)).then(function () { if (self.asked !== x) return; o.p = x.p; o.sz = x.sz; o.piv = x.piv; o.t = x.t; if (!self.playing) self.draw(); });
     };
+    this.solid = function () { if (!soft) return; soft = false; cv.style.visibility = ''; if (pad) { pad.remove(); pad = null; } }; // 캔버스를 다른 칸으로 옮기기 전에 임시 그림판을 걷는다
     this.go = function () { last = performance.now(); go(); };
     this.draw = function () { bm = 1; [self.c, self.s].forEach(function (o) { o.mix = o.one ? 0 : o.pose; o.show = o.showT; }); draw(); };
     this.bg = function (n) { return tex(n).then(function (x) { bg = [bg[1], x]; bm = bg[0] ? 0 : 1; if (!self.playing) self.draw(); }); };

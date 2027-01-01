@@ -40,6 +40,13 @@ body:not(.on) .dock,body:not(.on) .me .who,body:not(.on) .mood{display:none}body
  #case{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr) auto;gap:8px;padding:8px;max-height:calc(100dvh - 160px);min-height:540px}.scene,.me{border-radius:20px}
  .who{left:10px;top:10px;font-size:1rem;padding:2px 12px}.mood{right:10px;top:10px;width:168px;padding:4px 12px 9px}.cap,#mine{left:10px;right:10px;bottom:10px;font-size:1.1rem;padding:10px 16px;border-radius:16px}
  #ph{gap:12px;padding:14px}#ph h1{font-size:1.5rem}#ph p{font-size:1.05rem}.btn{min-height:52px;padding:0 20px;font-size:1.05rem}.dock{padding:10px 12px;gap:12px;min-height:0}.dock .btn{padding:0 14px}#mic{width:56px;height:56px}#cState{font-size:1.08rem;line-height:1.3}#cHint{display:none}
+ /* 폰: 면접관을 화면 가득, 글은 아래 낮은 카드, 내 모습은 작은 창 */
+ .tabs,.back{display:none}#case{position:relative;display:flex;flex-direction:column;gap:8px;max-height:none;min-height:0;height:calc(100dvh - 116px)}.scene{flex:1}.me{flex:none}.scene .who,.me .who{display:none}
+ body:not(.on) .cap{display:none}#ph{position:static;padding:14px}#ph p br{display:none}#ph p b{display:block}
+ .mood{left:10px;right:auto;width:150px}
+ body.on .me{position:absolute;right:18px;top:18px;width:96px;height:128px;z-index:3;border-radius:16px;border:3px solid #fff;overflow:visible;box-shadow:0 8px 22px rgba(4,60,62,.25)}body.on #ph{display:none}body.on #cam,body.on .cand,body.on .cand img{border-radius:13px}body.on .cand{overflow:hidden}
+ body.on #mine{position:fixed;left:18px;right:18px;bottom:calc(102px + env(safe-area-inset-bottom))}#case:has(#mine:not(:empty)) .cap{display:none}
+ .cap,#mine{max-height:30%;font-size:1.1rem;line-height:1.4;padding:10px 16px}#mine{max-height:26dvh}.cap b{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -62,7 +69,7 @@ body:not(.on) .dock,body:not(.on) .me .who,body:not(.on) .mood{display:none}body
 <script src="/js/voice-play.js?v=1"></script>
 <script src="/js/biz-cast.js?v=20"></script>
 <script src="/js/job-q.js?v=1"></script>
-<script src="/js/biz-talk.js?v=11"></script>
+<script src="/js/biz-talk.js?v=12"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},cam=$('cam'),st=null;

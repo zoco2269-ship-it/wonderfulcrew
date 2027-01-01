@@ -20,7 +20,7 @@ const CSS = `body.fly{overflow:hidden}body.fly #vh-cv{position:fixed!important;i
 
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 
-const go = () => import('/js/village3d.js?v=9').then(m => {
+const go = () => import('/js/village3d.js?v=10').then(m => {
   const v = m.default(cv), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
   const size = () => { if (fl) return; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; v.size(W, H, Math.min(devicePixelRatio || 1, 1.25)); };
   let fl = null; // 비행 중: {id, K, p, vel(방향), top0, h0}

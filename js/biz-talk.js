@@ -15,7 +15,7 @@
   var jobN = +(location.search.match(/[?&]job=(\d+)/) || [])[1]; if (!D[jobN]) jobN = 0;
   var cast = new BizCast(cv, {
     cast: X.cast, w: WOMAN[jobN], bg: BG[jobN], lost: function () { box.classList.add('nogl'); }, tick: function () { mic.style.setProperty('--l', level.toFixed(2)); if (phase === 'hear') level += ((Math.random() * .5 + .15) - level) * .12; },
-    layout: function (W, H) { var h = Math.min(H * .86, W * .78), two = cast && cast.s.showT; return { bg: [.5, .5], c: [slide(X.mine ? .5 : two ? .3 : .44), h], s: X.photo ? null : [.77, h] }; }
+    layout: function (W, H) { var h = X.photo && W < 760 && H > W ? Math.min(H * .8, W * 1.3) : Math.min(H * .86, W * .78), two = cast && cast.s.showT; return { bg: [.5, .5], c: [slide(X.mine ? .5 : two ? .3 : .44), h], s: X.photo ? null : [.77, h] }; }
   });
   var sx = .44; function slide(to) { sx += (to - sx) * .08; if (!cast || !cast.playing) sx = to; return sx; }
   cast.s.show = cast.s.showT = 0; cast.ready.catch(function () { box.classList.add('nogl'); });

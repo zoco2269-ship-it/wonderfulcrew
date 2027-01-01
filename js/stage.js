@@ -40,7 +40,7 @@
   function lost() { document.body.classList.add('stage-flat'); }
   var cast = window.__cast = new BizCast(cv, {
     cast: peer ? 'peer' : 'duo', w: woman(), bg: scene(), tick: listen, lost: lost,
-    layout: function (W, H) { var on = room.classList.contains('active'), n = W < 760; if (on && H < W * (peer ? .62 : .45)) return { bg: [.5, .5], c: [peer ? .5 : .64, H * 1.4, H * .05], s: null }; return on ? { bg: [.5, .5], c: [.5, Math.min(H * .97, W * 1.95)], s: null } : { bg: [n ? .3 : .5, .5], c: [n ? .5 : peer ? .28 : .72, n ? H * .98 : Math.min(H * .92, W * .7)], s: null }; }
+    layout: function (W, H) { var on = room.classList.contains('active'), n = W < 760; if (on && H < W * (peer ? .62 : .45)) return { bg: [.5, .5], c: [peer ? (H < W * .45 ? .24 : .5) : .64, H * 1.4, H * .05], s: null }; return on ? { bg: [.5, .5], c: [.5, Math.min(H * .97, W * 1.95)], s: null } : { bg: [n ? .3 : .5, .5], c: [n ? .5 : peer ? .28 : .72, n ? H * .98 : Math.min(H * .92, W * .7)], s: null }; }
   });
   cast.s.show = cast.s.showT = 0; cast.ready.catch(lost);
   cast.playing = true; if (peer) cv.style.transform = 'scaleX(-1)'; // 말하는 입과 표정은 이 화면의 내용이라 컴퓨터의 '움직임 줄이기'와 상관없이 보여 준다

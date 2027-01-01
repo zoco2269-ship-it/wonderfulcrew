@@ -101,7 +101,7 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0);
   // 3D 마을을 먼저 준비하고, 안 되는 기기에서는 그림 마을을 보여 준다
   function flat() { load('town').then(function () { body.classList.add('ready'); CREW.forEach(function (g) { load(g.n); }); }, function () { body.classList.add('nogl'); }); }
-  import('/js/village3d.js?v=7').then(function (m) {
+  import('/js/village3d.js?v=8').then(function (m) {
     var c3 = $('v3'); v3 = m.default(c3); v3.size(W, H, Math.min(D, 1.3)); draw(); body.classList.add('ready', 'three'); need = true;
     var go = (location.search.match(/[?&]go=(\w+)/) || [])[1], jb = JOB.filter(function (j) { return j.id === go; })[0]; if (jb) { var gone = 0, walk = function () { if (gone) return; gone = 1; if (scrollY < 9) jb.b.click(); }; setTimeout(walk, 9000); v3.warm().then(function () { openRoom(); return room.ready; }).then(function () { setTimeout(walk, 400); }, walk); } else v3.warm().catch(function () { });
     c3.addEventListener('webglcontextlost', function (e) { e.preventDefault(); v3 = null; body.classList.remove('three'); mist.style.opacity = 0; flat(); });

@@ -422,6 +422,7 @@
             var AC = window.AudioContext || window.webkitAudioContext;
             var ac = new AC();
             var src = ac.createMediaStreamSource(st);
+            if (ac.state === 'suspended') { ac.resume().catch(function(){}); document.addEventListener('pointerdown', function(){ ac.resume().catch(function(){}); }, { once: true }); }
             analyser = ac.createAnalyser();
             analyser.fftSize = 512;
             src.connect(analyser);
@@ -459,6 +460,9 @@
     function analyze(){
       try {
         if (!box || box.style.display === 'none' || !isLive(videoEl)) return;
+        // 목소리 막대는 얼굴이 안 잡혀도, 준비 중에도 바로 움직인다
+        var vs = voiceScore();
+        if (vs != null) { ema.voice = (ema.voice == null) ? vs : (ema.voice * 0.5 + vs * 0.5); setBar('voice', ema.voice); }
         if (!landmarker) {
           // 모델 로딩 중 표시 — 값 없이 조용히 죽은 것처럼 보이는 상태 방지
           if (msgEl && !loadFailed) msgEl.textContent = MSG.loading;
@@ -477,7 +481,7 @@
         var smile = Math.max(0, Math.min(100, ((b.mouthSmileLeft || 0) + (b.mouthSmileRight || 0)) / 2 * 150));
         var gazeRaw = Math.max(b.eyeLookInLeft||0, b.eyeLookOutLeft||0, b.eyeLookInRight||0, b.eyeLookOutRight||0,
                                b.eyeLookUpLeft||0, b.eyeLookDownLeft||0, b.eyeLookUpRight||0, b.eyeLookDownRight||0);
-        var gaze = Math.max(0, Math.min(100, 100 * (1 - Math.max(0, gazeRaw - 0.2) / 0.4)));
+        var gaze = Math.max(0, Math.min(100, 100 * (1 - Math.max(0, gazeRaw - 0.08) / 0.55)));
         // 기울기 — 양쪽 눈꼬리 landmark(33, 263) 의 수평 각도
         var tilt = 100;
         try {
@@ -486,18 +490,14 @@
             var dx = lm[263].x - lm[33].x, dy = lm[263].y - lm[33].y;
             var deg = Math.abs(Math.atan2(dy, dx) * 180 / Math.PI);
             if (deg > 90) deg = Math.abs(180 - deg);
-            tilt = Math.max(0, Math.min(100, 100 - Math.max(0, deg - 3) * 9));
+            tilt = Math.max(0, Math.min(100, 100 - Math.max(0, deg - 1) * 6));
           }
         } catch(e) {}
-        var vs = voiceScore();
-
         ema.smile = (ema.smile == null) ? smile : (ema.smile * 0.6 + smile * 0.4);
         ema.gaze = (ema.gaze == null) ? gaze : (ema.gaze * 0.6 + gaze * 0.4);
         ema.tilt = (ema.tilt == null) ? tilt : (ema.tilt * 0.6 + tilt * 0.4);
-        if (vs != null) ema.voice = (ema.voice == null) ? vs : (ema.voice * 0.7 + vs * 0.3);
 
         setBar('smile', ema.smile); setBar('gaze', ema.gaze); setBar('tilt', ema.tilt);
-        if (ema.voice != null) setBar('voice', ema.voice);
         setPace();
         updateBubble(res.faceLandmarks && res.faceLandmarks[0], Math.round(ema.smile));
 
@@ -523,7 +523,7 @@
           ensureLandmarker();
           ensureAudio();
           if (pickModeAndPosition() && !loadFailed) box.style.display = 'block';
-          if (!analyzeTimer) analyzeTimer = setInterval(analyze, 350);
+          if (!analyzeTimer) analyzeTimer = setInterval(analyze, 160);
         } else {
           if (box) box.style.display = 'none';
           hideBubble();

@@ -138,6 +138,24 @@ class People {
   done() { for (const k in this.p) this.p[k].instanceMatrix.needsUpdate = true; }
 }
 
+// ── 크루즈선: 물이 담긴 작은 섬에 떠 있다 (뱃머리는 +x)
+function lagoon(b) {
+  const disc = (r1, r2, h, c, y, k) => b.add(new T.CylinderGeometry(r1, r2, h, 56), c, 0, y, 0, [0, 0, 0], [1, 1, .58], k);
+  disc(9.6, 9.1, .9, C.sand2, -.75); disc(9.1, 9.1, .1, '#BFE9EA', -.27); disc(8.7, 8.7, .12, '#79CDD3', -.25); disc(9.1, 5.6, 2.4, C.soil, -2.4); disc(5.6, 1.4, 2.6, C.rock, -4.9);
+  [[-7.6, 2.6, .5], [7.4, -3, .42], [8.2, 1.9, .34], [-8.3, -1.6, .4]].forEach(q => b.ball(q[2], C.leaf2, q[0], -.1, q[1], [1, .8, 1]));
+}
+function cruise(b) {
+  const deck = (x0, x1, w, n) => { const s = new T.Shape(); s.moveTo(x0, -w * .8); s.quadraticCurveTo(x0 - .3, 0, x0, w * .8); s.lineTo(x1 - n, w); s.quadraticCurveTo(x1 - n * .25, w * .72, x1, 0); s.quadraticCurveTo(x1 - n * .25, -w * .72, x1 - n, -w); s.closePath(); return s; };
+  const slab = (x0, x1, w, n, h, y, c, bev = .05) => b.add(new T.ExtrudeGeometry(deck(x0, x1, w, n), { depth: h, bevelEnabled: true, bevelSize: bev, bevelThickness: bev, bevelSegments: 3, curveSegments: 20 }), c, 0, y + h, 0, [PI / 2, 0, 0]);
+  slab(-6, 6.1, 1.42, 4.2, .5, -.3, C.mint); slab(-6.1, 6.6, 1.52, 4.4, 1.15, .28, C.white); slab(-6.1, 6.7, 1.56, 4.4, .07, 1.44, C.wood2, .02); [1, -1].forEach(s => b.box(8.2, .1, .05, C.coral, -1.8, .55, s * 1.56, .02));
+  for (let i = 0; i < 17; i++) [1, -1].forEach(s => b.cyl(.11, .11, .06, '#3E7F88', -5.5 + i * .46, .98, s * 1.57, 14, 'glass', [PI / 2, 0, 0]));
+  [[-5.4, 3.4, 1.3], [-5.2, 2.9, 1.2], [-4.9, 2.3, 1.08]].forEach((q, k) => { const y = 1.56 + k * .74; slab(q[0], q[1], q[2], 1.3, .6, y, C.white); slab(q[0] - .12, q[1] + .14, q[2] + .1, 1.4, .05, y + .66, k === 2 ? C.wood2 : C.cream, .02); const n = Math.floor((q[1] - q[0] - 1.4) / .5); for (let i = 0; i < n; i++) [1, -1].forEach(s => b.box(.34, .34, .05, i % 4 === 1 ? LIT : '#5FA7AE', q[0] + .5 + i * .5, y + .14, s * (q[2] + .04), .04, i % 4 === 1 ? 'solid' : 'glass')); });
+  b.box(1.5, .6, 1.9, C.white, 1.1, 3.82, 0, .14); b.box(.1, .3, 1.7, '#3E7F88', 1.86, 4, 0, .04, 'glass'); b.cyl(.04, .05, 1.3, C.white, .9, 4.4, 0, 8); b.ball(.16, C.white, .9, 5.15, 0); b.box(.08, .1, 1, C.coral, .9, 5.3, 0, .02);
+  [[-2.6, 1], [-3.9, .84]].forEach(q => { b.cyl(.44 * q[1], .56 * q[1], 1.5 * q[1], C.mint, q[0], 3.8, 0, 28); b.cyl(.47 * q[1], .49 * q[1], .24 * q[1], C.white, q[0], 3.8 + .86 * q[1], 0, 28); b.cyl(.38 * q[1], .44 * q[1], .14, C.dark, q[0], 3.8 + 1.48 * q[1], 0, 28); });
+  b.box(1.5, .1, 1, C.white, -.7, 3.82, 0, .05); b.box(1.3, .06, .8, '#79CDD3', -.7, 3.88, 0, .03, 'glass'); [1, -1].forEach(s => { for (let i = 0; i < 4; i++) { b.add(new T.CapsuleGeometry(.14, .5, 4, 10), C.coral, -4.3 + i * 1.5, 2.26, s * 1.52, [0, 0, PI / 2]); b.box(.5, .1, .2, C.white, -4.3 + i * 1.5, 2.34, s * 1.52, .04); } });
+  for (let i = 0; i < 3; i++) { b.cyl(.02, .02, .5, C.wood, 4 + i * .5, 1.5, i % 2 ? .35 : -.35, 6); b.add(new T.ConeGeometry(.3, .18, 12), [C.coral, C.yellow, C.mint][i], 4 + i * .5, 2.06, i % 2 ? .35 : -.35); }
+}
+
 export default function (cv) {
   const gl = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.shadowMap.autoUpdate = false; let odd = 0; gl.toneMapping = T.NoToneMapping;
   const env = new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture, town = new T.Scene(), cab = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .05, 400);
@@ -169,6 +187,9 @@ export default function (cv) {
   const flag = new T.Mesh(new T.PlaneGeometry(1.5, .85, 14, 4), plain(C.coral, { side: 2 })), fp = flag.geometry.attributes.position; flag.position.set(4.75, 5.3, -8.6); flag.castShadow = true; town.add(flag); const pole = new Batch(); pole.cyl(.05, .06, 5.9, C.white, 4, 0, -8.6, 8); town.add(pole.build());
   const cup = mkc(q => { q.cyl(.5, .36, .8, C.white, 0, 0, 0, 24); q.cyl(.45, .45, .05, C.wood, 0, .77, 0, 24); q.add(new T.TorusGeometry(.24, .07, 10, 20), C.white, .55, .42, 0); q.cyl(.7, .7, .07, C.mint, 0, -.07, 0, 24); }); cup.position.set(-2.6, 4.05, 8.6); const steam = Array.from({ length: 4 }, () => { const m = new T.Mesh(new T.SphereGeometry(.15, 10, 8), new T.MeshBasicMaterial({ color: '#fff', transparent: true })); town.add(m); return m; });
 
+  // 크루즈선
+  B.job9 = [-34.5, -2, null, 5.6]; RY.job9 = 1; const sea = new Batch(); lagoon(sea); const isle = sea.build(), ship = mkc(cruise); ship.removeFromParent(); ship.scale.setScalar(1.15); isle.add(ship); isle.rotation.y = RY.job9; town.add(isle); const moor = () => { const n = W / H < 1.55; B.job9[0] = n ? -16 : -34.5; B.job9[1] = n ? 21.5 : -2; isle.position.set(B.job9[0], n ? -5 : -.6, B.job9[1]); isle.scale.setScalar(n ? .72 : .78); };
+
   // 비행기 안
   const ci = new Batch(), LEN = 21; ci.box(LEN + 4, .1, 3.9, '#B9A98F', LEN / 2 - 1.4, -.1, 0, 0); ci.box(LEN + 3, .02, .74, '#C9B08C', LEN / 2 - 1, 0, 0, 0);[-.37, .37].forEach(z => ci.box(LEN, .025, .03, '#FFF3CF', LEN / 2 + 1, 0, z, 0, 'glow'));
   const wall = new T.Shape(); wall.absarc(0, .75, 1.95, -.42, PI + .42, false); const hole = new T.Path(); hole.absarc(0, .75, 1.88, PI + .42, -.42, true); const arc = []; for (let i = 0; i <= 28; i++) { const a = -.42 + (PI + .84) * i / 28; arc.push([Math.cos(a) * 1.92, .75 + Math.sin(a) * 1.56]); } const tri = []; for (let i = 0; i < 28; i++) { const [z1, y1] = arc[i], [z2, y2] = arc[i + 1]; tri.push(-3, y1, z1, LEN + 1, y1, z1, -3, y2, z2, LEN + 1, y1, z1, LEN + 1, y2, z2, -3, y2, z2); } const tube = new T.BufferGeometry(); tube.setAttribute('position', new T.Float32BufferAttribute(tri, 3)); tube.computeVertexNormals(); const shell = new T.Mesh(tube, plain('#FBF6EC', { side: 2, roughness: .6 })); shell.receiveShadow = true; cab.add(shell);
@@ -183,9 +204,10 @@ export default function (cv) {
   const doorW = V(13.2 + DX, .05 + PY + .16, -.6 + PR), smooth = x => x * x * (3 - 2 * x);
   const KEYS = [[0], [.85, V(-2, 11, 26), V(9, 2, -1)], [1.55, V(5.6, 3.4, 12.6), V(8.8, 2.2, .5)], [2.25, V(doorW.x - .2, 1.75, 6.6), V(doorW.x, 2.2, 1)], [2.8, V(doorW.x, 2.75, 3), V(doorW.x, 2.4, 0)], [3.2, V(doorW.x, 2.45, 1.1), V(doorW.x, 2.35, -1.4)]];
   const CAB = [[3.2, V(.1, 1.5, 1.35), V(.1, 1.25, -1.6)], [3.55, V(.1, 1.52, .5), V(1.4, 1.35, -.9)], [3.9, V(.7, 1.52, .02), V(5, 1.3, 0)], [4.4, V(3.4, 1.5, 0), V(9, 1.22, 0)], [5.5, V(8.6, 1.48, 0), V(15, 1.2, 0)]];
-  const cr = (a, b2, c, d, t, o) => o.set(...['x', 'y', 'z'].map(k => .5 * (2 * b2[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b2[k] + 4 * c[k] - d[k]) * t * t + (3 * b2[k] - a[k] - 3 * c[k] + d[k]) * t * t * t)));
-  const pos = V(0, 0, 0), aim = V(0, 0, 0), tmp = V(0, 0, 0); function follow(K, p) { let i = 0; while (i < K.length - 2 && p >= K[i + 1][0]) i++; const t = Math.max(0, Math.min(1, (p - K[i][0]) / (K[i + 1][0] - K[i][0]))), g = n => K[Math.max(0, Math.min(K.length - 1, n))]; cr(g(i - 1)[1], g(i)[1], g(i + 1)[1], g(i + 2)[1], t, pos); cr(g(i - 1)[2], g(i)[2], g(i + 1)[2], g(i + 2)[2], t, aim); }
-  let W = 1, H = 1, last = 0, yaw = 0, vy = 0, zt = 0, zm = 0; const ft = V(0, 0, 0), fo = V(0, 0, 0), ray = new T.Raycaster(), floor = new T.Plane(V(0, 1, 0), 0);
+  // 지점마다 시간 간격이 달라도 빠르기가 툭 바뀌지 않는 곡선 (지점에서의 속도를 앞뒤 간격으로 맞춘다)
+  const cr = (K, i, n, t, o) => { const q = j => K[Math.max(0, Math.min(K.length - 1, j))], a = q(i - 1), b2 = q(i), c = q(i + 1), d = q(i + 2), h = c[0] - b2[0], s = (u, w, k) => w[0] > u[0] ? (w[n][k] - u[n][k]) / (w[0] - u[0]) * h : 0, t2 = t * t, t3 = t2 * t; o.set(...['x', 'y', 'z'].map(k => (2 * t3 - 3 * t2 + 1) * b2[n][k] + (t3 - 2 * t2 + t) * s(a, c, k) + (3 * t2 - 2 * t3) * c[n][k] + (t3 - t2) * s(b2, d, k))); };
+  const pos = V(0, 0, 0), aim = V(0, 0, 0), tmp = V(0, 0, 0); function follow(K, p) { let i = 0; while (i < K.length - 2 && p >= K[i + 1][0]) i++; const t = Math.max(0, Math.min(1, (p - K[i][0]) / (K[i + 1][0] - K[i][0]))); cr(K, i, 1, t, pos); cr(K, i, 2, t, aim); }
+  let W = 1, H = 1, hold = null, last = 0, yaw = 0, vy = 0, zt = 0, zm = 0; const ft = V(0, 0, 0), fo = V(0, 0, 0), ray = new T.Raycaster(), floor = new T.Plane(V(0, 1, 0), 0);
   const api = {
     // 기내를 미리 준비해 두어 들어가는 순간 멈추지 않게 한다
     warm() { return gl.compileAsync(cab, cam).then(() => { gl.render(cab, cam); gl.render(town, cam); }); },
@@ -193,11 +215,13 @@ export default function (cv) {
     zoom(d, x = 0, y = 0) { const z = Math.max(0, Math.min(1, zt + d)); if (z > zt) { ray.setFromCamera(new T.Vector2(x, y), cam); const g = ray.ray.intersectPlane(floor, V(0, 0, 0)); if (g) { g.x = Math.max(-21, Math.min(21, g.x)); g.z = Math.max(-13, Math.min(13, g.z)); ft.lerp(g, zt < .02 ? 1 : Math.min(1, (z - zt) * 2)); } } zt = z; return z; },
     zoomTo(z) { zt = Math.max(0, Math.min(1, z)); if (!zt) ft.set(0, 0, 0); },
     turn(d) { vy += d; },
-    size(w, h, d) { W = w; H = h; gl.setPixelRatio(d); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); },
+    // 화면 전체를 쓰되 마을 그림은 첫 화면의 그 자리(top, h)에서 이어진다
+    view(w, full, top, h) { W = w; H = h; cam.aspect = w / h; cam.setViewOffset(w, h, 0, -top, w, full); },
+    size(w, h, d) { W = w; H = h; cam.clearViewOffset(); if (!hold) moor(); gl.setPixelRatio(d); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); },
     // p: 스크롤 위치, id: 고른 직업, mx·my: 마우스, t: 초. 이름표 자리를 돌려준다
     frame(p, id, rs, mx, my, t) {
-      const dt = Math.min(.05, Math.max(0, t - last)); last = t; const slim = W / H < 1.2, far = slim ? 62 / Math.max(.42, W / H) * .98 : Math.max(70, 122 / Math.max(1.2, W / H)); yaw += vy; vy *= .9; yaw = Math.max(-1.1, Math.min(1.1, yaw)); zm += (zt - zm) * Math.min(1, dt * 6); fo.lerp(ft, Math.min(1, dt * 6)); const near = Math.max(0, 1 - p / .7), ya = (yaw + Math.sin(t * .16) * .1) * smooth(near) + mx * .05 * near, el = .53 - my * .03 * near - zm * .1;
-      const base = V(Math.sin(ya) * Math.cos(el) * far, Math.sin(el) * far, Math.cos(ya) * Math.cos(el) * far), look = slim ? V(0, -far * .055, 0) : V(-3.2, -.2, 0); if (zm > .001) { base.multiplyScalar(1 - .68 * zm); look.lerp(V(fo.x, 1.6, fo.z), Math.min(1, zm * 1.5)); base.add(V(fo.x, 0, fo.z).multiplyScalar(Math.min(1, zm * 1.5))); } KEYS[0] = [0, base, look]; const inside = id === 'crew' && p > 3.2;
+      const dt = Math.min(.05, Math.max(0, t - last)); last = t; const slim = W / H < 1.2, far = (slim ? 62 / Math.max(.42, W / H) * .98 : Math.max(70, 122 / Math.max(1.2, W / H))) * .86; yaw += vy; vy *= .9; if (Math.abs(vy) < .0004) yaw *= 1 - dt * .35; yaw = Math.max(-1.1, Math.min(1.1, yaw)); zm += (zt - zm) * Math.min(1, dt * 6); fo.lerp(ft, Math.min(1, dt * 6)); const near = Math.max(0, 1 - p / .7), ya = (yaw + Math.sin(t * .16) * .1) * smooth(near) + mx * .05 * near, el = .53 - my * .03 * near - zm * .1;
+      const base = V(Math.sin(ya) * Math.cos(el) * far, Math.sin(el) * far, Math.cos(ya) * Math.cos(el) * far), look = slim ? V(0, -far * .055, 0) : W / H < 1.55 ? V(.2, -2.2, 0) : V(-4.6, -.9, 0); if (zm > .001) { base.multiplyScalar(1 - .68 * zm); look.lerp(V(fo.x, 1.6, fo.z), Math.min(1, zm * 1.5)); base.add(V(fo.x, 0, fo.z).multiplyScalar(Math.min(1, zm * 1.5))); } if (p < .001) hold = null; else if (!hold) hold = [base.clone(), look.clone()]; if (hold) { base.copy(hold[0]); look.copy(hold[1]); } KEYS[0] = [0, base, look]; const inside = id === 'crew' && p > 3.2;
       if (inside) { follow(CAB, p); pos.y += Math.sin(t * 1.4) * .008; cam.fov = slim ? 74 : 58; cam.near = .05; }
       else { if (id === 'crew') follow(KEYS, p); else { const q = B[id], a = RY[id] || 0, k = V(Math.sin(a), 0, Math.cos(a)), e = V(q[0], 0, q[1]), A = [[0, base, look], [rs * .55, tmp.copy(e).addScaledVector(k, 17).add(V(0, 7, 0)).clone(), e.clone().add(V(0, q[3] * .42, 0))], [rs + .3, e.clone().addScaledVector(k, 5.4).add(V(0, 1.5, 0)), e.clone().add(V(0, 1.3, 0))]]; follow(A, p); } cam.fov = 32 + 14 * smooth(Math.min(1, p / 1.4)); cam.near = .15; }
       cam.updateProjectionMatrix(); cam.position.copy(pos); cam.lookAt(aim); cam.position.x += inside ? 0 : mx * near * .8;
@@ -210,11 +234,11 @@ export default function (cv) {
       [0, .33, .52, .8].forEach((k, i) => { const u = (k + t * .021) % 1, c = ROAD.getPointAt(u), g = ROAD.getTangentAt(u); cars[i].position.set(c.x + g.z * .45, .05, c.z - g.x * .45); cars[i].rotation.y = Math.atan2(-g.z, g.x); });
       crew.put(0, doorW.x - 1.5, .05, 4.4, .3, 0, 1.05); crew.put(1, doorW.x + 1.3, .05, 5 + Math.sin(t * .4) * .3, -.5, 0, 1.05); const cw = (t * .05) % 1; crew.put(2, 6 + Math.sin(t * .2) * 1.4, .05, -5.6, Math.cos(t * .2) > 0 ? PI / 2 : -PI / 2, t * 5, 1); crew.done(); const ca = t * .22; cart.position.set(16 + Math.cos(ca) * 5.6, .05, -4.9 + Math.sin(ca) * .9 - .4); cart.rotation.y = Math.atan2(-Math.cos(ca) * .9, -Math.sin(ca) * 5.6);
       const ju = (t * .026 + .72) % 1, jp = sky.getPointAt(ju), jt = sky.getTangentAt(ju), jn = sky.getTangentAt((ju + .02) % 1); jet.position.copy(jp); jet.rotation.set(0, Math.atan2(jt.z, -jt.x), 0, 'YZX'); jet.rotation.z = -Math.asin(jt.y); jet.rotation.x = Math.max(-.5, Math.min(.5, (jt.x * jn.z - jt.z * jn.x) * -3)); jet.visible = p < 1.8;
-      clouds.forEach(c => { const u = c.userData; c.position.set(((u.x + t * u.v + 65) % 130 + 130) % 130 - 65, u.y + Math.sin(t * .3 + u.x) * .3, u.z); }); balloon.position.set(-25 + Math.sin(t * .1) * 2.5, 7.6 + Math.sin(t * .45) * .5, -13); balloon.rotation.y = t * .08;
+      clouds.forEach(c => { const u = c.userData; c.position.set(((u.x + t * u.v + 65) % 130 + 130) % 130 - 65, u.y + Math.sin(t * .3 + u.x) * .3, u.z); }); balloon.position.set((W / H < 1.55 ? -5.8 : 27) + Math.sin(t * .1) * 1.2, 5.6 + Math.sin(t * .45) * .5, -15); balloon.rotation.y = t * .08;
       birds.forEach(g => { const u = g.userData, a = t * .28 + (u.i % 2 ? 1 : -1) * Math.ceil(u.i / 2) * .055, r = 20 + Math.ceil(u.i / 2) * .7; g.position.set(Math.cos(a) * r, 13 + Math.sin(t * .7 + u.i) * .4, Math.sin(a) * r * .7); g.rotation.y = -a; const f = Math.sin(t * 7 + u.i) * .6; u.l.rotation.z = f; u.r.rotation.z = -f; });
       for (let i = 0; i < 90; i++) { const k = (i / 90 * 7 + t * .85 + (i % 7) * .13) % 1, a = i * 2.4, r = k * 1.15; O.position.set(-3.6 + Math.cos(a) * r, 1.75 + k * 1.9 - k * k * 3.1, 2.2 + Math.sin(a) * r); O.rotation.set(0, 0, 0); O.scale.setScalar(1.2 - k * .5); O.updateMatrix(); drop.setMatrixAt(i, O.matrix); } drop.instanceMatrix.needsUpdate = true;
       for (let i = 0; i < fp.count; i++) { const x = fp.getX(i) + .75; fp.setZ(i, Math.sin(x * 4 - t * 5) * .14 * x); } fp.needsUpdate = true; flag.geometry.computeVertexNormals(); cup.rotation.y = t * .5; steam.forEach((s, i) => { const k = (t * .35 + i / 4) % 1; s.position.set(-2.6 + Math.sin(t + i) * .15, 5 + k * 1.6, 8.6); s.scale.setScalar(.6 + k * 1.3); s.material.opacity = (1 - k) * .75; }); beacon.material.color.set(Math.sin(t * 3) > .2 ? '#FF6A52' : '#8F4A40');
-      if (!(odd++ % 2)) gl.shadowMap.needsUpdate = true; gl.render(town, cam); if (p > .8) return null; const out = {}; for (const k in B) { tmp.set(B[k][0], B[k][3], B[k][1] + (k === 'crew' ? 1 : 0)).project(cam); out[k] = [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; } return out;
+      ship.position.y = Math.sin(t * .9) * .07; ship.rotation.z = Math.sin(t * .7) * .008; if (!(odd++ % 2) && p < .05) gl.shadowMap.needsUpdate = true; gl.render(town, cam); if (p > .8) return null; const out = {}; for (const k in B) { tmp.set(B[k][0], B[k][3], B[k][1] + (k === 'crew' ? 1 : 0)).project(cam); out[k] = [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; } return out;
     }
   };
   return api;

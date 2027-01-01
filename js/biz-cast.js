@@ -139,22 +139,22 @@
     if ((this.pt -= dt) <= 0) { this.pt = rnd(.16, .34); this.pw = talk && this.one ? rnd(-.03, .2) : 0; } if (!talk) this.pw = 0; this.pk += (this.pw - this.pk) * Math.min(1, dt * 10);
     // 고개: 말할 때는 강조하듯, 들을 때는 천천히. 스프링으로 부드럽게
     this.beat -= dt;
-    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; if (this.still) { this.at *= .1; this.nt *= .15; }
+    if (this.beat <= 0) { this.beat = talk ? rnd(.55, 1.1) : rnd(1.8, 3.4); this.at = talk ? rnd(-.032, .032) : rnd(-.012, .012); this.nt = talk ? rnd(-1, 5) : Math.random() < .4 ? 5 : 0; if (this.still) { this.at *= .3; this.nt *= talk ? .55 : .5; }
       // 고개를 좌우·위아래로 아주 조금 돌린다. 말할 때는 더 자주
-      var g = this.still ? .22 : .6; this.ft[0] = g * (talk ? rnd(-5, 5) : rnd(-2, 2)); this.ft[1] = g * (talk ? rnd(-3, 2.5) : rnd(-1, 1.5)); }
+      var g = this.still ? talk ? .75 : .6 : .6; this.ft[0] = g * (talk ? rnd(-5, 5) : rnd(-2, 2)); this.ft[1] = g * (talk ? rnd(-3, 2.5) : rnd(-1, 1.5)); }
     var k = talk ? 38 : 16, c = 2 * Math.sqrt(k);
     this.av += ((this.at - this.a) * k - this.av * c) * dt; this.a += this.av * dt;
     this.nv += ((this.nt - this.n) * k - this.nv * c) * dt; this.n += this.nv * dt;
     this.l += ((talk ? this.still ? 0 : .011 : 0) - this.l) * Math.min(1, dt * 2.5);
     // 힘주어 말하는 순간 눈썹이 올라가고, 웃는 볼은 입을 따라 움직인다. 눈동자는 가끔 살짝 움직였다 돌아온다
     this.loud += (this.open - this.loud) * Math.min(1, dt * 3);
-    if ((this.br -= dt) <= 0) { this.br = talk ? rnd(.35, .9) : rnd(1.6, 3.2); this.ft[2] = talk ? (Math.random() < .55 ? rnd(1.8, 3.8) : rnd(-.4, .6)) : (Math.random() < .3 ? 2.5 : 0); }
-    this.ft[3] = talk ? 1.2 + this.loud * 3.6 : 1.4 + Math.sin(t * .7) * .8;
+    if ((this.br -= dt) <= 0) { this.br = talk ? rnd(.35, .9) : rnd(1.6, 3.2); this.ft[2] = talk ? (Math.random() < .55 ? rnd(2.4, 5) : rnd(-.6, .6)) : (Math.random() < .3 ? 2.5 : 0); }
+    this.ft[3] = talk ? 1.8 + this.loud * 4.6 : 2 + Math.sin(t * .7) * .8;
     if ((this.gt -= dt) <= 0) { var away = Math.random() < .35; this.gt = away ? rnd(.3, .6) : rnd(.9, 2.2); this.ft[4] = away ? rnd(-2.6, 2.6) : 0; this.ft[5] = away ? rnd(-1, .8) : 0; }
     for (var i = 0; i < 6; i++) this.f[i] += (this.ft[i] - this.f[i]) * Math.min(1, dt * [4, 4, 8, 6, 26, 26][i]);
     if (this.bl >= 0) { this.bl += dt; if (this.bl > .2) { this.bl = -1; this.next = Math.random() < .15 ? .12 : rnd(1.6, 4.2); } } else if ((this.next -= dt) <= 0) this.bl = 0;
     this.blink = this.bl < 0 ? 0 : Math.sin(Math.min(1, this.bl / .2) * Math.PI); this.blink = Math.min(1, this.blink * 1.35);
-    this.breath = Math.sin(t * 1.5 + this.sz[0]) * (this.still ? .7 : 1.6);
+    this.breath = Math.sin(t * 1.5 + this.sz[0]) * (this.still ? 1.3 : 1.6);
   };
 
   var fr = 0; function fresh() { if (fr) return; fr = 1; var s = document.body.style; s.opacity = '.999'; requestAnimationFrame(function () { requestAnimationFrame(function () { s.opacity = ''; fr = 0; }); }); }

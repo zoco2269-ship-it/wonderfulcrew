@@ -71,7 +71,8 @@ async function gcSpeak(text, lang, gender, onEnd) {
   var trimmedText = text.substring(0, 500);
   var selLang = lang || 'en-GB';
   var selGender = gender || 'female';
-  var cacheKey = trimmedText + '|' + selLang + '|' + selGender;
+  var human = ['en-GB', 'en-US', 'ko-KR'].indexOf(selLang) >= 0;
+  var cacheKey = trimmedText + '|' + selLang + '|' + selGender + (human ? '|v2' : '');
 
   // 캐시에 이미 있는 문장이면 네트워크 호출 없이 바로 재생
   try {
@@ -83,14 +84,14 @@ async function gcSpeak(text, lang, gender, onEnd) {
     }
   } catch(e) {}
 
-  // Google Cloud TTS 시도 (3초 타임아웃)
+  // Google Cloud TTS 시도 (11초 타임아웃)
   try {
     _gcTtsAbort = new AbortController();
-    var timeout = setTimeout(function() { if (_gcTtsAbort) _gcTtsAbort.abort(); }, 3000);
+    var timeout = setTimeout(function() { if (_gcTtsAbort) _gcTtsAbort.abort(); }, 11000);
     var res = await fetch('/api/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: trimmedText, lang: selLang, gender: selGender }),
+      body: JSON.stringify({ text: trimmedText, lang: selLang, gender: selGender, style: human ? (selGender === 'male' ? 'Puck' : 'Sulafat') : undefined, mood: 'natural' }),
       signal: _gcTtsAbort.signal
     });
     clearTimeout(timeout);

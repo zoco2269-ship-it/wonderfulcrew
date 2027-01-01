@@ -3,13 +3,16 @@
   var $ = function (i) { return document.getElementById(i); }, box = $('case'), cv = $('talk'); if (!box || !cv) return;
   var X = window.TALK_OPT || {}, job = X.cast === 'job', WHO = job ? '면접관이' : '고객이', NC = job ? 'AI 면접관' : 'AI 고객', NS = job ? '지원자' : '직원', D = window.BIZ_TALK, tabs = [].slice.call(document.querySelectorAll('.tabs button')), BG = X.bg || ['cafe', 'bg-hotel', 'bg-retail', 'bg-hospital', 'bg-airline', 'bg-public'];
   var cap = $('cap'), state = $('cState'), hint = $('cHint'), mic = $('mic'), ex = $('ex'), mood = $('mood'), WOMAN = X.woman || [1, 0, 0, 1, 0, 1], cur = 0, run = 0, log = [], opened = false, phase = 'idle', level = 0, stopListen = null, ctx = null;
+  // 영어 면접: 첫 질문은 영어로, 안내는 한국어로
+  var EN = job && /[?&]lang=en\b/.test(location.search), ENQ = ["Most of this job is hard work that passengers never see. So, what makes you want to do it?","The hotel is full tonight, and a regular guest walks in without a booking. What would you do?","A customer loves an outfit, but honestly it does not suit them. What would you say?","A patient is shouting because nobody has called their name yet. What are your first words?","You hear a colleague being short with a customer. What do you do?","Someone begs you, in tears, for something the rules do not allow. How would you handle it?","A customer sits down after waiting for a whole hour. What do you say first?","You pick up the phone and the caller is already angry. You cannot see their face. How do you calm them down?","A flight is three hours late, and everyone has come to your counter. What do you do?","You would be living on board for months at a time. What makes you want to try it?"];
+  function first(i) { return EN ? ENQ[i] : D[i][2][0]; }
   var cast = new BizCast(cv, {
     cast: X.cast, w: WOMAN[0], bg: BG[0], lost: function () { box.classList.add('nogl'); }, tick: function () { mic.style.setProperty('--l', level.toFixed(2)); if (phase === 'hear') level += ((Math.random() * .5 + .15) - level) * .12; },
     layout: function (W, H) { var h = Math.min(H * .86, W * .78), two = cast && cast.s.showT; return { bg: [.5, .5], c: [slide(X.mine ? .5 : two ? .3 : .44), h], s: X.photo ? null : [.77, h] }; }
   });
   var sx = .44; function slide(to) { sx += (to - sx) * .08; if (!cast || !cast.playing) sx = to; return sx; }
   cast.s.show = cast.s.showT = 0; cast.ready.catch(function () { box.classList.add('nogl'); });
-  function clip(n) { return (X.audio || '/audio/biz/') + cur + '-' + n + '.mp3?v=4'; }
+  function clip(n) { return (X.audio || '/audio/biz/') + (EN ? 'en-' : '') + cur + '-' + n + '.mp3?v=5'; }
   // 지원자는 실사 사진: 말할 때 표정이 바뀐다
   var photo = X.photo && document.querySelector('.cand'); function face(on) { if (photo) { photo.classList.toggle('on', !!cast.s.showT); photo.classList.toggle('talk', !!on); } }
   function redraw() { face(photo && photo.classList.contains('talk')); if (!cast.playing && cast.draw) cast.draw(); }
@@ -40,11 +43,11 @@
     return SR && !listen.rec ? native() : record();
     function native() {
       return new Promise(function (ok, no) {
-        var r = new SR(), text = '', t = 0, over = false; r.lang = 'ko-KR'; r.interimResults = true; r.continuous = !phone;
+        var r = new SR(), text = '', t = 0, over = false; r.lang = EN ? 'en-US' : 'ko-KR'; r.interimResults = true; r.continuous = !phone;
         function fin(cancel) { if (over) return; over = true; clearTimeout(t); stopListen = null; try { r.stop(); } catch (e) { } if (cancel !== true && !text) listen.rec = true; ok(cancel === true ? null : text.trim()); }
         function wait(ms) { clearTimeout(t); t = setTimeout(fin, ms); }
         stopListen = fin; wait(9000);
-        r.onresult = function (e) { if (over || id !== run) return; text = ''; for (var i = 0; i < e.results.length; i++) text += e.results[i][0].transcript + ' '; level = .9; say('나', text.trim(), 'me'); wait(1500); if (text.length > 210) fin(); };
+        r.onresult = function (e) { if (over || id !== run) return; text = ''; for (var i = 0; i < e.results.length; i++) text += e.results[i][0].transcript + ' '; level = .9; say('나', text.trim(), 'me'); wait(1500); if (text.length > (EN ? 400 : 210)) fin(); };
         r.onerror = function (e) { if (over) return; if (e.error === 'no-speech' || e.error === 'aborted') return fin(); over = true; clearTimeout(t); stopListen = null; if (e.error === 'not-allowed') return no(Error('mic')); listen.rec = true; record().then(ok, no); };
         r.onend = function () { fin(); }; try { r.start(); } catch (e) { over = true; listen.rec = true; record().then(ok, no); }
       });
@@ -61,7 +64,7 @@
             set('wait', WHO + ' 듣고 있습니다'); var q = ctx.sampleRate / 16000, len = Math.floor(all.length * 4096 / q), dv = new DataView(new ArrayBuffer(len * 2));
             for (var i = 0; i < len; i++) { var p = Math.floor(i * q), x = all[p >> 12][p & 4095]; dv.setInt16(i * 2, Math.max(-1, Math.min(1, x)) * 32767, true); }
             var u = new Uint8Array(dv.buffer), b = ''; for (i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
-            fetch('/api/stt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audio: btoa(b), lang: 'ko-KR', encoding: 'LINEAR16', sampleRate: 16000 }) }).then(function (r) { return r.json(); }).then(function (d) { ok(d.transcript || ''); }, function () { ok(''); });
+            fetch('/api/stt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audio: btoa(b), lang: EN ? 'en-US' : 'ko-KR', encoding: 'LINEAR16', sampleRate: 16000 }) }).then(function (r) { return r.json(); }).then(function (d) { ok(d.transcript || ''); }, function () { ok(''); });
           }
           stopListen = fin;
           n.onaudioprocess = function (e) {
@@ -74,10 +77,12 @@
     }
   }
 
-  function ask(coach) { return fetch('/api/biz-talk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scene: cur, kind: X.cast, log: log.slice(), coach: !!coach }) }); }
+  // 글을 먼저 보여 주고 목소리를 받아 온다
+  function spoken(t) { return fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: t, lang: EN ? 'en-GB' : 'ko-KR', gender: 'female', style: 'Sulafat', mood: 'interviewer' }), signal: AbortSignal.timeout(11000) }).then(function (r) { return r.json(); }).then(function (d) { return d.audioContent || null; }, function () { return null; }); }
+  function ask(coach) { return fetch('/api/biz-talk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scene: cur, kind: X.cast, lang: EN ? 'en' : 'ko', text: job && !coach ? 1 : 0, log: log.slice(), coach: !!coach }) }); }
   async function turn(id) {
     try {
-      if (!opened) { set('talk', WHO + ' 말하고 있습니다'); await play('c', clip(0), D[cur][2][0], id); if (id !== run) return; opened = true; }
+      if (!opened) { set('talk', WHO + ' 말하고 있습니다'); await play('c', clip(0), first(cur), id); if (id !== run) return; opened = true; }
       while (id === run) {
         set('hear', '지금 말씀하세요', '말을 마치면 ' + WHO + (job ? ' 이어서 질문합니다' : ' 바로 대답합니다')); level = .2;
         var t = await listen(id); if (id !== run || t === null) return; level = 0;
@@ -85,7 +90,7 @@
         say('나', t, 'me'); set('wait', WHO + ' 듣고 있습니다'); log.push(t);
         var r = await ask();
         if (id !== run) return; if (!r.ok) throw Error(r.status === 429 ? 'many' : 'net'); r = await r.json(); if (id !== run) return;
-        var tip = r.end ? ask(true).then(function (x) { return x.ok ? x.json() : null; }, function () { return null; }) : null; log.push(r.reply); anger(r.anger); say(NC, r.reply); set('talk', WHO + ' 말하고 있습니다'); await play('c', r.audio, r.reply, id); if (id !== run) return;
+        var tip = r.end ? ask(true).then(function (x) { return x.ok ? x.json() : null; }, function () { return null; }) : null; log.push(r.reply); anger(r.anger); say(NC, r.reply); var vo = r.audio; if (job && !vo) { vo = await spoken(r.reply); if (id !== run) return; } set('talk', WHO + ' 말하고 있습니다'); await play('c', vo, r.reply, id); if (id !== run) return;
         if (r.end) {
           r = await tip; if (id !== run) return;
           if (r) { if (!job) { cast.s.showT = 1; cast.s.set(1); } redraw(); say('AI 코치', r.coach, 'coach'); set('talk', 'AI 코치가 알려 드립니다'); await play(job ? 'c' : 's', r.audio, r.coach, id); if (id !== run) return; }
@@ -98,7 +103,7 @@
       else set('idle', e.message === 'many' ? '잠시 후 다시 이용해 주세요' : '연결이 원활하지 않습니다', '마이크를 누르면 이어서 말할 수 있습니다');
     }
   }
-  function fresh() { run++; hush(); log = []; opened = false; cast.s.showT = 0; face(0); cast.s.set(0); if (job) cast.c.set(0); anger(X.start || 80); say(NC, D[cur][2][0]); redraw(); }
+  function fresh() { run++; hush(); log = []; opened = false; cast.s.showT = 0; face(0); cast.s.set(0); if (job) cast.c.set(0); anger(X.start || 80); say(NC, first(cur)); redraw(); }
   mic.onclick = function () {
     audio(); if (phase === 'hear') { if (stopListen) stopListen(); return; } if (phase === 'wait') return;
     // 고객이 말하는 중이거나 이미 말을 건 뒤라면 바로 답할 수 있다
@@ -116,16 +121,19 @@
   };
   async function pick(i, focus) {
     cur = i; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; }); if (focus) tabs[i].focus();
-    box.setAttribute('aria-labelledby', 'tab' + i); $('cName').textContent = D[i][0]; $('cUse').textContent = D[i][1]; ex.hidden = D[i][2].length < 2; audio(); fresh(); var id = run; if (cast.bg) { cast.bg(BG[i]).catch(function () { }); cast.who(WOMAN[i]).catch(function () { }); }
-    set('talk', WHO + ' 말하고 있습니다', '마이크를 누르고 바로 답해 보세요'); await play('c', clip(0), D[i][2][0], id); if (id !== run) return;
+    box.setAttribute('aria-labelledby', 'tab' + i); $('cName').textContent = D[i][0]; $('cUse').textContent = D[i][1]; ex.hidden = EN || D[i][2].length < 2; audio(); fresh(); var id = run; if (cast.bg) { cast.bg(BG[i]).catch(function () { }); cast.who(WOMAN[i]).catch(function () { }); }
+    set('talk', WHO + ' 말하고 있습니다', '마이크를 누르고 바로 답해 보세요'); await play('c', clip(0), first(i), id); if (id !== run) return;
     opened = true; set('idle', '이제 답해 보세요', '마이크를 누르고 말씀하세요');
   }
   tabs.forEach(function (t, i) { t.onclick = function () { pick(i); }; t.onkeydown = function (e) { var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } }; });
   document.addEventListener('visibilitychange', function () { if (document.hidden && phase !== 'idle') { run++; hush(); set('idle', '잠시 멈췄습니다', '마이크를 누르면 이어집니다'); } });
   set('idle', '직접 답해 보세요', '마이크를 누르면 ' + WHO + (job ? ' 질문합니다' : ' 말을 겁니다'));
 
+  // 한국어·영어 면접 바꾸기 (job-interview 화면의 단추)
+  window.talkLang = function (en) { EN = job && !!en; ex.hidden = EN || D[cur][2].length < 2; fresh(); };
+
   // 직업 마을에서 들어온 경우: 고른 직업을 바로 보여 준다
-  var jobN = +(location.search.match(/[?&]job=(\d+)/) || [])[1]; if (jobN && D[jobN]) { cur = jobN; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === cur); t.tabIndex = n === cur ? 0 : -1; }); box.setAttribute('aria-labelledby', 'tab' + cur); $('cName').textContent = D[cur][0]; $('cUse').textContent = D[cur][1]; ex.hidden = D[cur][2].length < 2; say(NC, D[cur][2][0]); cast.ready.then(function () { cast.bg(BG[cur]); cast.who(WOMAN[cur]); }).catch(function () { }); }
+  var jobN = +(location.search.match(/[?&]job=(\d+)/) || [])[1]; if (jobN && D[jobN]) { cur = jobN; tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === cur); t.tabIndex = n === cur ? 0 : -1; }); box.setAttribute('aria-labelledby', 'tab' + cur); $('cName').textContent = D[cur][0]; $('cUse').textContent = D[cur][1]; ex.hidden = EN || D[cur][2].length < 2; say(NC, first(cur)); cast.ready.then(function () { cast.bg(BG[cur]); cast.who(WOMAN[cur]); }).catch(function () { }); }
 
   // 훈련 화면 예시: 호텔 프런트
   var duo = $('duo'), scr = $('scrA'); if (!duo) return;

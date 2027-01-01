@@ -166,16 +166,16 @@ footer{padding:50px 5%;background:linear-gradient(135deg,#0A9B9E,#1FBBB8);color:
 <style>
 #vhero{position:relative;height:min(760px,calc(100vh - 40px));min-height:600px;padding:0;background:#DFF1EA;color:#1A2340;text-align:left;overflow:hidden}
 #vh-cv{position:absolute;top:60px;left:0;width:100%;height:calc(100% - 60px);opacity:0;transition:opacity .6s;touch-action:pan-y;cursor:grab}#vhero.on #vh-cv{opacity:1}
-#vhero::before{content:"";position:absolute;top:60px;left:0;right:0;bottom:0;background:#DFF1EA url(/images/village/hp.webp?v=2) 50% 50%/auto 100% no-repeat}
+#vhero::before{content:"";position:absolute;top:60px;left:0;right:0;bottom:0;background:#DFF1EA url(/images/village/hp.webp?v=3) 50% 50%/auto 100% no-repeat}
 .vh-t{position:absolute;z-index:1;left:4%;bottom:40px;width:250px;pointer-events:none}#vhero h1{margin:0;font-size:clamp(1.6rem,2.2vw,2.1rem);text-shadow:none;word-break:keep-all}#vhero h1 em{color:#0A6E71}#vhero p,#vhero .sub{margin:12px 0 0;color:#1A2340;font-size:1.02rem;line-height:1.55;letter-spacing:0;text-shadow:none}
 .vh-t>a{pointer-events:auto;margin-top:18px!important;border-color:#1A2340!important;color:#1A2340!important;background:#fff;font-size:1.02rem!important}
 .vh-jobs{position:absolute;z-index:2;top:60px;left:0}.vh-jobs a{position:absolute;left:0;top:0;transform:translate(calc(var(--x,-900px) - 50%),calc(var(--y,-900px) - 100%));background:#fff;color:#1A2340;font-weight:700;font-size:1.05rem;padding:11px 18px;border-radius:14px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(8,70,72,.16)}.vh-jobs a:first-child{background:#1FBBB8;color:#0C2F30}.vh-jobs a:hover{background:#F2D9A8;color:#1A2340}.vh-jobs a:focus-visible{outline:4px solid #0A6E71}
-@media(max-width:860px),(max-aspect-ratio:6/5){#vhero::before{position:relative;top:0;order:0;flex:none;height:78vw;max-height:480px;margin:0 -16px;background:#DFF1EA url(/images/village/hm.webp?v=2) 50% 50%/cover no-repeat}#vhero #vh-cv{margin-top:calc(-1*min(78vw,480px))}#vhero{display:flex;flex-direction:column;height:auto;min-height:0;padding:128px 16px 20px;text-align:center}.vh-t{display:contents}#vhero h1{order:-1;font-size:1.6rem}#vh-cv{position:relative;top:0;left:0;height:78vw;max-height:480px;margin:0 -16px;width:calc(100% + 32px);display:block}.vh-jobs{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}.vh-jobs a{position:static;transform:none;padding:14px 8px}.vh-jobs a:only-child{grid-column:1/-1}.vh-t>a{align-self:center}}
+@media(max-width:860px),(max-aspect-ratio:6/5){#vhero::before{position:relative;top:0;order:0;flex:none;height:78vw;max-height:480px;margin:0 -16px;background:#DFF1EA url(/images/village/hm.webp?v=3) 50% 50%/cover no-repeat}#vhero #vh-cv{margin-top:calc(-1*min(78vw,480px))}#vhero{display:flex;flex-direction:column;height:auto;min-height:0;padding:128px 16px 20px;text-align:center}.vh-t{display:contents}#vhero h1{order:-1;font-size:1.6rem}#vh-cv{position:relative;top:0;left:0;height:78vw;max-height:480px;margin:0 -16px;width:calc(100% + 32px);display:block}.vh-jobs{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}.vh-jobs a{position:static;transform:none;padding:14px 8px}.vh-jobs a:only-child,.vh-jobs a:last-child:nth-child(odd){grid-column:1/-1}.vh-t>a{align-self:center}}
 #vh-more{position:absolute;z-index:2;right:4%;bottom:40px;min-height:54px;padding:0 28px;border:0;border-radius:16px;background:#1FBBB8;color:#0C2F30;font:inherit;font-size:1.08rem;font-weight:700;cursor:pointer}#vh-more:hover{background:#F2D9A8}
 #all{margin:auto;border:0;border-radius:28px;padding:30px;width:min(760px,calc(100% - 28px));max-height:86dvh;overflow:auto;color:inherit;background:#fff;box-shadow:0 30px 80px rgba(8,50,52,.35)}#all::backdrop{background:rgba(10,60,62,.45)}#all h2{font-size:1.7rem;letter-spacing:-.03em;font-weight:800}#all div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}#all div a{min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;background:#E3F5F3;font-weight:800;padding:8px}#all div a:hover{background:var(--mint)}#all{color:#0C2F30;--mint:#1FBBB8}#all h2{margin:0}#all a,#all button{color:#0C2F30;text-decoration:none;font:inherit;font-size:1.08rem;font-weight:700}#all button{min-height:54px;padding:0 28px;border:0;border-radius:16px;background:#E3F5F3;cursor:pointer}
 @media(max-width:860px),(max-aspect-ratio:6/5){#vh-more{position:static;margin-top:8px;width:100%}#all{padding:22px 16px}#all div{grid-template-columns:1fr 1fr}}
 </style>
-<script type="module" src="/js/village-hero.js?v=4"></script>
+<script type="module" src="/js/village-hero.js?v=5"></script>
 </head>
 <body>
 
@@ -199,10 +199,9 @@ footer{padding:50px 5%;background:linear-gradient(135deg,#0A9B9E,#1FBBB8);color:
 
 <div class="hero" id="vhero">
   <canvas id="vh-cv" role="img" aria-label="비행기와 사람, 자동차가 움직이는 3D 직업 마을"></canvas>
-  <div role="navigation" class="vh-jobs" aria-label="직업 고르기"><a data-id="crew" href="/job-village?go=crew">항공사 승무원</a><a data-id="job1" href="/job-interview?job=1">호텔 프런트</a><a data-id="job3" href="/job-interview?job=3">병원 코디네이터</a><a data-id="job5" href="/job-interview?job=5">공공기관 민원</a><a data-id="job4" href="/job-interview?job=4">카페 매니저</a><a data-id="job2" href="/job-interview?job=2">면세점 판매</a></div>
+  <div role="navigation" class="vh-jobs" aria-label="직업 고르기"><a data-id="crew" href="/smalltalk">항공사 승무원</a><a data-id="job9" href="/job-interview?job=9">크루즈 승무원</a><a data-id="job1" href="/job-interview?job=1">호텔 프런트</a><a data-id="job3" href="/job-interview?job=3">병원 코디네이터</a><a data-id="job5" href="/job-interview?job=5">공공기관 민원</a><a data-id="job4" href="/job-interview?job=4">카페 매니저</a><a data-id="job2" href="/job-interview?job=2">면세점 판매</a></div>
   <div class="vh-t">
   <h1>항공사 · 호텔 · 크루즈 · 글로벌 기업<br>면접 <em>연습하기</em></h1>
-  <a href="practice-domestic.html" style="display:inline-block;margin-top:26px;padding:12px 30px;border:2px solid rgba(255,255,255,0.85);border-radius:28px;color:#fff;font-size:0.92rem;font-weight:500;letter-spacing:0.06em;text-decoration:none;">국내 기업 면접 준비 →</a>
   </div>
   <button type="button" id="vh-more">더 많은 직업 보기</button>
 </div>

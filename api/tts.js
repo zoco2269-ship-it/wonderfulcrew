@@ -23,8 +23,8 @@ const MOOD = {
   interviewer: 'You are a real hiring manager sitting across from a candidate. Speak warmly with a light smile in the voice, bright and youthful, like a natural face-to-face conversation: vary the pitch and pace, lightly stress the key word, take tiny natural breaths between thoughts, and lift the ending of questions. Never sound like reading or an announcement.'
 };
 const ACCENT = { 'ko-KR': 'Speak natural Seoul Korean.', 'en-GB': 'Speak with a natural British accent.', 'en-US': 'Speak with a natural American accent.' };
-const VOICE_MODEL = { interviewer: 'gemini-3.8-flash-tts', interviewer_lite: 'gemini-3.8-flash-lite-tts' };
-MOOD.interviewer_lite = MOOD.interviewer;
+const VOICE_MODEL = { interviewer: 'gemini-3.8-flash-tts', interviewer_lite: 'gemini-3.8-flash-lite-tts', interviewer_25: 'gemini-2.5-flash-preview-tts' };
+MOOD.interviewer_lite = MOOD.interviewer_25 = MOOD.interviewer;
 async function humanVoice(text, name, lang, mood) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
   try {
@@ -33,13 +33,14 @@ async function humanVoice(text, name, lang, mood) {
       body: JSON.stringify({ contents: [{ parts: [{ text: MOOD[mood] + ' ' + ACCENT[lang] + ' Say exactly this line and nothing else:\n' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } } } })
     });
     const d = await r.json(); if (!r.ok) { console.warn('[tts] human', r.status, d.error && d.error.message); return { why: r.status + ' ' + String(d.error && d.error.message).slice(0, 160) }; }
-    const p = ((((d.candidates || [])[0] || {}).content || {}).parts || []).find(x => x.inlineData); if (!p) return null;
-    const pcm = Buffer.from(p.inlineData.data, 'base64'), rate = +((/rate=(\d+)/.exec(p.inlineData.mimeType) || [])[1]) || 24000, sec = pcm.length / 2 / rate;
+    const p = ((((d.candidates || [])[0] || {}).content || {}).parts || []).find(x => x.inlineData); if (!p) return { why: 'no audio ' + JSON.stringify(d).slice(0, 160) };
+    let pcm = Buffer.from(p.inlineData.data, 'base64'); if (pcm.toString('latin1', 0, 4) === 'RIFF') pcm = pcm.subarray(44);
+    const rate = +((/rate=(\d+)/.exec(p.inlineData.mimeType) || [])[1]) || 24000, sec = pcm.length / 2 / rate;
     // 지시문까지 읽어 버린 경우처럼 글 길이에 비해 너무 길면 쓰지 않는다
-    if (sec < .4 || sec > 4 + text.length * (lang === 'ko-KR' ? .32 : .13)) { console.warn('[tts] human length', sec); return null; }
+    if (sec < .4 || sec > 4 + text.length * (lang === 'ko-KR' ? .32 : .13)) { console.warn('[tts] human length', sec); return { why: 'length ' + sec }; }
     const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
     return Buffer.concat([h, pcm]).toString('base64');
-  } catch (e) { console.warn('[tts] human', e && e.message); return null; }
+  } catch (e) { console.warn('[tts] human', e && e.message); return { why: 'error ' + (e && e.message) }; }
 }
 
 module.exports = async function(req, res) {

@@ -111,9 +111,15 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=3">
 </head>
-<body>
-<nav><a href="practice-foreign.html" class="nav-logo">Wonderful<span>Crew</span></a><a href="curriculum.html" class="nav-back">← 커리큘럼</a></nav>
+<body class="stage">
+<nav class="top">
+  <a href="/practice-foreign" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">면접톡</a>
+  <a href="curriculum.html" class="nav-back" onclick="if(document.getElementById('interview').classList.contains('active')){location.reload();return false;}">← 돌아가기</a>
+</nav>
+<nav class="modes" aria-label="연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub" aria-current="page">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></nav>
 
 <div class="setup" id="setup">
   <h1>1차 디스커션 <em>연습</em></h1>
@@ -135,7 +141,10 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 
 <div class="interview" id="interview">
   <div class="q-banner"><div class="label">1st Discussion / Presentation</div><div class="question" id="q-text"></div></div>
-  <div class="cam-area"><div class="cam-frame"><video id="cam-video" autoplay muted playsinline style="display:none;"></video><div class="cam-placeholder" id="cam-ph">카메라 준비 중</div></div></div>
+  <div class="video-area">
+    <div class="card-frame" id="interviewer-card"><div class="avatar-display"></div><div class="card-label"><div class="name">Interviewer</div><div class="role">WonderfulCrew AI</div></div></div>
+    <div class="card-frame cam-frame" id="my-card"><video id="cam-video" autoplay muted playsinline style="display:none;"></video><div class="cam-placeholder" id="cam-ph">카메라 준비 중</div><div class="card-label"><div class="name">You</div></div></div>
+  </div>
   <div class="waveform" id="waveform"><div class="bar" style="animation-delay:0s;"></div><div class="bar" style="animation-delay:0.1s;"></div><div class="bar" style="animation-delay:0.15s;"></div><div class="bar" style="animation-delay:0.2s;"></div><div class="bar" style="animation-delay:0.25s;"></div></div>
   <div class="transcript-bar" id="transcript">발표를 시작하세요...</div>
   <div class="feedback-panel" id="feedback"></div>
@@ -302,5 +311,7 @@ async function getFeedback(){
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=90"></script>
+<script src="/js/biz-cast.js?v=21"></script>
+<script src="/js/stage.js?v=3"></script>
 </body>
 </html>

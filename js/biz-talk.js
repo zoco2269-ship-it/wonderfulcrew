@@ -154,10 +154,10 @@
     [9.6, 0, 0, 'AI 고객', '또 짐을 끌고 나가라고요? 아이가 열이 있단 말이에요!', 90, 3.8, [46, 66, 64, 70]],
     [14.4, 0, 1, '직원', '아이가 아픈데 이동부터 말씀드렸네요. 우선 라운지로 모시고 체온계를 가져오겠습니다.', 62, 5, [90, 88, 84, 86]],
     [20.6, 1, 0, 'AI 고객', '그럼 아이부터 눕힐 수 있게 해 주세요.', 38, 2.8, [94, 90, 86, 92]]], n = -1;
-  function step(i) {
+  function play(i) {
     if (i === n) return; n = i; var s = S[i], c = $('duoCap'); var me = s[3] === NS; d2.c.set(s[1]); d2.s.set(s[2]); d2[me ? 's' : 'c'].say(s[6]); d2[me ? 'c' : 's'].say(0); c.className = 'cap ' + (me ? 'me' : ''); c.firstElementChild.textContent = s[3]; c.lastElementChild.textContent = s[4]; var f = duo.parentNode.querySelector('.cand'); if (f) f.classList.toggle('talk', me);
     [].forEach.call(scr.querySelectorAll('.bars i'), function (b, k) { b.style.setProperty('--v', s[7][k] / 100); b.previousElementSibling.lastElementChild.textContent = s[7][k]; }); scr.querySelector('.ang b').textContent = s[5]; scr.querySelector('.ang i').style.setProperty('--v', s[5] / 100);
   }
-  var d2 = new BizCast(duo, { cast: X.cast, w: X.duoW === undefined ? 1 : X.duoW, bg: X.duoBg || 'bg-hotel', lost: function () { duo.parentNode.classList.add('nogl'); }, layout: function (W, H) { var h = Math.min(H * .84, W * .72); return { bg: [.5, .5], c: [.27, h], s: X.photo ? null : [.75, h] }; }, tick: function (dt, t) { t %= 25; for (var i = S.length - 1; t < S[i][0];) i--; step(i); } });
-  d2.ready.then(function () { if (!d2.playing) { step(3); d2.draw(); } }).catch(function () { duo.parentNode.classList.add('nogl'); step(1); });
+  var d2 = new BizCast(duo, { cast: X.cast, w: X.duoW === undefined ? 1 : X.duoW, bg: X.duoBg || 'bg-hotel', lost: function () { duo.parentNode.classList.add('nogl'); }, layout: function (W, H) { var h = Math.min(H * .84, W * .72); return { bg: [.5, .5], c: [.27, h], s: X.photo ? null : [.75, h] }; }, tick: function (dt, t) { t %= 25; for (var i = S.length - 1; t < S[i][0];) i--; play(i); } });
+  d2.ready.then(function () { if (!d2.playing) { play(3); d2.draw(); } }).catch(function () { duo.parentNode.classList.add('nogl'); play(1); });
 })();

@@ -119,13 +119,15 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=3">
 </head>
-<body>
-
-<nav>
-  <a href="practice-foreign.html" class="nav-logo">Wonderful<span>Crew</span></a>
+<body class="stage">
+<nav class="top">
+  <a href="/practice-foreign" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">면접톡</a>
   <a href="#" class="nav-back" onclick="goBack();return false;">← 돌아가기</a>
 </nav>
+<nav class="modes" aria-label="연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice">비디오면접</a><a href="/discussion-hub" aria-current="page">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></nav>
 <script>
 function fullCleanup(){
   // 모든 오디오/마이크/카메라 자원 강제 정리
@@ -180,27 +182,27 @@ window.addEventListener('pagehide',fullCleanup);
 
 <!-- DISCUSSION -->
 <div class="interview" id="interview">
-  <div class="topic-banner">
+  <div class="q-banner">
     <div class="label">오늘의 주제 · 라운드 <span id="round-idx">1</span>/<span id="round-total">5</span></div>
-    <div class="topic" id="topic-text"></div>
+    <div class="question" id="topic-text"></div>
   </div>
 
-  <div class="panel-area">
-    <div class="panel" id="panel-b">
-      <div class="panel-body">
+  <div class="video-area">
+    <div class="card-frame" id="panel-b">
+      <div class="avatar-display"><div class="avatar-face">
         <div class="panel-emoji">👩🏻</div>
         <div class="panel-role">지원자 B</div>
-      </div>
-      <div class="panel-label"><div class="name">지원자 B</div><div class="sub">동료 지원자</div></div>
+      </div></div>
+      <div class="card-label"><div class="name">지원자 B</div><div class="role">동료 지원자</div></div>
     </div>
 
-    <div class="panel me" id="panel-me">
-      <video id="cam-video" autoplay muted playsinline></video>
-      <div class="panel-body" id="me-placeholder">
+    <div class="card-frame" id="panel-me">
+      <video id="cam-video" autoplay muted playsinline style="display:none;transform:scaleX(-1);"></video>
+      <div class="cam-placeholder" id="me-placeholder">
         <div class="panel-emoji">🙋🏻</div>
         <div class="panel-role">You</div>
       </div>
-      <div class="panel-label"><div class="name">You</div><div class="sub"><span class="rec-dot" id="rec-dot"></span> <span id="rec-label">대기</span></div></div>
+      <div class="card-label"><div class="name">You</div><div class="role"><span class="rec-dot" id="rec-dot"></span> <span id="rec-label">대기</span></div></div>
     </div>
 
   </div>
@@ -764,5 +766,7 @@ document.addEventListener('visibilitychange',function(){
 </section>
 <script src="/js/cam-beauty.js?v=90"></script>
 <script src="/js/disc-topics.js?v=1" data-set="ko"></script>
+<script src="/js/biz-cast.js?v=21"></script>
+<script src="/js/stage.js?v=3"></script>
 </body>
 </html>

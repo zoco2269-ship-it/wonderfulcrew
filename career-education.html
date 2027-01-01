@@ -131,16 +131,9 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}.nums div{background:var(--mint);border-radius:20px;padding:26px}.nums strong{display:block;font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.2;letter-spacing:-.03em}.nums span{font-weight:600}
 @media(max-width:959px){.mods{grid-template-columns:1fr 1fr}.mods li{padding:12px 16px 22px}}
 @media(max-width:560px){.mods{gap:10px}.mods li{padding:8px 14px 20px}.mods img{width:100%}.mods b{font-size:1.25rem}.mods span{font-size:1.1rem;display:block;line-height:1.5}.nums{grid-template-columns:minmax(0,1fr);gap:10px}.nums div{padding:18px 22px}}
-/* 지원자: 화상면접 창 속 실제 사람 */
-.cand{position:absolute;z-index:2;right:max(28px,calc((100% - 1240px)/2 + 28px));bottom:92px;width:min(27vw,390px);aspect-ratio:672/536;border:6px solid #fff;border-radius:26px;overflow:hidden;background:#d9d2c8;box-shadow:0 22px 50px rgba(4,60,62,.32)}
-.cand img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;animation:sway 7s ease-in-out infinite alternate}.cand img+img{opacity:0;transition:opacity .14s}.cand.talk img+img{opacity:1}
-.cand figcaption{position:absolute;left:12px;top:12px;padding:2px 14px;border-radius:10px;background:#fff;font-weight:800;font-size:1rem}
-@keyframes sway{from{transform:scale(1.02)}to{transform:scale(1.06) translate(-.6%,-.7%)}}
-.hero #sayS{right:max(28px,calc((100% - 1240px)/2 + 28px));bottom:calc(112px + min(27vw,390px)*.8);width:min(27vw,390px)}
-.live .cand{width:42%;right:20px;bottom:auto;top:20px;border-width:5px;border-radius:20px}#case .cand{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}#case .cand.on{opacity:1;transform:none}
 .first{background:#EFE3CF}
 .score img{inset:0;width:100%!important;height:100%!important;right:auto;bottom:auto;object-fit:cover;object-position:42% 30%}.curve img{object-position:50% 20%}
-@media(max-width:859px){.cand{right:14px;bottom:76px;width:43vw;max-width:230px;border-width:4px;border-radius:18px}.cand figcaption{left:8px;top:8px;font-size:.95rem;padding:0 10px}.hero #sayS{right:14px;bottom:calc(96px + min(43vw,230px)*.8);width:62vw}.live .cand{width:40%;top:14px;right:14px}.score{min-height:270px}}
+@media(max-width:859px){.score{min-height:270px}}
 </style>
 </head>
 <body>
@@ -155,7 +148,6 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
   <div class="copy"><h1>학생의 취업 준비를<br>AI 실전 훈련으로<br>제작합니다</h1>
   <p>AI 면접관과 말로 주고받는 취업 교육</p>
   <div class="go"><a class="btn" href="#ask">제작 문의하기</a><a class="btn w" href="#field">면접 체험하기</a></div></div>
-  <figure class="cand" aria-hidden="true"><img src="/images/biz3d/real-a.webp" width="672" height="536" alt=""><img src="/images/biz3d/real-b.webp" width="672" height="536" alt=""><figcaption>지원자</figcaption></figure>
   <div class="say" id="sayC" aria-hidden="true"><b>AI 면접관</b><span></span></div>
   <div class="say" id="sayS" aria-hidden="true"><b>지원자</b><span></span></div>
   <div id="meter" aria-hidden="true"><span>면접관 관심도 <b>40</b></span><i></i></div>
@@ -172,7 +164,6 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
   <div class="tabs" role="tablist" aria-label="직무 선택"><button type="button" role="tab" id="tab0" aria-controls="case" aria-selected="true"><img loading="lazy" src="/images/biz3d/ind-airline.webp" width="420" height="420" alt="">항공사 객실승무원</button><button type="button" role="tab" id="tab1" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-hotel.webp" width="420" height="420" alt="">호텔 프런트</button><button type="button" role="tab" id="tab2" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-retail.webp" width="420" height="420" alt="">의류 · 면세점 판매</button><button type="button" role="tab" id="tab3" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-hospital.webp" width="420" height="420" alt="">병원 코디네이터</button><button type="button" role="tab" id="tab4" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-cafe-shop.webp" width="420" height="420" alt="">카페 · 외식 매니저</button><button type="button" role="tab" id="tab5" aria-controls="case" aria-selected="false" tabindex="-1"><img loading="lazy" src="/images/biz3d/ind-public.webp" width="420" height="420" alt="">공공기관 민원 담당</button></div>
   <div class="case" id="case" role="tabpanel" aria-labelledby="tab0">
     <div class="live"><canvas id="talk" role="img" aria-label="질문하는 3D AI 면접관"></canvas>
-      <figure class="cand" aria-hidden="true"><img src="/images/biz3d/real-a.webp" width="672" height="536" alt=""><img src="/images/biz3d/real-b.webp" width="672" height="536" alt=""><figcaption>지원자</figcaption></figure>
       <div class="mood" id="mood"><span>면접관 관심도 <b>40</b></span><i></i></div>
       <div class="cap" id="cap" aria-live="polite"><b>AI 면접관</b><span>승무원은 힘든 일이 훨씬 많은 직업입니다. 그래도 하고 싶은 이유가 뭔가요?</span></div></div>
     <div class="call"><h3 id="cName">항공사 객실승무원</h3><p id="cUse">기내 서비스와 안전</p>
@@ -187,7 +178,7 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
   <h2>이력서부터 최종 면접까지<br>한 곳에서 준비하는 취업 교육</h2>
   <p class="lead">듣는 교육에서 직접 말하는 훈련으로. AI 면접관과 실제처럼 대화하고, 표정과 목소리, 답변의 내용까지 평가받습니다.</p>
   <div class="scr"><div><h3>대답할수록 질문이 깊어집니다</h3><p>막연한 대답에는 겪은 순간을 묻고, 경험을 말하면 상황을 바꿔 다시 묻습니다.</p><ul><li>직무에 맞춘 면접관과 질문</li><li>표정, 시선, 목소리 실시간 분석</li><li>시간과 장소에 매이지 않는 반복 연습</li></ul></div>
-  <div class="app" id="scrA"><div class="live"><canvas id="duo" role="img" aria-label="AI 면접관과 지원자가 대화하는 3D 면접 훈련 화면"></canvas><figure class="cand" aria-hidden="true"><img src="/images/biz3d/real-a.webp" width="672" height="536" alt=""><img src="/images/biz3d/real-b.webp" width="672" height="536" alt=""><figcaption>지원자</figcaption></figure><div class="cap" id="duoCap"><b>AI 면접관</b><span>만실인 날, 단골손님이 예약 없이 오셨습니다. 어떻게 하시겠어요?</span></div></div>
+  <div class="app" id="scrA"><div class="live"><canvas id="duo" role="img" aria-label="AI 면접관과 지원자가 대화하는 3D 면접 훈련 화면"></canvas><div class="cap" id="duoCap"><b>AI 면접관</b><span>만실인 날, 단골손님이 예약 없이 오셨습니다. 어떻게 하시겠어요?</span></div></div>
     <div class="side"><h4>실시간 분석</h4><div class="bars"><div><span>표정<b>50</b></span><i style="--v:0.5"></i></div><div><span>시선<b>55</b></span><i style="--v:0.55"></i></div><div><span>목소리 톤<b>52</b></span><i style="--v:0.52"></i></div><div><span>답변의 구체성<b>30</b></span><i style="--v:0.3"></i></div></div><div class="ang"><span>면접관 관심도 <b>40</b></span><i style="--v:.4"></i></div></div></div></div>
   <div class="scr r"><div><h3>학생마다 무엇을 보완할지 보입니다</h3><p>회차별 결과가 쌓여 강점과 약점이 분명해지고, 부족한 항목을 집중해서 다시 연습합니다.</p><ul><li>표정, 시선, 자세, 목소리</li><li>답변의 구성과 구체성</li><li>회차별 성장 기록</li></ul></div>
   <div class="app rep"><div class="score"><img loading="lazy" src="/images/biz3d/real-b.webp" width="672" height="536" alt=""><div class="ring"><b>84</b><span>우수</span></div></div>
@@ -255,12 +246,12 @@ footer{padding:36px 0;font-size:1.1rem;color:var(--sub)}footer .in{display:flex;
   addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(tilt);},{passive:true});tilt();
 })();
 </script>
-<script src="/js/biz-cast.js?v=20"></script>
-<script>window.HERO_OPT={"photo":1,"cast":"job","w":1,"bg":"bg-room","bx":0.2,"S":[[0,1,0,"힘든 일이 훨씬 많은 직업입니다. 그래도 하고 싶은 이유가 뭔가요?","",40,4.2],[5.4,0,0,"","사람을 만나는 일이 좋아서 지원했습니다.",34,2.8],[9.2,1,0,"그 답은 오늘 여러 번 들었어요. 언제 직접 느끼셨나요?","",30,3.8],[14.2,0,1,"","길을 잃은 할머니께 약도를 그려 드렸는데, 다음 날 그 종이를 들고 다시 오셨어요.",78,5],[20.4,1,1,"이제야 본인 이야기를 들었네요.","",90,2.6]],"loop":24.6};window.TALK_OPT={"photo":1,"cast":"job","woman":[1,0,1,0,1,0],"duoW":0,"bg":["bg-room","bg-room","bg-room","bg-room","bg-room","bg-room"],"audio":"/audio/job/","start":40,"steps":[40,34,30,66,62,82,90],"duo":[[0,1,0,"AI 면접관","만실인 날, 단골손님이 예약 없이 오셨습니다. 어떻게 하시겠어요?",40,3.8,[50,55,52,30]],[4.8,0,0,"지원자","정중하게 사과드리고 만실이라고 안내하겠습니다.",36,3,[54,58,56,34]],[8.8,1,0,"AI 면접관","그럼 그 손님은 다음에도 우리 호텔에 오실까요?",34,3.2,[52,60,58,34]],[13,0,1,"지원자","가까운 호텔에 제가 직접 전화해서 방을 알아보고, 짐도 옮겨 드리겠습니다.",72,5,[84,82,80,88]],[19.4,1,1,"AI 면접관","손님의 내일까지 생각하셨네요. 잘 들었습니다.",88,3.6,[90,86,84,90]]],"duoBg":"bg-room"};</script>
-<script src="/js/company-hero.js?v=7"></script>
+<script src="/js/biz-cast.js?v=21"></script>
+<script>window.HERO_OPT={"cast":"job","w":1,"bg":"bg-room","bx":0.2,"S":[[0,1,0,"힘든 일이 훨씬 많은 직업입니다. 그래도 하고 싶은 이유가 뭔가요?","",40,4.2],[5.4,0,0,"","사람을 만나는 일이 좋아서 지원했습니다.",34,2.8],[9.2,1,0,"그 답은 오늘 여러 번 들었어요. 언제 직접 느끼셨나요?","",30,3.8],[14.2,0,1,"","길을 잃은 할머니께 약도를 그려 드렸는데, 다음 날 그 종이를 들고 다시 오셨어요.",78,5],[20.4,1,1,"이제야 본인 이야기를 들었네요.","",90,2.6]],"loop":24.6};window.TALK_OPT={"cast":"job","woman":[1,0,1,0,1,0],"duoW":0,"bg":["bg-room","bg-room","bg-room","bg-room","bg-room","bg-room"],"audio":"/audio/job/","start":40,"steps":[40,34,30,66,62,82,90],"duo":[[0,1,0,"AI 면접관","만실인 날, 단골손님이 예약 없이 오셨습니다. 어떻게 하시겠어요?",40,3.8,[50,55,52,30]],[4.8,0,0,"지원자","정중하게 사과드리고 만실이라고 안내하겠습니다.",36,3,[54,58,56,34]],[8.8,1,0,"AI 면접관","그럼 그 손님은 다음에도 우리 호텔에 오실까요?",34,3.2,[52,60,58,34]],[13,0,1,"지원자","가까운 호텔에 제가 직접 전화해서 방을 알아보고, 짐도 옮겨 드리겠습니다.",72,5,[84,82,80,88]],[19.4,1,1,"AI 면접관","손님의 내일까지 생각하셨네요. 잘 들었습니다.",88,3.6,[90,86,84,90]]],"duoBg":"bg-room"};</script>
+<script src="/js/company-hero.js?v=8"></script>
 <script>window.BIZ_TALK=[["항공사 객실승무원","기내 서비스와 안전",["승무원은 힘든 일이 훨씬 많은 직업입니다. 그래도 하고 싶은 이유가 뭔가요?","사람을 만나는 일이 좋아서 지원했습니다. 어릴 때부터 꿈이었습니다.","그 답은 오늘 여러 번 들었어요. 사람이 좋다는 걸, 언제 직접 느끼셨나요?","카페에서 일할 때, 길을 잃고 들어온 할머니께 약도를 그려 드렸습니다. 다음 날 그 종이를 들고 다시 오셨어요.","그럼 열 시간 비행 내내 부르는 손님이라면요? 그때도 좋을까요?","솔직히 지칠 것 같습니다. 그래도 왜 계속 부르시는지부터 여쭤보겠습니다. 할머니도 길보다 말벗이 필요하셨거든요.","이제야 본인 이야기를 들었네요. 좋습니다."]],["호텔 프런트","고객 맞이와 문제 해결",["만실인 날, 단골손님이 예약 없이 오셨습니다. 어떻게 하시겠어요?","정중하게 사과드리고 만실이라고 안내하겠습니다.","그럼 그 손님은 다음에도 우리 호텔에 오실까요?","안 오실 것 같습니다. 가까운 호텔에 제가 직접 전화해서 방을 알아보고, 짐도 옮겨 드리겠습니다.","손님을 다른 호텔로 보내는 건데, 괜찮은가요?","오늘 밤은 보내 드리지만, 도와드린 기억은 저희 호텔에 남는다고 생각합니다. 내일 아침에 안부 전화도 드리겠습니다.","손님의 내일까지 생각하셨네요. 잘 들었습니다."]],["의류 · 면세점 판매","상담과 판매",["손님이 고른 옷이 솔직히 어울리지 않습니다. 뭐라고 하시겠어요?","잘 어울리신다고 말씀드리겠습니다.","손님이 집에 가서 거울을 다시 보시면요?","속았다고 느끼실 것 같습니다. 어떤 자리에 입으실 옷인지 먼저 여쭤보겠습니다.","그래도 이걸로 하겠다고 하시면요?","그 옷을 드리되, 어울리는 색을 하나만 더 대어 보여 드리겠습니다. 결정은 손님이 하시는 거니까요.","파는 것보다 다시 오시게 하는 걸 아시네요."]],["병원 코디네이터","접수와 환자 안내",["한 환자분이 왜 안 부르냐고 소리를 지르십니다. 첫마디가 뭔가요?","죄송합니다, 순서대로 진행하고 있습니다, 라고 하겠습니다.","방금 그 말을 들은 환자분 표정이 어떨 것 같으세요?","더 화가 나실 것 같습니다. 성함을 여쭤보고, 앞에 몇 분이 계신지 바로 확인해 드리겠습니다.","뒤에 계신 스물아홉 분도 보고 계세요.","그분들께도 지금 얼마나 늦어지고 있는지 함께 알려 드리겠습니다. 모르고 기다리는 게 제일 힘드니까요.","한 분을 보면서 전체를 보셨네요. 잘 들었습니다."]],["카페 · 외식 매니저","매장 운영과 팀워크",["동료가 손님께 퉁명스럽게 말하는 걸 봤습니다. 어떻게 하시겠어요?","그러면 안 된다고 이야기하겠습니다.","손님이 보는 앞에서요?","아니요. 먼저 손님은 제가 이어서 도와드리고, 동료에게는 쉬는 시간에 무슨 일이 있었는지 물어보겠습니다.","동료가 별일 아니라고 하면요?","그럼 바쁜 시간에 제가 계산대를 맡겠다고 하겠습니다. 말보다 잠깐 쉬게 해 주는 게 나을 때도 있으니까요.","함께 일하고 싶은 분이네요."]],["공공기관 민원 담당","민원 상담과 안내",["규정으로는 안 되는 일을 민원인이 눈물로 부탁합니다. 어떻게 하시겠어요?","규정을 잘 설명해 드리겠습니다.","설명은 앞 창구에서도 들으셨대요.","그럼 안 되는 이유 대신, 도움받으실 수 있는 다른 제도가 있는지 찾아보겠습니다.","찾아봤는데 없다면요?","없다고 솔직하게 말씀드리고, 어디에 더 물어보실 수 있는지 적어 드리겠습니다. 빈손으로 돌려보내지는 않겠습니다.","규정을 지키면서 사람을 놓치지 않으셨네요."]]];</script>
 <script src="/js/voice-play.js?v=1"></script>
-<script src="/js/biz-talk.js?v=11"></script>
+<script src="/js/biz-talk.js?v=13"></script>
 <script>
 (function(){
   var f=document.getElementById('askForm'),s=document.getElementById('status');

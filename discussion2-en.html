@@ -111,22 +111,15 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 <!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1FBBB8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"><style>body.wcembed nav,body.wcembed header,body.wcembed footer{display:none!important}body.wcembed{padding:0!important}</style>
 <script>try{if(new URLSearchParams(location.search).get("embed")==="1"){document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("wcembed");});}}catch(e){}</script>
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=3">
 </head>
-<body>
-<nav>
-  <a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a>
-  <div class="nav-links">
-    <a href="about-en.html">About</a>
-    <a href="curriculum-en.html">Curriculum</a>
-    <a href="jobs-en.html">Airline Jobs</a>
-    <a href="community-en.html">Community</a>
-    <a href="plans-en.html">Plans</a>
-  </div>
-  <div style="display:flex;align-items:center;gap:12px;">
-    <a href="leveltest-en.html" class="nav-cta">Start Practice</a>
-    <a href="discussion2-en.html" style="font-size:0.78rem;color:var(--text-mid);">KO</a>
-  </div>
+<body class="stage">
+<nav class="top">
+  <a href="/practice-foreign-en" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">InterviewTalk</a>
+  <a href="discussion-hub-en.html" class="nav-back" onclick="if(document.getElementById('interview').classList.contains('active')){location.reload();return false;}">← Back</a>
 </nav>
+<nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en" aria-current="page">Discussion</a><a href="/roleplay-practice-en">Role-play</a><a href="/final-en">Final interview</a></nav>
 
 <!-- SETUP -->
 <div class="setup" id="setup">
@@ -213,7 +206,7 @@ function startDiscussion(){
   var profiles=scen.split(/\s*\d+\./).slice(1).map(function(s){return s.trim();}).filter(Boolean);
   var descHtml=t.desc;
   if(profiles.length>=2){
-    descHtml+='<br><br>'+profiles.map(function(p,i){return (i+1)+'. '+p;}).join('<br>');
+    descHtml+=' '+profiles.map(function(p,i){return (i+1)+'. '+p;}).join(' · ');
   }
   document.getElementById('q-desc').innerHTML=descHtml;
   chatHistory=[];turnCount=0;
@@ -474,5 +467,7 @@ function r(){return Math.floor(Math.random()*36)+50;}
 </section>
 <script src="/js/cam-beauty.js?v=90"></script>
 <script src="/js/disc-topics.js?v=1" data-set="guest"></script>
+<script src="/js/biz-cast.js?v=21"></script>
+<script src="/js/stage.js?v=3"></script>
 </body>
 </html>

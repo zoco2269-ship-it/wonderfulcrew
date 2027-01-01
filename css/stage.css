@@ -89,8 +89,30 @@ body.stage{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-ser
  .stage .hero{margin:8px 8px 0;min-height:0;padding:20px 18px;border-radius:20px}.stage .hero-card{width:100%;padding:20px;border-radius:20px}.stage .hero:has(canvas){padding:44vh 10px 10px}.stage .hero canvas{height:48vh}.stage-page{padding-top:118px}
  .stage .q-card,.stage .info-box{padding:20px 18px}.stage .q-text{font-size:21px}.stage .btn-row .btn{flex:1 1 45%;justify-content:center;padding:0 10px;font-size:17px}
 }
-.stage>nav.modes{position:static;flex-wrap:nowrap!important;height:auto;justify-content:flex-start;padding:12px 16px 0;background:none;border:0}.stage-on>nav.modes,.wcembed>nav.modes{display:none!important}.stage .transcript-bar,.stage .waveform,.stage .controls{flex:none}
+.stage>nav.modes{position:static;flex-wrap:nowrap!important;height:auto;justify-content:flex-start!important;padding:12px 16px 0!important;background:none;border:0}.stage-on>nav.modes,.wcembed>nav.modes{display:none!important}.stage .transcript-bar,.stage .waveform,.stage .controls{flex:none}
 .stage-page .wrap>div[style*="46,125,50"]{background:#D6F4F2!important;border:0!important;border-radius:16px!important;color:var(--ink)!important;font-size:18px!important}.stage-page .wrap>div>div[style*="0.86rem"]{font-size:18px!important}
 
 /* 흰 카드 안에서는 진한 민트 */
 .stage .setup,.stage .q-banner,.stage .feedback-panel,.stage .transcript-bar,.stage .card-frame,.stage>nav{--gold:#0A6E71;--gold-light:#0A6E71}
+
+/* 디스커션·디베이트: 롤플레이·파이널과 같은 배치 */
+body.stage{display:block}
+.stage .avatar-display:has(>.stage-cv)>img{display:none!important}
+.stage .setup .tag{display:inline-block;padding:4px 14px;border:0;border-radius:10px;background:#D6F4F2;color:var(--ink);font:700 16px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:0;margin-bottom:10px}
+.stage .setup>div[style*="border-left"],.stage .setup .format-info,.stage .setup .info-card{border:0!important;border-radius:16px!important;background:#E4F7F5!important;padding:14px 18px!important;margin:0 0 14px!important;max-width:none!important;font-size:17px!important;line-height:1.55!important;color:var(--ink)!important;text-align:left}
+.stage .setup>div[style*="border-left"] span,.stage .setup [style*="font-size:0.7"]:not(.setup-label){font-size:16px!important;letter-spacing:0!important}.stage .setup .info-card *{font-family:inherit;font-size:17px;line-height:1.5}
+.stage .topic-grid{display:grid;grid-template-columns:1fr;gap:10px;max-height:min(42vh,380px);overflow-y:auto;margin:0 0 16px;padding:2px;text-align:left}
+.stage .topic-card{padding:14px 18px;border:3px solid var(--line);border-radius:18px;background:#fff;margin-bottom:10px;text-align:left}.stage .topic-grid .topic-card{margin:0}.stage .topic-card.sel{border-color:var(--mint);background:#E4F7F5}.stage .topic-card:hover{border-color:var(--wood)}.stage .topic-card.sel:hover{border-color:var(--mint)}
+.stage .topic-card h3{font:800 19px/1.4 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink)}.stage .topic-card p{font-size:17px!important;font-weight:500;margin:2px 0 0!important}
+.stage .setup [style*="font-size:0.86rem"],.stage .setup label{font-size:17px!important}
+.stage .q-banner .topic{font:700 21px/1.4 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink)}.stage .q-banner .stance{font-size:17px;font-weight:600;color:var(--deep)}
+.stage .q-banner #q-desc{max-height:min(17vh,6em);overflow-y:auto;margin-top:2px!important;font-size:17px!important;font-weight:500}
+.stage .log-panel{flex:0 1 auto;max-height:20vh;overflow-y:auto;padding:12px 22px;border-radius:18px;background:#fff;font-size:18px;line-height:1.5;color:var(--ink)}.stage .log-panel:empty{display:none}.stage .log-panel .turn{border:0;margin:0 0 6px;padding:0}.stage .log-panel .speaker{display:inline;margin-right:8px;font-size:17px;letter-spacing:0;color:var(--deep)}
+.stage .card-frame .cam-placeholder{background:#D6F4F2}.stage .panel-emoji{font-size:48px}.stage .panel-role{font-size:18px}
+@media(max-width:860px){.stage .video-area{flex-direction:row;flex-wrap:nowrap}.stage .q-banner .topic{font-size:17px}.stage .q-banner #q-desc{max-height:13vh;font-size:16px!important}.stage .topic-grid{max-height:44vh}.stage .log-panel{max-height:16vh;padding:10px 14px;font-size:17px}}
+.stage .card-frame.speaking{outline:0}
+@media(max-width:860px){.stage #card-b .role,.stage #card-ai .role,.stage #panel-b .role{display:none}}
+@media(max-height:640px) and (min-width:861px){.stage .interview.active{padding:8px 16px;gap:8px}.stage .q-banner{padding:8px 22px}.stage .q-banner .label{display:none}.stage .q-banner #q-desc{max-height:3em;font-size:16px!important;line-height:1.45!important}.stage .transcript-bar{padding:8px 22px}.stage .feedback-panel{padding:10px 22px;max-height:30vh}.stage .log-panel{max-height:14vh;padding:8px 22px}.stage .video-area{min-height:150px}}
+.stage .card-frame{position:relative;overflow:hidden}.stage .avatar-display{width:100%;height:100%}.stage .card-label{position:absolute}.stage .video-area{overflow:visible}
+.stage .ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.stage .topic-grid{max-height:clamp(170px,calc(100vh - 560px),380px)}
+@media(max-width:860px){.stage .topic-grid{max-height:44vh}}

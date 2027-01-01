@@ -109,9 +109,15 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <style>body.wcembed nav,body.wcembed header,body.wcembed footer{display:none!important}body.wcembed{padding:0!important}</style>
 <script>try{if(new URLSearchParams(location.search).get("embed")==="1"){document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("wcembed");});}}catch(e){}</script>
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=3">
 </head>
-<body>
-<nav><a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a><a href="discussion-hub-en.html" class="nav-back">← Discussion Hub</a></nav>
+<body class="stage">
+<nav class="top">
+  <a href="/practice-foreign-en" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">InterviewTalk</a>
+  <a href="discussion-hub-en.html" class="nav-back" onclick="if(document.getElementById('interview').classList.contains('active')){location.reload();return false;}">← Back</a>
+</nav>
+<nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en" aria-current="page">Discussion</a><a href="/roleplay-practice-en">Role-play</a><a href="/final-en">Final interview</a></nav>
 
 <div class="setup" id="setup">
   <h1>Round 1 <em>Discussion</em></h1>
@@ -133,7 +139,10 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 
 <div class="interview" id="interview">
   <div class="q-banner"><div class="label">1st Discussion / Presentation</div><div class="question" id="q-text"></div></div>
-  <div class="cam-area"><div class="cam-frame"><video id="cam-video" autoplay muted playsinline style="display:none;"></video><div class="cam-placeholder" id="cam-ph">Preparing camera</div></div></div>
+  <div class="video-area">
+    <div class="card-frame" id="interviewer-card"><div class="avatar-display"></div><div class="card-label"><div class="name">Interviewer</div><div class="role">WonderfulCrew AI</div></div></div>
+    <div class="card-frame cam-frame" id="my-card"><video id="cam-video" autoplay muted playsinline style="display:none;"></video><div class="cam-placeholder" id="cam-ph">Preparing camera</div><div class="card-label"><div class="name">You</div></div></div>
+  </div>
   <div class="waveform" id="waveform"><div class="bar" style="animation-delay:0s;"></div><div class="bar" style="animation-delay:0.1s;"></div><div class="bar" style="animation-delay:0.15s;"></div><div class="bar" style="animation-delay:0.2s;"></div><div class="bar" style="animation-delay:0.25s;"></div></div>
   <div class="transcript-bar" id="transcript">Begin your presentation...</div>
   <div class="feedback-panel" id="feedback"></div>
@@ -288,5 +297,7 @@ async function getFeedback(){
 </section>
 <script src="js/live-face-coach.js?v=90"></script>
 <script src="/js/cam-beauty.js?v=90"></script>
+<script src="/js/biz-cast.js?v=21"></script>
+<script src="/js/stage.js?v=3"></script>
 </body>
 </html>

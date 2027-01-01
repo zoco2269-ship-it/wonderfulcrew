@@ -20,7 +20,7 @@
     cast: X.cast, w: X.w, bg: X.bg || 'cafe', lost: fallback,
     layout: function (W, H) {
       var n = W < 860, h = n ? Math.min(H * .47, W * .72) : Math.min(H * .76, W * .44);
-      return { bg: [n ? X.bx || .3 : .5, .5], c: [n ? .24 : X.photo ? .55 : .53, h], s: X.photo ? null : [n ? .75 : .835, h] };
+      return { bg: [n ? X.bx || .3 : .5, .5], c: [n ? .24 : X.photo ? .55 : .53, h], s: X.photo ? null : [n ? .75 : .835, X.cast === "job" ? h * .9 : h] };
     },
     tick: function (dt, t) { t %= LOOP; var i = 0; for (var n = 0; n < S.length; n++) if (t >= S[n][0]) i = n; scene(i); }
   });

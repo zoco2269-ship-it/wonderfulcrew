@@ -8,13 +8,14 @@
     var tk = window.__cast = new BizCast(tc, { cast: 'duo', w: !two, bg: top.dataset.bg, lost: function () { tc.remove(); }, layout: function (W, H) { var n = W < 760, h = n ? Math.min(H * .98, W * (two ? .82 : 1.2)) : H * .96; return { bg: [n ? .3 : .5, .5], c: [two ? n ? .29 : .66 : n ? .5 : .76, h], s: two ? [n ? .72 : .87, h] : null }; } });
     if (!two) tk.s.show = tk.s.showT = 0; tk.ready.catch(function () { tc.remove(); });
   }
-  var $ = function (i) { return document.getElementById(i); }, setup = $('setup'), room = $('interview'); if (!setup || !room || !window.BizCast) return;
-  var disp = document.querySelector('#interviewer-card .avatar-display'), hero = document.createElement('section'), cv = document.createElement('canvas');
-  hero.className = 'stage-hero'; cv.className = 'stage-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', document.documentElement.lang === 'en' ? '3D interviewer facing you' : '정면을 보는 3D 면접관');
+  var $ = function (i) { return document.getElementById(i); }, setup = $('setup'), room = $('interview') || $('debate'); if (!setup || !room || !window.BizCast) return;
+  // 디스커션·디베이트의 상대는 동료 지원자: 왼쪽 칸에서 내 쪽을 보고 말한다
+  var card = $('interviewer-card') || $('card-b') || $('card-ai') || $('panel-b'), peer = card.id !== 'interviewer-card', solo = !peer && !document.querySelector('.avatar-opt'), disp = card.querySelector('.avatar-display'), hero = document.createElement('section'), cv = document.createElement('canvas');
+  hero.className = 'stage-hero'; cv.className = 'stage-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', document.documentElement.lang === 'en' ? peer ? '3D fellow candidate' : '3D interviewer facing you' : peer ? '3D 동료 지원자' : '정면을 보는 3D 면접관');
   setup.before(hero); hero.append(cv, setup);
-  function woman() { var s = document.querySelector('.avatar-opt.sel'); return !!s && /woman/.test(s.dataset.img); }
+  function woman() { var s = document.querySelector('.avatar-opt.sel'); return solo || !!s && /woman/.test(s.dataset.img); }
   var place = $('s-setting'), ROOM = { flight: 'bg-airline', hotel: 'bg-hotel', restaurant: 'cafe', cafe: 'cafe', cruise: 'bg-cruise' };
-  function scene() { return place ? ROOM[place.value] || 'bg-hospital' : 'bg-room'; }
+  function scene() { return place ? ROOM[place.value] || 'bg-hospital' : 'bg-openday'; }
 
   // 지금 나오는 소리를 따로 풀어 크기만 읽는다. 재생 길은 건드리지 않는다
   var cur = null, env = null;
@@ -23,26 +24,29 @@
     try {
       var b = atob(m[1]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
       new O(1, 1, 44100).decodeAudioData(u.buffer, function (d) {
-        var x = d.getChannelData(0), n = Math.round(d.sampleRate / 50), e = [], top = .01; for (var i = 0; i < x.length; i += n) { var s = 0, c = 0; for (var j = i; j < i + n && j < x.length; j += 3) { s += x[j] * x[j]; c++; } s = Math.sqrt(s / c); e.push(s); top = Math.max(top, s); }
-        if (cur === a) env = e.map(function (v) { return Math.min(1, Math.max(0, v / top - .06) * 1.7); });
+        if (cur === a) env = measure(d.getChannelData(0), d.sampleRate);
       }, function () { });
     } catch (e) { }
   }
-  function level() { return env[Math.round(cur.currentTime * 50)] || 0; }
-  function listen() {
-    var a = window._gcTtsAudio; if (a !== cur) { cur = a; if (a) decode(a); }
-    var on = a && !a.paused && !a.ended && a.currentTime > 0, syn = !on && window.speechSynthesis && speechSynthesis.speaking && room.classList.contains('active');
+  function level() { return env[Math.round((cur.currentTime === undefined ? cur.context.currentTime - t0 : cur.currentTime) * 50)] || 0; }
+  var t0 = 0; function measure(x, rate) { var n = Math.round(rate / 50), e = [], top = .01; for (var i = 0; i < x.length; i += n) { var s = 0, c = 0; for (var j = i; j < i + n && j < x.length; j += 3) { s += x[j] * x[j]; c++; } s = Math.sqrt(s / c); e.push(s); top = Math.max(top, s); } return e.map(function (v) { return Math.min(1, Math.max(0, v / top - .06) * 1.7); }); }
+  var wait = 0; function listen(dt) {
+    var w = window._discSource, a = window._gcTtsAudio || w; if (a !== cur) { cur = a; env = null; if (a && a === w) { t0 = a.context.currentTime; if (a.buffer) env = measure(a.buffer.getChannelData(0), a.buffer.sampleRate); } else if (a) decode(a); }
+    var on = a && (a === w || !a.paused && !a.ended && a.currentTime > 0), syn = !on && window.speechSynthesis && speechSynthesis.speaking && room.classList.contains('active');
     cast.c.level = on && env ? level : null; if (on && !env || syn) cast.c.left = Math.max(cast.c.left, .3); else if (!on) cast.c.left = 0;
+    // 목소리를 기다리는 동안에도 굳어 있지 않게: 숨을 고르며 고개와 눈썹이 움직인다
+    if (!on && !syn && card.classList.contains('speaking') && (wait -= dt) <= 0) { wait = 1 + Math.random() * .8; cast.c.beat = 1.5; cast.c.nt = 4 + Math.random() * 4; cast.c.at = (Math.random() - .5) * .03; cast.c.ft[2] = 4 + Math.random() * 3; cast.c.br = .6; }
   }
   function lost() { document.body.classList.add('stage-flat'); }
   var cast = window.__cast = new BizCast(cv, {
-    cast: 'duo', w: woman(), bg: scene(), tick: listen, lost: lost,
-    layout: function (W, H) { var on = room.classList.contains('active'), n = W < 760; return on ? { bg: [.5, .5], c: [.5, Math.min(H * .97, W * 1.95)], s: null } : { bg: [n ? .3 : .5, .5], c: [n ? .5 : .72, n ? H * .98 : Math.min(H * .92, W * .7)], s: null }; }
+    cast: peer ? 'peer' : 'duo', w: woman(), bg: scene(), tick: listen, lost: lost,
+    layout: function (W, H) { var on = room.classList.contains('active'), n = W < 760; if (on && H < W * (peer ? .62 : .45)) return { bg: [.5, .5], c: [peer ? .5 : .64, H * 1.4, H * .05], s: null }; return on ? { bg: [.5, .5], c: [.5, Math.min(H * .97, W * 1.95)], s: null } : { bg: [n ? .3 : .5, .5], c: [n ? .5 : peer ? .28 : .72, n ? H * .98 : Math.min(H * .92, W * .7)], s: null }; }
   });
   cast.s.show = cast.s.showT = 0; cast.ready.catch(lost);
-  function look() { cast.who(woman()); }
+  cast.playing = true; if (peer) cv.style.transform = 'scaleX(-1)'; // 말하는 입과 표정은 이 화면의 내용이라 컴퓨터의 '움직임 줄이기'와 상관없이 보여 준다
+  function look() { if (!peer) cast.who(woman()); }
   document.querySelectorAll('.avatar-opt').forEach(function (o) { o.tabIndex = 0; o.setAttribute('role', 'button'); o.addEventListener('click', look); o.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.click(); } }); });
   if (place) place.addEventListener('change', function () { cast.bg(scene()); });
-  function move() { var on = room.classList.contains('active'); document.body.classList.toggle('stage-on', on); hero.hidden = on; (on ? disp : hero).prepend(cv); cast.go(); }
+  function move() { var on = room.classList.contains('active'); document.body.classList.toggle('stage-on', on); hero.hidden = on; if (cast.solid) cast.solid(); (on ? disp : hero).prepend(cv); if (cast.go) cast.go(); }
   new MutationObserver(move).observe(room, { attributes: true, attributeFilter: ['class'] }); if (room.classList.contains('active')) move();
 })();

@@ -124,23 +124,16 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <!-- PWA-EN --><link rel="manifest" href="/manifest-en.json"><meta name="theme-color" content="#1FBBB8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WonderfulCrew"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"><style>body.wcembed nav,body.wcembed header,body.wcembed footer{display:none!important}body.wcembed{padding:0!important}</style>
 <script>try{if(new URLSearchParams(location.search).get("embed")==="1"){document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("wcembed");});}}catch(e){}</script>
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=3">
 </head>
 <style>/* 넓은 화면 메뉴 */@media(min-width:901px){nav{justify-content:space-between!important;}.nav-links{display:flex;gap:28px;margin-left:26px;}.nav-links>a,.nav-links>.nav-dropdown{line-height:72px;}.nav-links a{font-size:0.82rem;color:var(--text-mid);letter-spacing:0.04em;}.nav-dropdown{position:relative;}.nav-dropdown>a::after{content:' ▾';font-size:0.7em;}.nav-dropdown-menu{display:none;position:absolute;top:100%;left:-12px;background:#fff;border:1px solid var(--gold-pale);box-shadow:0 8px 24px rgba(0,0,0,0.08);border-radius:16px;z-index:1001;--gold:#0A6E71;--gold-light:#0E8A87}.nav-dropdown-menu a{display:block;padding:0 14px!important;font-size:13px!important;line-height:36px!important;color:#0C2F30;white-space:nowrap;}.nav-dropdown-menu a:hover{background:rgba(31,187,184,0.3);}.nav-cta{padding:10px 24px;border-radius:24px;background:linear-gradient(135deg,#4FD0CD,#1FBBB8);color:#0C2F30;font-size:0.82rem;font-weight:600;}}</style>
-<body>
-<nav>
-  <a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a>
-  <div class="nav-links">
-    <a href="about-en.html">About</a>
-    <a href="curriculum-en.html">Curriculum</a>
-    <a href="jobs-en.html">Airline Jobs</a>
-    <a href="community-en.html">Community</a>
-    <a href="plans-en.html">Plans</a>
-  </div>
-  <div style="display:flex;align-items:center;gap:12px;">
-    <a href="leveltest-en.html" class="nav-cta">Start Practice</a>
-    <a href="debate-practice.html" style="font-size:0.78rem;color:var(--text-mid);">KO</a>
-  </div>
+<body class="stage">
+<nav class="top">
+  <a href="/practice-foreign-en" class="logo"><img src="/images/majutalk-mark.svg" alt="" width="42" height="42">InterviewTalk</a>
+  <a href="#" class="nav-back" onclick="goBack();return false;">← Back</a>
 </nav>
+<nav class="modes" aria-label="Choose a practice"><a href="/smalltalk-en">Small talk</a><a href="/video-practice-en">Video interview</a><a href="/discussion-hub-en" aria-current="page">Discussion</a><a href="/roleplay-practice-en">Role-play</a><a href="/final-en">Final interview</a></nav>
 
 <!-- SETUP -->
 <div class="setup" id="setup">
@@ -177,7 +170,7 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 </div>
 
 <!-- DEBATE -->
-<div class="debate" id="debate">
+<div class="debate interview" id="debate">
   <div class="q-banner">
     <div class="label">DEBATE TOPIC</div>
     <div class="topic" id="t-text"></div>
@@ -628,5 +621,7 @@ function newTopic(){
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=90"></script>
+<script src="/js/biz-cast.js?v=21"></script>
+<script src="/js/stage.js?v=3"></script>
 </body>
 </html>

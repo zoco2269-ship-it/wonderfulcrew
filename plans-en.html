@@ -105,8 +105,8 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 
 <div class="hero">
   <div class="label">Pricing Plans</div>
-  <h1>Choose the Right<br><em>Plan for You</em></h1>
-  <p>After 10 free trials, subscribe monthly or get the Premium Package.</p>
+  <h1>One Simple<br><em>Plan</em></h1>
+  <p>Start with 10 free trials, then practise every stage for one monthly price.</p>
   <div id="trial-status" style="margin-top:20px;"></div>
 </div>
 
@@ -116,7 +116,7 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
   <div class="sec-title">Choose a <em>Plan</em></div>
   <div class="gold-line"></div>
 
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:32px;">
     <div class="card" style="text-align:center;">
       <h3>Free Trial</h3>
       <p style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--gold);margin:12px 0;">Free</p>
@@ -124,17 +124,10 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
       <p style="font-size:0.74rem;color:var(--text-muted);">Provided on signup</p>
     </div>
     <div class="card" style="text-align:center;border:2px solid var(--gold);">
-      <h3>Basic</h3>
-      <p style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--gold);margin:12px 0;">$49<span style="font-size:0.7rem;color:var(--text-muted);">/month</span></p>
-      <p style="font-size:0.82rem;color:var(--text-mid);">500 usage / month</p>
+      <h3>Monthly</h3>
+      <p style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--gold);margin:12px 0;">$29<span style="font-size:0.7rem;color:var(--text-muted);">/month</span></p>
+      <p style="font-size:0.82rem;color:var(--text-mid);">500 practice uses a month</p>
       <div id="paypal-basic"></div>
-    </div>
-    <div class="card" style="text-align:center;border:2px solid var(--gold);position:relative;overflow:hidden;">
-      <div style="position:absolute;top:8px;right:-28px;background:var(--gold);color:#fff;font-size:0.62rem;font-weight:800;padding:4px 32px;transform:rotate(45deg);">Popular</div>
-      <h3>Elite</h3>
-      <p style="font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--gold);margin:12px 0;">$99<span style="font-size:0.7rem;color:var(--text-muted);">/month</span></p>
-      <p style="font-size:0.82rem;color:var(--text-mid);">3,000 usage / month + AI Coach</p>
-      <div id="paypal-elite"></div>
     </div>
   </div>
 
@@ -142,7 +135,6 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
     <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:16px;">FAQ</h3>
     <div style="font-size:0.86rem;color:var(--text-mid);line-height:1.8;">
       <p style="margin-bottom:12px;"><b style="color:var(--navy);">Q. How does the Free Trial work?</b><br>You receive 10 free trials on signup. Each piece of content you open consumes one trial.</p>
-      <p style="margin-bottom:12px;"><b style="color:var(--navy);">Q. What is the difference between monthly and premium?</b><br>Monthly plans give access to all content with different usage limits. Premium offers the highest usage limit plus 1:1 coach feedback, live classes, and all lecture videos.</p>
       <p><b style="color:var(--navy);">Q. What is the refund policy?</b><br>Full refund available within 7 days before starting.</p>
     </div>
   </div>
@@ -157,10 +149,9 @@ footer{padding:50px 5%;background:var(--navy);color:rgba(255,255,255,0.6);text-a
 <script>
 // 무료체험 상태 표시
 renderTrialBadge('trial-status');
-// PayPal 구독 버튼 (베이직/엘리트) — 국제 결제 (월 자동결제)
+// PayPal 구독 버튼 (베이직) — 국제 결제 (월 자동결제)
 if (window.wcRenderSubscription) {
   wcRenderSubscription('paypal-basic', 'basic');
-  wcRenderSubscription('paypal-elite', 'elite');
 }
 </script>
 </body>

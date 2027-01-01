@@ -1,7 +1,7 @@
 // Create a PayPal subscription SERVER-SIDE and return its id for the smart button.
 // (Server-side creation is the reliable path — the smart button then uses the
 //  subscription's own approval link instead of the hermes flow.)
-const { apiBase, getAccessToken, packCustomId } = require('./_paypal.js');
+const { PLANS, apiBase, getAccessToken, packCustomId } = require('./_paypal.js');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -14,8 +14,7 @@ module.exports = async function handler(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 
-  const plan = body.plan === 'elite' ? 'elite' : 'basic';
-  const planId = plan === 'elite' ? process.env.PAYPAL_PLAN_ELITE : process.env.PAYPAL_PLAN_BASIC;
+  const plan = 'basic', planId = PLANS.basic.plan_id; // 월 29달러 하나만 판매
   if (!planId) return res.status(400).json({ error: 'This subscription plan is not set up yet.' });
 
   try {

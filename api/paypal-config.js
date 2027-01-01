@@ -4,9 +4,9 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.status(200).json({
     clientId: process.env.PAYPAL_CLIENT_ID || '',
-    mode: process.env.PAYPAL_MODE === 'live' ? 'live' : 'sandbox',
+    mode: process.env.PAYPAL_MODE === 'sandbox' ? 'sandbox' : 'live',
     currency: 'USD',
-    planBasic: process.env.PAYPAL_PLAN_BASIC || '',
-    planElite: process.env.PAYPAL_PLAN_ELITE || ''
+    planBasic: require('./_paypal.js').PLANS.basic.plan_id,
+    planElite: ''
   });
 };

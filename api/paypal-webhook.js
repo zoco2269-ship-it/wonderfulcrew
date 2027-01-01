@@ -10,7 +10,7 @@ async function verify(req, event) {
   const webhookId = process.env.PAYPAL_WEBHOOK_ID;
   if (!webhookId) {
     // Not configured yet. Only tolerate this in sandbox (dev); never process unverified events in live.
-    if ((process.env.PAYPAL_MODE || 'sandbox') !== 'live') return true;
+    if (process.env.PAYPAL_MODE === 'sandbox') return true;
     return false;
   }
   try {

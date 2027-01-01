@@ -195,12 +195,12 @@ window.addEventListener('popstate',function(){
 <!-- SETUP SCREEN -->
 <div class="setup" id="setup">
   <h1>Roleplay <em>Interview Practice</em></h1>
-  <p>Talk with your interviewer as if you were in a real interview.</p>
+  <p>Talk with a customer as if you were on the job.</p>
 
-  <div style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:10px;letter-spacing:0.06em;">Choose Interviewer</div>
-  <div class="avatar-grid" style="grid-template-columns:1fr 1fr;max-width:300px;margin:0 auto 20px;" id="avatar-grid">
-    <div class="avatar-opt sel" data-avatar="👨🏻" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-man.webp?v=2" alt="Male" style="width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 8px;border:2px solid rgba(31,187,184,0.3);">Male Interviewer</div>
-    <div class="avatar-opt" data-avatar="👩🏻" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-woman.webp?v=2" alt="Female" style="width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 8px;border:2px solid rgba(31,187,184,0.3);">Female Interviewer</div>
+  <div class="setup-label">Choose your customer</div>
+  <div class="avatar-grid" id="avatar-grid">
+    <div class="avatar-opt sel" data-avatar="" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-guest-man.webp?v=2" alt="">Male customer</div>
+    <div class="avatar-opt" data-avatar="" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-guest-woman.webp?v=2" alt="">Female customer</div>
   </div>
 
   <div class="setup-grid" style="grid-template-columns:1fr 1fr;max-width:440px;margin:0 auto 24px;">
@@ -247,7 +247,7 @@ window.addEventListener('popstate',function(){
     }catch(e){}
   })();
   </script>
-  <button class="btn-start" onclick="startInterview()">Start Interview</button>
+  <button class="btn-start" onclick="startInterview()">Start role-play</button>
 </div>
 
 <!-- INTERVIEW SCREEN -->
@@ -258,7 +258,7 @@ window.addEventListener('popstate',function(){
 
   <div class="video-area">
     <!-- 면접관 아바타 -->
-    <div class="card-frame" id="interviewer-card">
+    <div class="card-frame" id="interviewer-card" data-cast="guest">
       <div class="avatar-display">
         <img id="avatar-img" src="" alt="Interviewer" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:none;">
         <div class="avatar-face" id="avatar-face-fallback">
@@ -266,7 +266,7 @@ window.addEventListener('popstate',function(){
         </div>
       </div>
       <div class="card-label">
-        <div class="name" id="interviewer-name">Interviewer</div>
+        <div class="name" id="interviewer-name">Customer</div>
         <div class="role">WonderfulCrew AI</div>
       </div>
     </div>
@@ -574,7 +574,7 @@ function startInterview(){
     }
     var _iCard=document.getElementById('interviewer-card');
     if(_iCard) _iCard.classList.remove('speaking');
-    var _iName=document.getElementById('interviewer-name'); if(_iName) _iName.textContent='Interviewer';
+    var _iName=document.getElementById('interviewer-name'); if(_iName) _iName.textContent='Customer';
     var _iRole=_iCard&&_iCard.querySelector('.role'); if(_iRole) _iRole.textContent='WonderfulCrew AI';
     var _aEmoji=document.getElementById('avatar-emoji'); if(_aEmoji && chosenAvatar) _aEmoji.textContent=chosenAvatar;
   }catch(e){}
@@ -1501,7 +1501,7 @@ function r(){return Math.floor(Math.random()*36)+50;}
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=90"></script>
-<script src="/js/biz-cast.js?v=23"></script>
-<script src="/js/stage.js?v=5"></script>
+<script src="/js/biz-cast.js?v=24"></script>
+<script src="/js/stage.js?v=6"></script>
 </body>
 </html>

@@ -118,13 +118,17 @@ footer .reg{font-size:0.72rem;color:#0C2F30;margin-top:8px;display:block;}
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=7">
+<style>body.stage .interview{max-width:none!important;width:100%}body.stage .interview .video-area{width:100%;max-width:760px;margin:0 auto 12px}body.stage .interview .card-frame{height:min(46vh,420px)!important;min-height:210px}body.stage .setup .lead{font-size:1rem}</style>
 </head>
-<body>
+<body class="stage">
 
-<nav>
-  <a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a>
-  <a href="practice-domestic-en.html" class="nav-back">&larr; Back</a>
+<nav class="top">
+  <a href="/practice-foreign-en" class="logo"><img src="/images/icon-192.png" alt="" width="42" height="42" style="border-radius:11px">WonderfulCrew</a>
+  <a href="/practice-domestic-en" class="nav-back">← Back</a>
 </nav>
+<nav class="modes" aria-label="Choose a practice"><a href="/interview-practice-domestic-en?type=interview">Interview</a><a href="/video-practice-domestic-en">Video interview</a><a href="/discussion-practice-domestic-en">Discussion</a><a href="/roleplay-practice-domestic-en">Role-play</a><a href="/interview-practice-domestic-en?type=english">English interview</a><a href="/interview-practice-domestic-en?type=executive">Executive interview</a><a href="/audio-interview-domestic-en" aria-current="page">Audio interview</a></nav>
 
 <!-- SETUP SCREEN -->
 <div class="setup" id="setup">
@@ -134,8 +138,8 @@ footer .reg{font-size:0.72rem;color:#0C2F30;margin-top:8px;display:block;}
 
   <div class="setup-block-label">Choose your Interviewer</div>
   <div class="avatar-grid" id="avatar-grid">
-    <div class="avatar-opt sel" data-avatar="male" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="images/man-interviewer.png" alt="Male Interviewer">Male Interviewer</div>
-    <div class="avatar-opt" data-avatar="female" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="images/woman-interviewer.png" alt="Female Interviewer">Female Interviewer</div>
+    <div class="avatar-opt sel" data-avatar="male" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-man.webp?v=2" alt="">Male Interviewer</div>
+    <div class="avatar-opt" data-avatar="female" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-woman.webp?v=2" alt="">Female Interviewer</div>
   </div>
 
   <div class="setup-block-label">Interview Language</div>
@@ -154,11 +158,7 @@ footer .reg{font-size:0.72rem;color:#0C2F30;margin-top:8px;display:block;}
 <div class="interview" id="interview">
   <div class="q-progress" id="q-progress">Question 1 / 8</div>
 
-  <div class="interviewer-card" id="interviewer-card">
-    <img id="interviewer-img" src="images/man-interviewer.png" alt="Interviewer">
-    <div class="interviewer-name" id="interviewer-name">Interviewer</div>
-    <div class="interviewer-role">Korean Air Panel &middot; WonderfulCrew AI</div>
-  </div>
+  <div class="video-area" style="grid-template-columns:1fr"><div class="card-frame" id="interviewer-card"><div class="avatar-display"></div><div class="card-label"><div class="name" id="interviewer-name">Interviewer</div></div></div></div>
 
   <div class="q-text" id="q-text">Preparing the first question...</div>
   <div class="q-status" id="q-status"><span class="dot"></span> The interviewer is speaking...</div>
@@ -299,9 +299,6 @@ function startInterview(){
   document.getElementById('setup').style.display = 'none';
   document.getElementById('interview').classList.add('active');
 
-  // Set interviewer image
-  var img = document.getElementById('interviewer-img');
-  img.src = chosenImg;
 
   showQuestion();
 }
@@ -604,5 +601,7 @@ window.addEventListener('pagehide', _stopAll);
 document.addEventListener('visibilitychange', function(){ if(document.hidden) _stopAll(); });
 </script>
 
+<script src="/js/biz-cast.js?v=24"></script>
+<script src="/js/stage.js?v=6"></script>
 </body>
 </html>

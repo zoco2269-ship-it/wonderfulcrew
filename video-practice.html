@@ -132,6 +132,7 @@ footer{padding:50px 5%;background:#0B7A78;color:rgba(255,255,255,.92);text-align
   </div>
 </nav>
 <nav class="modes" aria-label="연습 고르기"><a href="/smalltalk">스몰톡</a><a href="/video-practice" aria-current="page">비디오면접</a><a href="/discussion-hub">디스커션</a><a href="/roleplay-practice">롤플레이</a><a href="/final">파이널면접</a></nav>
+<script>if(new URLSearchParams(location.search).get('mode')==='domestic')document.querySelector('.modes').innerHTML="<a href=\"/interview-practice?type=interview\">일반 면접</a><a href=\"/video-practice?mode=domestic&amp;lang=ko\" aria-current=\"page\">비디오면접</a><a href=\"/discussion-practice-ko\">디스커션</a><a href=\"/roleplay-practice-ko\">롤플레이</a><a href=\"/interview-practice?type=english\">영어 면접</a><a href=\"/interview-practice?type=executive\">임원면접</a>";</script>
 
 <div class="hero" data-cast="one" data-bg="bg-openday"><div class="hero-card">
   <div class="label">Video Interview</div>
@@ -722,7 +723,7 @@ window.addEventListener('beforeunload',function(){
 </script>
 <script src="js/live-face-coach.js?v=90"></script>
 <script src="/js/cam-beauty.js?v=90"></script>
-<script src="/js/biz-cast.js?v=23"></script>
-<script src="/js/stage.js?v=5"></script>
+<script src="/js/biz-cast.js?v=24"></script>
+<script src="/js/stage.js?v=6"></script>
 </body>
 </html>

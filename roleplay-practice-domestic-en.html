@@ -147,13 +147,16 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <style>.card-label,.panel-label{--gold:#FFE3A0;--gold-light:#FFE9B5}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/css/stage.css?v=7">
 </head>
-<body>
+<body class="stage">
 
-<nav>
-  <a href="practice-foreign-en.html" class="nav-logo">Wonderful<span>Crew</span></a>
+<nav class="top">
+  <a href="/practice-foreign-en" class="logo"><img src="/images/icon-192.png" alt="" width="42" height="42" style="border-radius:11px">WonderfulCrew</a>
   <a href="#" class="nav-back" onclick="goBack();return false;">← Back</a>
 </nav>
+<nav class="modes" aria-label="Choose a practice"><a href="/interview-practice-domestic-en?type=interview">Interview</a><a href="/video-practice-domestic-en">Video interview</a><a href="/discussion-practice-domestic-en">Discussion</a><a href="/roleplay-practice-domestic-en" aria-current="page">Role-play</a><a href="/interview-practice-domestic-en?type=english">English interview</a><a href="/interview-practice-domestic-en?type=executive">Executive interview</a><a href="/audio-interview-domestic-en">Audio interview</a></nav>
 <script>
 function goBack(){
   var interview=document.getElementById('interview');
@@ -182,14 +185,15 @@ window.addEventListener('popstate',function(){
 <!-- SETUP SCREEN -->
 <div class="setup" id="setup">
   <h1>Korean Roleplay <em>Interview Practice</em></h1>
-  <p id="rp-desc">Talk with your interviewer as if you were in a real interview.</p>
+  <p id="rp-desc">Talk with a customer as if you were on a real flight.</p>
   <script>if(new URLSearchParams(location.search).get('mode')==='hotel'){document.getElementById('rp-desc').innerHTML='Hotel service scenarios — Talk with your interviewer as if you were in a real interview.';}</script>
 
-  <div class="avatar-grid" style="grid-template-columns:1fr 1fr;max-width:300px;margin:0 auto 20px;" id="avatar-grid">
-    <div class="avatar-opt sel" data-avatar="👨🏻" data-img="images/ko-man-interviewer.png" onclick="selAvatar(this)"><img class="thumb" src="images/ko-man-interviewer.png" alt="Male Interviewer" onerror="this.outerHTML='<span class=\'emoji\'>👨🏻</span>'">Male Interviewer</div>
-    <div class="avatar-opt" data-avatar="👩🏻" data-img="images/ko-woman-interviewer.png" onclick="selAvatar(this)"><img class="thumb" src="images/ko-woman-interviewer.png" alt="Female Interviewer" onerror="this.outerHTML='<span class=\'emoji\'>👩🏻</span>'">Female Interviewer</div>
+  <div class="setup-label">Choose your customer</div>
+  <div class="avatar-grid" id="avatar-grid">
+    <div class="avatar-opt sel" data-avatar="" data-img="images/man-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-guest-man.webp?v=2" alt="">Male customer</div>
+    <div class="avatar-opt" data-avatar="" data-img="images/woman-interviewer.png" onclick="selAvatar(this)"><img src="/images/biz3d/pick-guest-woman.webp?v=2" alt="">Female customer</div>
   </div>
-  <button class="btn-start" onclick="startInterview()">Start Interview</button>
+  <button class="btn-start" onclick="startInterview()">Start role-play</button>
 </div>
 
 <!-- INTERVIEW SCREEN -->
@@ -200,7 +204,7 @@ window.addEventListener('popstate',function(){
   </div>
 
   <div class="video-area">
-    <div class="card-frame" id="interviewer-card">
+    <div class="card-frame" id="interviewer-card" data-cast="guest">
       <div class="avatar-display">
         <img id="avatar-img" src="" alt="Interviewer" style="width:100%;height:100%;object-fit:cover;display:none;">
         <div class="avatar-face" id="avatar-face-fallback">
@@ -209,7 +213,7 @@ window.addEventListener('popstate',function(){
         </div>
       </div>
       <div class="card-label">
-        <div class="name" id="interviewer-name">Interviewer</div>
+        <div class="name" id="interviewer-name">Customer</div>
         <div class="role">WonderfulCrew AI</div>
       </div>
     </div>
@@ -407,7 +411,7 @@ var MODELS={
 };
 
 var chosenAvatar='👨🏻';
-var chosenImg='images/ko-man-interviewer.png';
+var chosenImg='images/man-interviewer.png';
 var questions=[];
 var qIdx=0;
 var stream=null;
@@ -891,5 +895,7 @@ function nextQuestion(){
   </details>
 </section>
 <script src="/js/cam-beauty.js?v=90"></script>
+<script src="/js/biz-cast.js?v=24"></script>
+<script src="/js/stage.js?v=6"></script>
 </body>
 </html>

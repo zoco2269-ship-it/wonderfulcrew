@@ -123,7 +123,8 @@
     }
     c.parts.push(out); c.sec += dur;
     c.quiet = voiced ? 0 : c.quiet + dur;
-    if(c.quiet >= SILENCE_CUT_SEC || c.sec >= MAX_SEG_SEC) this.commit();
+    // 비용: 이미 2.5초 넘게 말했으면 짧게 숨 쉬는 곳에서도 확정해, 같은 소리를 여러 번 보내지 않게 함
+    if(c.quiet >= (c.sec > 2.5 ? 0.3 : SILENCE_CUT_SEC) || c.sec >= MAX_SEG_SEC) this.commit();
   };
   // 소리 받기가 늦게 시작됐으면 그 전까지의 말은 녹음본(MediaRecorder)으로 전사해 맨 앞에 채움
   LiveSTT.prototype.fillHead = function(){
@@ -138,12 +139,16 @@
   LiveSTT.prototype.commit = function(){
     var c = this.cur; if(!c) return;
     this.cur = null;
-    c.done = this.send(c, true);
+    // 비용: 마지막으로 보낸 뒤 새로 한 말이 없으면 다시 보내지 않고 그 결과를 씀 (실패·빈 결과면 다시 보냄)
+    var self = this;
+    if(c.last && c.sentSec >= c.sec - c.quiet + 0.1) c.done = c.last.then(function(){ return c.text ? null : self.send(c, true); });
+    else c.done = this.send(c, true);
   };
   LiveSTT.prototype.tick = function(){
     var c = this.cur;
-    if(!c || c.inflight >= 2 || c.sec < 0.7 || c.sec - c.sentSec < 0.4 || Date.now() - c.sentAt < LIVE_INTERVAL_MS) return;
-    this.send(c, false);
+    if(!c || c.inflight >= 2 || c.sec < 0.7 || c.sec - c.sentSec < 0.4 || Date.now() - c.sentAt < LIVE_INTERVAL_MS + c.sec * 150) return;
+    if(c.quiet > 0.1 && c.quiet < 0.3) return; // 곧 확정될 구간은 기다렸다 한 번만 보냄
+    c.last = this.send(c, false);
   };
   LiveSTT.prototype.send = async function(c, isLast){
     var seq = ++c.seq, body = JSON.stringify({ audio: pcmBase64(c.parts), lang: this.lang, encoding: 'LINEAR16', sampleRate: RATE });

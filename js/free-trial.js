@@ -300,7 +300,6 @@ function renderTrialBadge(containerId) {
   //   elite = basic + AI 코치, premium = elite + 1:1 코치 + 강의 + 라이브북킹
   var PLAN_REQUIREMENTS = {
     'ai-coach': 'elite',
-    'ai-coach-en': 'elite',
     'coach-feedback': 'premium',
     'coach-feedback-en': 'premium',
     'lecture': 'premium',

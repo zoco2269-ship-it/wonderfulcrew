@@ -26,9 +26,9 @@
 
   // ── v4 실시간 구간 전사 ─────────────────────────────
   var RATE = 16000;
-  var LIVE_INTERVAL_MS = 800;   // 말하는 중 전송 간격
+  var LIVE_INTERVAL_MS = 1100;   // 말하는 중 전송 간격
   var SILENCE_CUT_SEC = 0.6;    // 이만큼 쉬면 구간 확정
-  var MAX_SEG_SEC = 10;         // 쉬지 않고 말해도 이 길이에서 확정
+  var MAX_SEG_SEC = 7;         // 쉬지 않고 말해도 이 길이에서 확정
   var PRE_ROLL_SEC = 0.4;       // 말 시작 직전 여유 (첫 음절 보존)
   var WORKLET = "class P extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;}" +
     "process(i){var c=i[0]&&i[0][0];if(c){for(var k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===2048){this.port.postMessage(this.b.slice(0));this.n=0;}}}return true;}}" +

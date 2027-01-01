@@ -18,6 +18,16 @@ function _ttsCacheSet(key, value) {
   _ttsCache.set(key, value);
 }
 
+// 한 번 만든 음성은 30일 동안 다시 쓴다 (같은 질문을 여러 사람이 들어도 비용은 한 번)
+async function edge(key, value) {
+  try {
+    if (typeof caches === 'undefined' || !caches.default) return null;
+    const id = require('crypto').createHash('sha256').update(key).digest('hex'), url = 'https://www.wonderfulcrew.com/_voice/' + id;
+    if (value) { await caches.default.put(url, new Response(value, { headers: { 'Cache-Control': 'public, max-age=2592000' } })); return null; }
+    const hit = await caches.default.match(url); return hit ? await hit.text() : null;
+  } catch (e) { return null; }
+}
+
 // 말투 지시는 서버에만 둔다 (mood 이름만 받는다)
 const MOOD = { interviewer: 'A real hiring manager in her late twenties chatting face to face with a candidate. Warm, bright, youthful, smiling voice. Natural conversational rhythm: pitch and pace keep changing, the key word is lightly stressed, questions lift at the end. Never flat, never like reading or an announcement.', natural: 'A real person talking face to face, with the feeling the words themselves carry. Youthful, clear voice, natural conversational rhythm with changing pitch and pace. Never flat, never like reading or an announcement.' };
 const ACCENT = { 'ko-KR': ' Natural Seoul Korean.', 'en-GB': ' Natural modern British accent.', 'en-US': ' Natural American accent.' };
@@ -88,12 +98,14 @@ module.exports = async function(req, res) {
 
   const cached = _ttsCacheGet(cacheKey);
   if (cached) return res.json({ audioContent: cached });
+  const kept = await edge(cacheKey);
+  if (kept) { _ttsCacheSet(cacheKey, kept); res.setHeader('x-voice', 'kept'); return res.json({ audioContent: kept, human: warm ? 1 : undefined }); }
 
   // 사람처럼 말하는 목소리를 먼저 시도하고, 늦거나 안 되면 아래 기본 음성으로 이어 간다
   if (warm) {
     const wav = await humanVoice(trimmedText, style, selectedLang, warm);
     if (wav && wav.why) { res.setHeader('x-voice', wav.why.replace(/[^ -~]/g, '')); if (!wav.wav) console.warn('[tts] human', wav.why); }
-    if (wav && wav.wav) { _ttsCacheSet(cacheKey, wav.wav); return res.json({ audioContent: wav.wav, human: 1 }); }
+    if (wav && wav.wav) { _ttsCacheSet(cacheKey, wav.wav); await edge(cacheKey, wav.wav); return res.json({ audioContent: wav.wav, human: 1 }); }
   }
 
   try {
@@ -124,7 +136,7 @@ module.exports = async function(req, res) {
     }
 
     const data = await response.json();
-    if (data.audioContent) _ttsCacheSet(cacheKey, data.audioContent);
+    if (data.audioContent && !warm) { _ttsCacheSet(cacheKey, data.audioContent); await edge(cacheKey, data.audioContent); }
     res.json({ audioContent: data.audioContent });
   } catch(e) {
     res.status(500).json({ error: e.message });

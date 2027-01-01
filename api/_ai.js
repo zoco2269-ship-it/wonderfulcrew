@@ -14,6 +14,7 @@
 //     → 시스템 프롬프트가 클라이언트로 절대 노출되지 않음.
 
 const { resolvePrompt } = require('./_prompts');
+const CHEAP = 'claude-haiku-5-5';
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -37,6 +38,16 @@ module.exports = async function handler(req, res) {
       delete body.prompt_key;
       delete body.vars;
     }
+
+    // 비용: 모든 글은 가장 저렴한 모델로 쓴다 (같은 대화로 비교해 피드백 질이 같음을 확인, 비용은 약 1/6).
+    // 새 모델은 조금 더 길게 쓰므로 말이 잘리지 않게 길이를 넉넉히 준다. 도구를 쓰는 호출은 그대로 둔다
+    if (!body.tools && body.model !== CHEAP) {
+      body.model = CHEAP;
+      body.max_tokens = Math.round((body.max_tokens || 600) * 1.8);
+      delete body.temperature; delete body.top_p; delete body.top_k;
+    }
+    if (body.model === CHEAP && !body.thinking) body.thinking = { type: 'disabled' };
+    body.max_tokens = Math.min(body.max_tokens || 600, 2700);
 
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',

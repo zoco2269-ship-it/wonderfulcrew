@@ -64,12 +64,10 @@ module.exports = async function handler(req, res) {
     const token = await getAccessToken();
     const productId = await createProduct(token);
     const planBasic = await createPlan(token, productId, 'basic');
-    const planElite = await createPlan(token, productId, 'elite');
     res.status(200).json({
       ok: true,
       productId,
       PAYPAL_PLAN_BASIC: planBasic,
-      PAYPAL_PLAN_ELITE: planElite,
       next: 'Copy PAYPAL_PLAN_BASIC and PAYPAL_PLAN_ELITE into your Vercel env vars, then redeploy.'
     });
   } catch (e) {

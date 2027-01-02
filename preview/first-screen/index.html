@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><link rel=icon href=/favicon.ico><title>WonderfulCrew</title>
+<style>*{box-sizing:border-box;margin:0}html{scrollbar-width:none}body{font-family:Georgia,serif;color:#0C2F30;background:#2E8EE2}nav{position:fixed;z-index:9;top:0;left:0;right:0;height:56px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-weight:700;font-size:21px}nav b{color:#0A6E71}
+.btn{font:700 17px Arial;background:#1FBBB8;color:#0C2F30;padding:13px 26px;border-radius:99px;display:inline-block;text-decoration:none;white-space:nowrap}nav .btn{padding:9px 18px;font-size:16px}
+#trip{height:720vh}#st{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;cursor:pointer}canvas{position:absolute;inset:0;width:100%;height:100%}
+.t{position:absolute;left:0;right:0;text-align:center;padding:0 20px;opacity:0;pointer-events:none;color:#fff;text-shadow:0 2px 18px #0C2F3099}.t h1,.t h2{font-size:clamp(30px,4.6vw,60px);line-height:1.12}.t p{font:600 clamp(17px,1.7vw,22px)/1.4 Arial;margin:8px 0 14px}.t.on{pointer-events:auto}.t .btn{text-shadow:none}
+#t0{top:74px}#t1,#t2{top:84px}#t3{top:70px}
+#card{position:absolute;border:6px solid #fff;border-radius:20px;box-shadow:0 24px 60px #0C2F3066;background:#fff;left:0;top:0;width:640px;transform-origin:0 0;will-change:transform}#card img{display:block;width:100%;border-radius:14px}
+.crew{position:absolute;left:0;top:0;height:100vh;transform-origin:50% 20%;opacity:0;will-change:transform;filter:drop-shadow(0 12px 24px #0C2F3055)}
+#sky{position:absolute;inset:0;background:linear-gradient(#2E8EE2e6 20%,#2E8EE200 56%)}@media(max-width:700px){#sky{display:none}}#hint{position:absolute;bottom:14px;left:24px;font:700 16px Arial;color:#0C2F30;background:#ffffffe6;padding:9px 16px;border-radius:99px}
+@media(max-width:700px){nav{padding:0 14px}.t p{margin:8px 0 12px}#hint{display:none}}</style>
+<nav><span>Wonderful<b>Crew</b></span><a class=btn href="#">Sign In</a></nav>
+<div id=trip><div id=st><canvas id=c></canvas>
+<div id=sky></div><img class=crew id=w1 src=/preview/first-screen/blog-photo-crew.webp>
+<div id=card><img src=/preview/first-screen/scr.jpg></div>
+<div class=t id=t0><h1>Cabin Crew Interview Practice</h1><p>Speak with an AI interviewer. Get feedback on every answer.</p><a class=btn href="#">Start Free</a></div>
+<div class=t id=t1><h2>Step on board</h2></div>
+<div class=t id=t2><h2>This could be your workplace</h2></div>
+<div class=t id=t3><h2>Now practice for it</h2><p>Answer out loud. Your interviewer replies.</p><a class=btn href="#">Start Free</a></div>
+<span id=hint>Scroll to step inside ↓</span></div></div>
+<script>
+const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl',{alpha:false,preserveDrawingBuffer:true});
+const VS='attribute vec2 a;varying vec2 q;void main(){q=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}';
+// box=1: 사진 한 장을 방(바닥·천장·양옆·뒷벽)으로 펼쳐 그 안을 걸어간다 / box=0: 평면 사진 + 깊이만큼 어긋나기
+const FS=`precision highp float;varying vec2 q;uniform sampler2D T;uniform vec2 R,F,A,M;uniform vec4 K;uniform vec2 V;uniform float H,O,box,Z;
+void main(){vec2 p=(q-A)*R/vec2(H*1.77778,H)+F,u;
+if(box>.5){vec2 d=(p-V)*vec2(1.77778,1.);vec2 lo=(K.xy-V)*vec2(1.77778,1.),hi=(K.zw-V)*vec2(1.77778,1.);vec3 c=vec3(M*.35*(hi-lo),Z);
+float tx=((d.x>0.?hi.x:lo.x)-c.x)/(abs(d.x)<1e-5?1e-5:d.x),ty=((d.y>0.?hi.y:lo.y)-c.y)/(abs(d.y)<1e-5?1e-5:d.y),t=min(min(tx,ty),1.-Z);vec3 h=c+vec3(d,1.)*t;u=V+h.xy/max(h.z,1e-3)/vec2(1.77778,1.);}
+else{float z=smoothstep(.22,1.,p.y);u=p-M*(.006+.05*z);}
+gl_FragColor=vec4(texture2D(T,clamp(u,.002,.998)).rgb*1.,O);}`;
+const pr=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+const U=n=>gl.getUniformLocation(pr,n),u={};for(const n of['R','F','A','M','K','V','H','O','box','Z'])u[n]=U(n);
+const tex=['apron.webp','door.webp','cabin.webp','bg-openday.webp'].map(s=>{const t=gl.createTexture(),i=new Image;i.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);t.ok=1};i.src="/preview/first-screen/"+s;return t});
+const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+let mx=0,my=0,X=0,Y=0,P=0;const setM=(x,y)=>{mx=x/innerWidth*2-1;my=y/innerHeight*2-1};
+addEventListener('pointermove',e=>setM(e.clientX,e.clientY));addEventListener('touchmove',e=>setM(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+function draw(i,o,fx,fy,ax,ay,H,box,Z,K,V){if(o<=0||!tex[i].ok)return;gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.uniform2f(u.R,innerWidth,innerHeight);gl.uniform2f(u.F,fx,fy);gl.uniform2f(u.A,ax,ay);gl.uniform2f(u.M,X,Y);gl.uniform4f(u.K,...(K||[0,0,1,1]));gl.uniform2f(u.V,...(V||[.5,.5]));gl.uniform1f(u.H,H);gl.uniform1f(u.O,o);gl.uniform1f(u.box,box);gl.uniform1f(u.Z,Z);gl.drawArrays(gl.TRIANGLES,0,3)}
+const txt=(id,o)=>{const e=$(id);e.style.opacity=o;e.classList.toggle('on',o>.5)};
+function frame(now){const w=innerWidth,h=innerHeight,ph=w<700,dp=Math.min(devicePixelRatio||1,1.5);if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);gl.viewport(0,0,cv.width,cv.height)}
+const go=window.__p!=null?window.__p:scrollY/($('trip').offsetHeight-h);P+=(go-P)*(window.__p!=null?1:.12);
+const idle=now/1000;X+=((mx||Math.sin(idle*.5)*.5)-X)*.06;Y+=((my||Math.cos(idle*.4)*.3)-Y)*.06;
+const cov=Math.max(h,w/1.77778),c=cov*1.08,p=P;
+{const t=sm(0,.2,p),H0=ph?h*.5:c;draw(0,1-sm(.185,.215,p),mix(ph?.43:.5,.379,t),mix(.5,.47,t),.5,mix(ph?.52:w>h*1.5?.74:.66,.5,t),mix(H0,cov*4.2,t*t),0,0)}
+{const t=sm(.17,.42,p);draw(1,sm(.18,.212,p),.5,mix(.5,.37,t),.5,.5,mix(c,cov*4.4,t*t),0,0)}
+{const z=mix(0,.72,sm(.38,.72,p));draw(2,sm(.385,.415,p),.5,mix(.5,.43,z/.72),.5,.5,c*mix(1,ph?1.75:2.3,z/.72),0,0)}
+{const z=mix(0,.3,sm(.68,1,p));draw(3,sm(.69,.725,p),.5,.5,.5,.5,c,1,z,[.18,.04,.82,.54],[.5,.36])}
+// 승무원: 통로 끝에서 다가온다
+{const t=sm(.47,.69,p),s=mix(.84,ph?.92:1.08,t),o=p>.46&&p<.72?1:0,e=$('w1');e.style.opacity=o;const hh=h*s,cx=w*(ph?.56:.74)+(w*.5+h*.3)*(1-sm(.46,.56,p)+sm(.655,.715,p))-X*18*s;e.style.transform=`translate(${cx-h*.5}px,${h*mix(.24,.2,t)}px) scale(${s})`;e.style.transformOrigin='50% 0'}
+// 연습 화면: 처음에 아래, 내려가면 비켰다가 마지막에 크게
+{const e=$('card'),W=640,Hc=W*364/720+6,w0=ph?w*.92:Math.min(w*.4,560),x0=ph?w*.04:w-w0-28,y0=ph?h-w0*.52-14:h-w0*.52-22,w1=ph?w*.94:Math.min(w*.62,(h-250)*1.95),x1=(w-w1)/2,y1=ph?h*.4:h-w1*.52-18,a=sm(.03,.12,p),b=sm(.78,.9,p);
+let x,y,s;if(p<.5){x=x0;y=mix(y0,h+40,a);s=w0/W}else{x=x1;y=mix(h+60,y1,b);s=w1/W}e.style.transform=`perspective(1200px) translate(${x-X*10}px,${y-Y*6}px) scale(${s}) rotateY(${X*3}deg) rotateX(${-Y*2}deg)`}
+$('sky').style.opacity=1-sm(.02,.08,p);txt('t0',1-sm(.03,.09,p));txt('t1',sm(.2,.25,p)*(1-sm(.33,.38,p)));txt('t2',sm(.43,.48,p)*(1-sm(.62,.67,p)));txt('t3',sm(.8,.88,p));$('hint').style.opacity=1-sm(0,.03,p);
+requestAnimationFrame(frame)}requestAnimationFrame(frame);
+// 비행기를 누르면 저절로 안으로 들어간다
+let run=0;$('st').addEventListener('click',e=>{if(e.target.closest('a')||run||scrollY>innerHeight*.5)return;run=1;const s=performance.now(),T=document.documentElement.scrollHeight-innerHeight,z=scrollY;(function f(n){if(!run)return;const k=Math.min(1,(n-s)/11000);scrollTo(0,z+(T-z)*k);k<1?requestAnimationFrame(f):run=0})(s)});
+for(const k of['wheel','touchstart'])addEventListener(k,()=>{run=0},{passive:true});
+</script>

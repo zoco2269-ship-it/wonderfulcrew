@@ -51,7 +51,7 @@ async function humanVoice(text, name, lang, mood) {
   const t0 = Date.now(); let first = 0;
   try {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(5000),
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(7000),
       body: JSON.stringify({ model: VOICE_MODEL[mood], stream: true, input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: MOOD[mood] + ACCENT[lang] }] }] }], response_format: { type: 'audio' }, generation_config: { speech_config: [{ voice: name }] } })
     });
     if (!r.ok) return { why: r.status + ' ' + (await r.text()).slice(0, 300) };

@@ -10,7 +10,6 @@
   function pose(p) { cast.c.set(p); if (!cast.playing && cast.draw) cast.draw(); }
   function unlock() { VoicePlay.unlock(); }
   window.gcStop = function () { seq++; think(false); VoicePlay.stop(); cast.c.level = null; cast.c.say(0); pose(0); };
-  // 목소리는 안내 녹음과 같은 사람(Sulafat 기본 목소리) 하나만 쓴다. 가장 빨리 나오고, 하루 한도 때문에 중간에 바뀌지도 않는다
   var musing = 0;
   // 대답을 준비하는 동안 굳어 있지 않고, 들은 말에 고개를 끄덕인다
   function think(on) { clearInterval(musing); musing = 0; if (!on) return; var nod = function () { var c = cast.c; c.beat = 1.2; c.nt = 5 + Math.random() * 3; c.br = .6; }; nod(); musing = setInterval(nod, 1300); }
@@ -22,7 +21,7 @@
     try {
       var saved = window._gcSaved ? await window._gcSaved(text, lang || 'en-GB', 'female') : ''; if (id !== seq) return;
       var d = { audioContent: saved };
-      if (!saved) { var r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, lang: lang || 'en-GB', gender: 'female', style: 'Sulafat' }), signal: AbortSignal.timeout(11000) });
+      if (!saved) { var r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, lang: lang || 'en-GB', gender: 'female', style: 'Sulafat', mood: 'interviewer' }), signal: AbortSignal.timeout(11000) });
       d = await r.json(); if (id !== seq) return; }
       if (!d.audioContent) throw Error('tts');
       await VoicePlay.play(d.audioContent, function (lv) { if (id !== seq) return; show(); cast.c.level = function () { var s = lv(); return s < .02 ? 0 : Math.min(1, s * 5.5); }; pose(1); });
@@ -46,7 +45,7 @@
     if (Date.now() - since > (phone ? 2000 : 1500)) window.stopAnswer();
   }, 250);
 // 시작 전 안내: 한 번 녹음해 둔 음성을 그대로 쓴다. 저절로 나오는 것은 처음 한 번뿐이고, 시작을 누르면 바로 멈춘다
-  var INTRO = '/audio/say/cv-drop-intro-b.mp3', KEY = 'wc_intro_smalltalk', wait = null;
+  var INTRO = '/audio/say/cv-drop-intro.mp3', KEY = 'wc_intro_smalltalk', wait = null;
   VoicePlay.load(INTRO).catch(function () { });
   function intro(auto) {
     window.gcStop(); var id = seq;

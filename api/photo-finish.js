@@ -4,51 +4,6 @@
 const MODELS = ['gemini-3.1-flash-lite-image', 'gemini-3.1-flash-image'];
 
 // 지시어는 짧고 분명하게: 머리 → 옷 → 표정 → 배경 순서, 마지막에 점검표
-// 첫 화면 배경 시안 (정해 둔 장면만)
-const SCENES = [
- [
-  "A breathtaking modern airport on the edge of a calm turquoise sea, seen from a low aerial angle: a long sculptural white terminal with one sweeping curved roof, and a clean pale runway running beside clear shallow water. Horizon in the middle of the picture, soft morning light. Real photograph in the style of a luxury travel magazine cover and high-end architecture photography, medium format camera, razor sharp, refined restrained color, lots of calm empty space. The upper half is open clear sky-blue sky. No people, no wood, no text, no letters, no logos, no flowers, no airplane in the sky, not a 3D render, not a generic stock photo.",
-  "16:9"
- ],
- [
-  "A sculptural white airport terminal with sweeping fluid curves and tall glass, its full reflection perfectly mirrored in a still shallow reflecting pool that fills the lower third of the picture. Seen straight from the front in the distance, symmetrical, serene, soft warm light inside the glass, clear blue sky. Real photograph in the style of a luxury travel magazine cover and high-end architecture photography, medium format camera, razor sharp, refined restrained color, lots of calm empty space. The upper half is open clear sky-blue sky. No people, no wood, no text, no letters, no logos, no flowers, no airplane in the sky, not a 3D render, not a generic stock photo.",
-  "16:9"
- ],
- [
-  "View from a private first class airport lounge terrace: pale travertine stone floor, two slender white columns at the far left and far right edges framing the view, a low glass balustrade, and beyond it far away a clean airport runway, a low elegant white terminal and a line of blue sea. Bright gentle sunlight and long soft shadows. Real photograph in the style of a luxury travel magazine cover and high-end architecture photography, medium format camera, razor sharp, refined restrained color, lots of calm empty space. The upper half is open clear sky-blue sky. No people, no wood, no text, no letters, no logos, no flowers, no airplane in the sky, not a 3D render, not a generic stock photo.",
-  "16:9"
- ],
- [
-  "Webcam-style portrait photograph of one confident European woman in her twenties in an online job interview: light brown hair in a neat low bun, natural fresh makeup, warm friendly eyes, facing the camera straight on, head upright and centered, chest up, gentle closed-mouth smile with lips together and no teeth visible. She wears an elegant ivory blazer over a white shirt, no scarf, no ribbon. Plain very light warm grey wall, soft daylight. Real photograph, natural skin texture, razor sharp.",
-  "5:4"
- ],
- [
-  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is speaking, in the middle of saying 'ah': mouth naturally open, a little of the upper teeth visible.",
-  "5:4"
- ],
- [
-  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is speaking, in the middle of a word: lips slightly parted with a small gap between them.",
-  "5:4"
- ]
-];
-async function scene(n, ref, key) {
-  const parts = [{ text: SCENES[n][0] }]; if (ref) parts.push({ inline_data: { mime_type: 'image/jpeg', data: ref } });
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODELS[0] + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: SCENES[n][1] } } }) });
-  const d = await r.json(); for (const p of ((((d.candidates || [])[0] || {}).content || {}).parts || [])) { const i = p.inlineData || p.inline_data; if (i) return i.data; }
-  throw Error(JSON.stringify(d).slice(0, 250));
-}
-// 아주 싼 길: 클라우드플레어 안의 FLUX.2 klein 4B (한 장 약 $0.001). 지시는 짧을수록 잘 듣는다
-async function cheap(small, o, seed, big) {
-  const f = new FormData(); f.append('prompt', shortPrompt(o)); f.append('input_image_0', new Blob([Buffer.from(small, 'base64')], { type: 'image/jpeg' }), 'a.jpg'); f.append('width', '768'); f.append('height', '1024'); if (seed) f.append('seed', String(seed));
-  const r = new Response(f), x = await globalThis.__AI.run('@cf/black-forest-labs/flux-2-klein-' + (big ? '9b' : '4b'), { multipart: { body: r.body, contentType: r.headers.get('content-type') } });
-  return x && x.image;
-}
-const hue = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; if (d < 22) return l > 235 ? 'pure white' : l > 190 ? 'light gray' : l > 90 ? 'gray' : l > 45 ? 'charcoal gray' : 'black'; let k = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; k *= 60; const n = k < 15 || k > 345 ? 'red' : k < 50 ? (l > 150 ? 'beige' : 'brown') : k < 70 ? 'yellow' : k < 160 ? 'green' : k < 195 ? 'mint teal' : k < 255 ? 'blue' : k < 300 ? 'purple' : 'pink'; return (l < 70 ? n === 'blue' ? 'dark navy ' : 'dark ' : l > 185 ? 'light ' : '') + (l < 70 && n === 'blue' ? 'blue' : n); };
-function shortPrompt(o) {
-  const J = { single: 'tailored suit jacket with notch lapels', double: 'double-breasted tailored jacket', shawl: 'tailored jacket with a rounded shawl collar', collarless: 'tailored collarless round-neck uniform jacket', vnotch: 'tailored collarless uniform jacket' }, N = { shirt: 'white collared shirt', vneck: 'white V-neck blouse', round: 'white round-neck blouse', highneck: 'white high-neck blouse', innertop: 'ivory round-neck top' }, bg = /^#[0-9a-f]{6}$/i.test(o.bgHex || '') ? o.bgHex : '#9CC3E8', jk = /^#[0-9a-f]{6}$/i.test(o.jacketHex || '') ? o.jacketHex : '#20304F';
-  if (o.man) return `Keep this exact man: identical face, same eyes, nose, mouth, jaw, age and skin tone, he stays clearly male. Turn the photo into a studio ID photo: short neat men's haircut with both ears visible, clean shaven, ${o.wish ? o.wish + ' (business suit)' : `a ${hue(jk)} suit jacket, white shirt with a pointed collar and a plain dark necktie`}, gentle closed smile, looking at the camera, head and upper chest only, no hands, no pocket square, plain solid ${hue(bg)} background (${bg}), soft even light, sharp photo.`;
-  return `Keep this exact woman: identical face, same eyes, nose, mouth, jaw, age and skin tone. Change only hair, clothes and background. Professional studio ID photo of the exact same person as in image 0, same face, same facial features, same age and skin tone. Her hair is pulled straight back flat against the head. From the front no bun and no ponytail can be seen: on both sides of the neck there is only the plain background, from the earlobes down to the collar. Both ears visible, no stray hair. Wearing ${o.wish ? o.wish + ' (modest business outfit)' : `a ${hue(jk)} ${J[o.jacketStyle] || J.single} over a ${N[o.neckline] || N.shirt}`}, no bow, no scarf, no necklace. Gentle natural smile showing upper teeth, looking at the camera, soft natural makeup. Head and upper chest centered, shoulders level, plain solid ${hue(bg)} background (${bg}), soft even light, sharp photo.`;
-}
 function buildPrompt(o) {
   const hex = (v, d) => (/^#[0-9a-fA-F]{6}$/.test(v || '') ? v : d), validHex = v => (/^#[0-9a-fA-F]{6}$/.test(v || '') ? v : null), level = v => (v > 0.66 ? 'clearly visible' : v > 0.33 ? 'medium' : 'soft');
   const bg = hex(o.bgHex, '#9CC3E8'), jk = hex(o.jacketHex, '#20304F');
@@ -110,7 +65,6 @@ module.exports = async function handler(req, res) {
   if (!key) return res.status(500).json({ error: 'AI 키가 설정되지 않았어요. (GEMINI_API_KEY)' });
 
   let body = req.body;
-  if (body && body.scene) { if (body.sv !== 8) return res.status(409).json({ error: 'wait' }); try { return res.status(200).json({ image: 'data:image/jpeg;base64,' + await scene(body.scene - 1, String(body.small || ''), key) }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); } }
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 
@@ -129,10 +83,6 @@ module.exports = async function handler(req, res) {
     wish: String(body.wish || '').replace(/[<>{}`\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200),
     makeup: (body.makeup && typeof body.makeup === 'object') ? body.makeup : null
   };
-
-  if (body.engine === 'flux' && body.small && globalThis.__AI) {
-    try { const im = await cheap(String(body.small).replace(/^data:[^,]*,/, ''), Object.assign({ man: !!body.man }, opts), +body.seed || 0, body.v === 9); if (im) return res.status(200).json({ image: 'data:image/jpeg;base64,' + im }); return res.status(500).json({ error: 'empty' }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); }
-  }
 
   // 순서 중요: 1번=지원자 사진, 2번=자켓 형태 참고 이미지(V노치일 때만)
   const inputParts = [{ text: buildPrompt(opts) }, { inline_data: { mime_type: mediaType, data: image } }];

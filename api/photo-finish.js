@@ -5,19 +5,29 @@ const MODELS = ['gemini-3.1-flash-lite-image', 'gemini-3.1-flash-image'];
 
 // 지시어는 짧고 분명하게: 머리 → 옷 → 표정 → 배경 순서, 마지막에 점검표
 // 첫 화면 배경 시안 (정해 둔 장면만)
-const LOOK = ' Real photograph, shot on a full-frame camera, natural and believable, crisp and clear, vivid clean sky blue sky with a few small white clouds, bright morning sunlight, true colors, high-end airline commercial look. The upper third of the picture is open blue sky. No text, no letters, no logos, no scarves, no hats.';
 const SCENES = [
-  'Wide view of a modern international airport apron. In the middle distance one passenger airplane is seen exactly from the side, full length, nose pointing right, taxiing across the picture; it is about half of the picture width. Its tail and engines are vivid mint turquoise, its body is white. Behind it a long modern glass terminal. In the foreground on the right, a group of four flight attendants in elegant cream skirt suits and low buns walk from right to left pulling small cabin suitcases, seen full length from the side, small in the picture.',
-  'Inside a bright modern airport terminal with a huge floor-to-ceiling glass wall. Through the glass, on the sunny runway, one white passenger airplane with a vivid mint turquoise tail is seen exactly from the side, full length, about half of the picture width, nose pointing right. Inside, in front of the glass, five flight attendants in elegant cream suits, women with low buns and one man, walk from left to right pulling cabin suitcases, full length, side view, polished reflecting floor.',
-  'Wide side view of a sunny airport runway: one white passenger airplane with a vivid mint turquoise tail and engines has just lifted off and flies to the right, seen exactly from the side, about one third of the picture width, landing gear still down. Below, a modern glass terminal and green grass. In the foreground four flight attendants in elegant cream suits with low buns walk across a light stone terrace pulling cabin suitcases, full length, side view.',
-  'Only an aircraft, close side view: the open front passenger door of a white airliner with boarding stairs, seen straight from the front of the door, the door exactly in the center of the picture, warm golden cabin light inside. Two smiling flight attendants in elegant cream skirt suits with low buns stand on either side of the door, welcoming. Blue sky above the aircraft body.',
-  'Inside a luxurious airliner business class cabin, perfectly symmetrical view straight down the center aisle, cream leather seats, light wood, blue sky glowing through the windows on both sides. Three smiling flight attendants in elegant cream suits with low buns walk toward the camera in the aisle, full length. At the far end of the aisle a softly lit doorway.',
-  'A bright luxurious airline interview room with a large window wall showing an airport runway and blue sky, perfectly symmetrical straight view. In the center behind a light wood desk sits one friendly smiling woman interviewer in a beige blazer, facing the camera. Cream walls, plants, polished floor. Calm and expensive.'
+ [
+  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is speaking, in the middle of saying 'ah': mouth naturally open, a little of the upper teeth visible.",
+  "5:4"
+ ],
+ [
+  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is speaking, in the middle of a word: lips slightly parted with a small gap between them.",
+  "5:4"
+ ],
+ [
+  "A modern international airport in bright morning sunlight. One full-size white passenger airliner with a vivid mint turquoise tail and mint turquoise engines is parked exactly side-on, nose to the left, the whole airplane visible from nose to tail in the middle distance, about 65 percent of the picture width. A modern glass terminal behind it. On the clean light concrete in front, four flight attendants in elegant cream skirt suits with low buns, no scarves, no hats, walk together from right to left pulling cabin suitcases, full length, correct human proportions, confident and smiling. A real photograph, shot on a full-frame camera with a 50mm lens, razor sharp, believable materials and light, airline advertisement quality. Not a toy, not a 3D render, no cartoon look. No text, no letters, no logos, no flowers. Wide landscape picture. The top 40 percent of the picture is open vivid sky-blue sky with a few small white clouds.",
+  "16:9"
+ ],
+ [
+  "View from inside a luxurious bright airport terminal through a huge clean floor-to-ceiling glass wall. Outside, in bright morning sunlight, one full-size white passenger airliner with a vivid mint turquoise tail and engines stands exactly side-on, nose to the left, whole airplane visible. Inside, on the polished floor, four flight attendants in elegant cream skirt suits with low buns, no scarves, no hats, walk together from right to left pulling cabin suitcases, full length, side view, correct human proportions, confident and smiling. A real photograph, shot on a full-frame camera with a 50mm lens, razor sharp, believable materials and light, airline advertisement quality. Not a toy, not a 3D render, no cartoon look. No text, no letters, no logos, no flowers. Wide landscape picture. The top 40 percent of the picture is open vivid sky-blue sky with a few small white clouds.",
+  "16:9"
+ ]
 ];
-async function scene(n, seed, ref) {
-  const f = new FormData(); f.append('prompt', SCENES[n] + LOOK); f.append('width', '1536'); f.append('height', '864'); if (seed) f.append('seed', String(seed)); if (ref) f.append('input_image_0', new Blob([Buffer.from(ref, 'base64')], { type: 'image/jpeg' }), 'a.jpg');
-  const r = new Response(f), x = await globalThis.__AI.run('@cf/black-forest-labs/flux-2-klein-9b', { multipart: { body: r.body, contentType: r.headers.get('content-type') } });
-  return x && x.image;
+async function scene(n, ref, key) {
+  const parts = [{ text: SCENES[n][0] }]; if (n < 2) parts.push({ inline_data: { mime_type: 'image/jpeg', data: ref } });
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODELS[0] + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: SCENES[n][1] } } }) });
+  const d = await r.json(); for (const p of ((((d.candidates || [])[0] || {}).content || {}).parts || [])) { const i = p.inlineData || p.inline_data; if (i) return i.data; }
+  throw Error(JSON.stringify(d).slice(0, 250));
 }
 // 아주 싼 길: 클라우드플레어 안의 FLUX.2 klein 4B (한 장 약 $0.001). 지시는 짧을수록 잘 듣는다
 async function cheap(small, o, seed, big) {
@@ -92,7 +102,7 @@ module.exports = async function handler(req, res) {
   if (!key) return res.status(500).json({ error: 'AI 키가 설정되지 않았어요. (GEMINI_API_KEY)' });
 
   let body = req.body;
-  if (SCENES[body.scene - 1] && globalThis.__AI) { try { return res.status(200).json({ image: 'data:image/jpeg;base64,' + await scene(body.scene - 1, +body.seed || 0, String(body.small || '')) }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); } }
+  if (body && SCENES[body.scene - 1]) { try { return res.status(200).json({ image: 'data:image/jpeg;base64,' + await scene(body.scene - 1, String(body.small || ''), key) }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); } }
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 

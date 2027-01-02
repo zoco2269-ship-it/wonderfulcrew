@@ -158,6 +158,37 @@ footer{padding:50px 5%;background:linear-gradient(135deg,#0A9B9E,#1FBBB8);color:
 </style>
 <script type="module" src="/js/village-hero.js?v=19"></script>
 
+<style>
+/* 카드 아래 소개·현직 승무원·요금제 */
+.ce{padding:84px 5%;background:#fff;color:#17232B;font-family:"Noto Sans KR",sans-serif}.ce.tint{background:#F3FBFA}
+.ce-w{max-width:1120px;margin:0 auto}
+.ce h2{font-family:inherit;font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:700;line-height:1.22;letter-spacing:-.02em;color:#17232B;text-wrap:balance}
+.ce-lead{font-size:1.12rem;line-height:1.6;color:#3C4A52;margin-top:14px;max-width:640px}
+.ce-made{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.ce-made img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:20px;display:block}
+.ce-from{display:inline-block;margin-bottom:16px;font-weight:700;font-size:1.05rem;color:#C43D2B}
+.ce-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.ce-nums div{background:#F3FBFA;border-radius:18px;padding:26px 24px}
+.ce-nums b{display:block;white-space:nowrap;font-size:clamp(2rem,3.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;color:#0A8C8A}
+.ce-nums span{display:block;margin-top:10px;font-size:1.02rem;line-height:1.45;color:#26343C}
+.ce-crew{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.ce-crew figure{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(20,60,70,.1)}
+.ce-crew img{width:100%;aspect-ratio:1/1.06;object-fit:cover;object-position:50% 20%;display:block}
+.ce-crew figcaption{padding:22px 24px 26px}.ce-crew b{display:block;font-size:1.22rem}.ce-crew small{display:block;font-size:1rem;color:#4A5961;margin-top:3px}
+.ce-crew p{font-size:1.04rem;line-height:1.6;margin-top:14px;color:#26343C}
+.ce-all{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.ce-all img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
+.ce-note{font-size:.95rem;color:#5A6870;margin-top:14px}
+.ce-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;align-items:stretch}
+.ce-plan>div{background:#fff;border:1.5px solid #D5E3E4;border-radius:20px;padding:32px 30px;display:flex;flex-direction:column}
+.ce-plan>.best{border:2.5px solid #1FBBB8}
+.ce-plan h3{font-family:inherit;font-size:1.25rem;font-weight:700}
+.ce-plan .pr{font-size:2.7rem;font-weight:700;letter-spacing:-.03em;margin:10px 0 4px}.ce-plan .pr i{font-style:normal;font-size:1.05rem;font-weight:500;letter-spacing:0;color:#4A5961;margin-left:4px}
+.ce-plan ul{list-style:none;margin:14px 0 26px;flex:1}.ce-plan li{font-size:1.06rem;line-height:1.5;padding:6px 0}
+.ce-plan a{display:block;text-align:center;font-weight:700;font-size:1.08rem;padding:15px;border-radius:14px;border:1.5px solid #17232B;color:#17232B;background:#fff}.ce-plan .best a{background:#1FBBB8;border-color:#1FBBB8;color:#0B2224}
+.ce a:focus-visible{outline:3px solid #F0705A;outline-offset:3px}
+@media(max-width:900px){.ce{padding:60px 5%}.ce-made{grid-template-columns:1fr;gap:28px}.ce-nums,.ce-all{grid-template-columns:1fr 1fr;gap:12px}.ce-nums div{padding:20px 14px}.ce-nums b{font-size:1.75rem}.ce-crew,.ce-plan{grid-template-columns:1fr}.ce-crew img{aspect-ratio:1/1}}
+</style>
 </head>
 <body>
 
@@ -349,6 +380,38 @@ document.querySelector('.vh-jobs').addEventListener('click',function(e){var a=e.
 </div>
 
 </div></section>
+
+<section class="ce" id="made-by"><div class="ce-w">
+<div class="ce-made"><div><div class="ce-from">Former Emirates First Class cabin crew</div>
+<h2>Made by someone who has sat in your interview</h2>
+<p class="ce-lead">Every question, score and tip here comes from seven years in the Emirates First Class cabin and thirteen years of coaching candidates for airline interviews.</p></div>
+<img loading="lazy" decoding="async" src="images/crew-en/cabin.webp" alt="Aircraft cabin from the practice"></div>
+<div class="ce-nums"><div><b>7 years</b><span>Emirates cabin crew, First Class</span></div><div><b>13 years</b><span>coaching cabin crew interviews</span></div><div><b>1,000+</b><span>candidates who got the job</span></div><div><b>22</b><span>countries our candidates come from</span></div></div>
+</div></section>
+
+<section class="ce tint" id="crew"><div class="ce-w">
+<h2>Advice from crew who are flying now</h2>
+<div class="ce-crew">
+<figure><img loading="lazy" decoding="async" src="images/crew-en/emirates.webp" alt="Emirates cabin crew member in uniform"><figcaption><b>Emirates</b><small>Cabin crew, Dubai base</small><p>“Honestly, I found the interview easy. I even enjoyed it. I had prepared stage by stage with WonderfulCrew, so nothing caught me off guard.”</p></figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="images/crew-en/cathay.webp" alt="Cathay Pacific cabin crew member in uniform"><figcaption><b>Cathay Pacific</b><small>Cabin crew, Hong Kong base</small><p>“My interviewer asked me, ‘How do you keep saying exactly what I want to hear?’ Prepare with WonderfulCrew and you become the candidate they are looking for.”</p></figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="images/crew-en/qatar.webp" alt="Qatar Airways cabin crew member in uniform"><figcaption><b>Qatar Airways</b><small>Cabin crew, Doha base</small><p>“I didn’t pass the first time. Each time I worked on what was missing, and I was getting closer all along. Never give up.”</p></figcaption></figure>
+</div>
+</div></section>
+
+<section class="ce" id="everyone"><div class="ce-w">
+<h2>Our candidates come from 22 countries</h2>
+<p class="ce-lead">Women and men from many backgrounds have passed with our coaching. Practise in English at any hour, wherever you are applying from.</p>
+<div class="ce-all"><img loading="lazy" decoding="async" src="images/crew-en/p-a.webp" alt=""><img loading="lazy" decoding="async" src="images/crew-en/p-d.webp" alt=""><img loading="lazy" decoding="async" src="images/crew-en/p-b.webp" alt=""><img loading="lazy" decoding="async" src="images/crew-en/p-c.webp" alt=""></div>
+<p class="ce-note">These four portraits are AI-generated. They are not photos of our graduates.</p>
+</div></section>
+
+<section class="ce tint" id="price"><div class="ce-w">
+<h2>Try it free, then choose a plan</h2>
+<div class="ce-plan">
+<div><h3>Free trial</h3><div class="pr">$0</div><ul><li>10 free practices when you sign up</li></ul><a href="leveltest-en.html">Start free</a></div>
+<div class="best"><h3>Monthly</h3><div class="pr">$29<i>a month</i></div><ul><li>15 hours of practice a month</li><li>Only time with the interviewer counts</li></ul><a href="plans-en.html">Choose Monthly</a></div>
+<div><h3>Unlimited</h3><div class="pr">$99<i>a month</i></div><ul><li>Unlimited practice</li></ul><a href="plans-en.html">Choose Unlimited</a></div>
+</div></div></section>
 
 <footer><a href="/cabin-crew-ai-interview-en" style="display:block;margin-bottom:10px;color:inherit;text-decoration:underline;font-size:16px">How AI cabin crew interview practice works</a>© 2026 WonderfulCrew. Premium Cabin Crew Coaching.<br><span style="font-size:0.72rem;color:rgba(255,255,255,.92);">Business Registration No. 441-87-03214 &middot; Mail-Order License: 2024-Seoul-Mapo-3057</span></footer>
 </body>

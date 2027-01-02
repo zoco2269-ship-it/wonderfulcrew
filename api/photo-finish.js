@@ -21,10 +21,14 @@ const SCENES = [
  [
   "One white passenger airliner with a vivid mint turquoise tail fin and mint turquoise engines, in flight, perfectly exact side view, nose pointing LEFT, tail on the right, landing gear up, whole airplane visible from nose to tail filling 90 percent of the picture width, lit by bright morning sun from above. The background is one completely flat uniform pure magenta color (#FF00FF), no gradient, no shadow, no clouds. A real photograph, full-frame camera, razor sharp, believable materials and light, airline advertisement quality. Not a toy, not a 3D render, no cartoon look. No text, no letters, no logos.",
   "16:9"
+ ],
+ [
+  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is listening with a gentle closed-mouth smile: lips together, no teeth visible.",
+  "5:4"
  ]
 ];
 async function scene(n, ref, key) {
-  const parts = [{ text: SCENES[n][0] }]; if (n < 2) parts.push({ inline_data: { mime_type: 'image/jpeg', data: ref } });
+  const parts = [{ text: SCENES[n][0] }]; if (ref) parts.push({ inline_data: { mime_type: 'image/jpeg', data: ref } });
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODELS[0] + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: SCENES[n][1] } } }) });
   const d = await r.json(); for (const p of ((((d.candidates || [])[0] || {}).content || {}).parts || [])) { const i = p.inlineData || p.inline_data; if (i) return i.data; }
   throw Error(JSON.stringify(d).slice(0, 250));

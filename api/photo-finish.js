@@ -68,12 +68,6 @@ module.exports = async function handler(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 
-  if (body.scene) { // 임시: 첫 화면 지원자 머리
-    if (body.sv !== 9) return res.status(409).json({ error: 'wait' });
-    const q = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODELS[body.scene === 2 ? 1 : 0] + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts: [{ text: "Edit only her hair. Restyle it into a flawless sleek airline cabin crew bun: every hair is combed flat and tight against the skull with gel, pulled straight back behind the ears and fastened in a small low bun hidden behind the neck. The outline of the head is one smooth clean narrow oval. Absolutely no volume, puffs, rolls, waves, twists or loose strands at the sides, no hair sticking out beside or below the ears; the ears are fully visible and the wall is visible directly next to the ears and the neck. Keep everything else identical: same face, same smile, same head position, size, crop, blazer, lighting and background." }, { inline_data: { mime_type: 'image/jpeg', data: String(body.small || '') } }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '5:4' } } }) });
-    const d = await q.json(), i = ((((d.candidates || [])[0] || {}).content || {}).parts || []).map(x => x.inlineData || x.inline_data).find(Boolean);
-    return i ? res.status(200).json({ image: 'data:image/jpeg;base64,' + i.data }) : res.status(500).json({ error: JSON.stringify(d).slice(0, 250) });
-  }
   let image = String(body.image || '');
   const comma = image.indexOf(',');
   if (image.indexOf('data:') === 0 && comma > -1) image = image.slice(comma + 1);

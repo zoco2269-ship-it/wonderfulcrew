@@ -23,7 +23,7 @@ const CSS = `body.fly{overflow:hidden}body.fly #vh-cv{position:fixed!important;i
 
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 
-const go = () => import('/js/land3d.js?v=5').then(async m => {
+const go = () => import('/js/land3d.js?v=6').then(async m => {
   const v = await m.default(cv, ONE && hero.dataset.one !== 'big'), tags = [...hero.querySelectorAll('[data-id]')]; let W = 1, H = 1, seen = true, raf = 0, x0 = null, last = 0, clock = still ? 20 : 0;
   const size = () => { if (fl) return; const r = cv.getBoundingClientRect(); W = r.width; H = r.height; v.size(W, H, Math.min(devicePixelRatio || 1, 1.5)); };
   let fl = null; // 비행 중: {id, K, p, vel(방향), top0, h0}
@@ -61,7 +61,7 @@ const go = () => import('/js/land3d.js?v=5').then(async m => {
     room = new BizCast(cur.firstChild, { cast: 'crew', bg: ROOMS[at][1], scroll: 'live', layout: (W, H) => { const n = W < 760; return { bg: [.5, .5], c: [n ? .5 : .66, n ? Math.min(H * .8, W * 1.25) : Math.min(H * .84, W * .7)], s: null }; } });
     room.s.show = room.s.showT = 0; room.playing = false; return room.ready.then(() => { room.draw(); info(); });
   }));
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); let warm = null; const heat = () => warm || (warm = v.warm().catch(() => { })); setTimeout(() => idle(() => heat().then(() => prepare()).catch(e => console.warn('[room]', e && e.message)).then(() => (ONE ? ['crew'] : v.rooms).reduce((p, id) => p.then(() => new Promise(r => idle(r))).then(() => fl ? 0 : v.inside(id)), Promise.resolve())).catch(() => { })), innerWidth >= 760 ? 150 : 900);
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); let warm = null; const heat = () => warm || (warm = v.warm().catch(() => { })); setTimeout(() => idle(() => heat().then(() => prepare()).catch(e => console.warn('[room]', e && e.message)).then(() => (ONE ? ['crew'] : v.rooms).reduce((p, id) => p.then(() => new Promise(r => setTimeout(() => idle(r), 900))).then(() => fl ? 0 : v.inside(id)), Promise.resolve())).catch(() => { })), innerWidth >= 760 ? 150 : 900);
 
   // ── 비행: 첫 화면의 그 구도에서 시작해 화면 전체로 넓어지며 그대로 나아간다
   const A = .16, Z = .24, AREA = 1 - A / 2 - Z / 2, speed = x => Math.max(.012, Math.min(ss(0, A, x), 1 - ss(1 - Z, 1, x)));

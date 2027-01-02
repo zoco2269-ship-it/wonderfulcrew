@@ -72,9 +72,9 @@
     }
 
     function barRow(key, label, big){
-      var h = big ? 9 : 5, fs = big ? '0.78rem' : '0.68rem', lw = big ? 64 : 34;
+      var h = big ? 9 : 5, fs = big ? '0.78rem' : '0.68rem', lw = big ? 64 : EN ? 70 : 34;
       return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:' + (big ? 10 : 4) + 'px;">' +
-        '<span style="font-size:' + fs + ';color:rgba(255,255,255,0.82);width:' + lw + 'px;flex-shrink:0;">' + label + '</span>' +
+        '<span style="font-size:' + fs + ';color:rgba(255,255,255,0.82);width:' + lw + 'px;flex-shrink:0;white-space:nowrap;">' + label + '</span>' +
         '<div style="flex:1;height:' + h + 'px;border-radius:' + h + 'px;background:rgba(255,255,255,0.16);overflow:hidden;">' +
           '<div id="wcfc-f-' + key + '" style="height:100%;width:0%;border-radius:' + h + 'px;background:#5BD08A;transition:width .25s,background .25s;"></div>' +
         '</div>' +
@@ -198,7 +198,7 @@
       box.style.cssText = 'position:fixed;z-index:9000;display:none;pointer-events:none;' +
         'background:rgba(8,97,99,0.88);backdrop-filter:blur(6px);border:1px solid rgba(201,168,76,0.45);' +
         'border-radius:14px;padding:' + (big ? '18px 20px' : '8px 12px') + ';' +
-        'width:' + (big ? '280px' : '180px') + ';' +
+        'width:' + (big ? '280px' : EN ? '216px' : '180px') + ';' +
         'font-family:"Noto Sans KR",sans-serif;box-shadow:0 8px 30px rgba(0,0,0,0.4);';
       box.innerHTML =
         '<div style="display:flex;align-items:center;gap:7px;margin-bottom:' + (big ? '14px' : '6px') + ';">' +

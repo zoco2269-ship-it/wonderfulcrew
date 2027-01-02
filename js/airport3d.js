@@ -82,6 +82,6 @@ export default function (T, { Batch, C, GLY, GW, sign, tower, plane, mk, M, PK, 
     const hi = see && Math.abs(d) < 1.3 && Math.sin(t * .5 + f.o.off[0] * 1.9) > .55 ? 1 : 0; f.hi = (f.hi || 0) + (hi - (f.hi || 0)) * .07; const w = f.hi; f.c[0].rotation.set((1 - w) * (-s * .5 * k) - w * .25, 0, (1 - w) * .1 + w * 2.35); f.c[1].rotation.set((1 - w) * (-.28 - Math.max(0, s) * .25 * k), 0, w * (.35 + Math.sin(t * 7) * .32));
   }
   return {
-    g, tick(t, cam) { const v = M ? 1.55 : 1.9; team.forEach((f, i) => { const u = ((t * v / LEN + i / team.length + [0, .02, -.02, 0][i]) % 1 + 1) % 1, p = way.getPointAt(u), q = way.getTangentAt(u); pose(f, p.x, p.z, Math.atan2(q.x, q.z), t * v / SIZE * 4.3 + i * 1.7, cam, 0, t); }); }
+    g, team: team.map(f => f.P), tick(t, cam) { const v = M ? 1.55 : 1.9; team.forEach((f, i) => { const u = ((t * v / LEN + i / team.length + [0, .02, -.02, 0][i]) % 1 + 1) % 1, p = way.getPointAt(u), q = way.getTangentAt(u); pose(f, p.x, p.z, Math.atan2(q.x, q.z), t * v / SIZE * 4.3 + i * 1.7, cam, 0, t); }); }
   };
 }

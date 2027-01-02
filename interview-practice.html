@@ -138,7 +138,7 @@ body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-client.js?v=9"></script>
 <script src="js/auth-gate.js?v=7"></script>
-<script src="js/google-tts.js?v=22"></script>
+<script src="js/google-tts.js?v=23"></script>
 <script src="js/free-trial.js?v=25"></script>
 <script src="js/sr-dedupe.js?v=4"></script>
 <script src="js/mobile-sr.js?v=22"></script>
@@ -596,8 +596,10 @@ document.getElementById('st-title').textContent={interview:'일반 면접',engli
 
 var chosenImg='images/man-interviewer.png';
 function selAvatar(el){document.querySelectorAll('.avatar-opt').forEach(function(a){a.classList.remove('sel');});el.classList.add('sel');chosenImg=el.dataset.img;}
-// 면접관이 질문을 소리 내어 묻는다
+// 면접관이 질문을 소리 내어 묻는다. 묻는 동안 다음 질문의 목소리를 미리 받아 둔다
+var nextUp='';
 function ask(){
+  nextUp=pickQ();setTimeout(function(){gcPrepare(nextUp,recognitionLang==='en-US'?'en-GB':'ko-KR',/woman/.test(chosenImg)?'female':'male');},2500);
   var card=document.getElementById('interviewer-card'),en=recognitionLang==='en-US';card.classList.add('speaking');
   gcSpeak(document.getElementById('q-text').textContent,en?'en-GB':'ko-KR',/woman/.test(chosenImg)?'female':'male',function(){card.classList.remove('speaking');});
 }
@@ -616,7 +618,7 @@ window.addEventListener('popstate',function(){if(document.getElementById('interv
 
 function nextQ(){
   if(recOn.state==='recording')return;
-  document.getElementById('q-text').textContent=pickQ();ask();
+  document.getElementById('q-text').textContent=nextUp||pickQ();ask();
   document.getElementById('transcript').textContent='';
   document.getElementById('feedback').classList.remove('active');
   document.getElementById('feedback').innerHTML='';

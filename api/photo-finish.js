@@ -110,7 +110,7 @@ module.exports = async function handler(req, res) {
   if (!key) return res.status(500).json({ error: 'AI 키가 설정되지 않았어요. (GEMINI_API_KEY)' });
 
   let body = req.body;
-  if (body && SCENES[body.scene - 1]) { try { return res.status(200).json({ image: 'data:image/jpeg;base64,' + await scene(body.scene - 1, String(body.small || ''), key) }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); } }
+  if (body && body.scene) { if (body.sv !== 8) return res.status(409).json({ error: 'wait' }); try { return res.status(200).json({ image: 'data:image/jpeg;base64,' + await scene(body.scene - 1, String(body.small || ''), key) }); } catch (e) { return res.status(500).json({ error: String(e.message || e).slice(0, 300) }); } }
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 

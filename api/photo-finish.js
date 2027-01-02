@@ -17,6 +17,18 @@ const SCENES = [
  [
   "View from a private first class airport lounge terrace: pale travertine stone floor, two slender white columns at the far left and far right edges framing the view, a low glass balustrade, and beyond it far away a clean airport runway, a low elegant white terminal and a line of blue sea. Bright gentle sunlight and long soft shadows. Real photograph in the style of a luxury travel magazine cover and high-end architecture photography, medium format camera, razor sharp, refined restrained color, lots of calm empty space. The upper half is open clear sky-blue sky. No people, no wood, no text, no letters, no logos, no flowers, no airplane in the sky, not a 3D render, not a generic stock photo.",
   "16:9"
+ ],
+ [
+  "Webcam-style portrait photograph of one confident European woman in her twenties in an online job interview: light brown hair in a neat low bun, natural fresh makeup, warm friendly eyes, facing the camera straight on, head upright and centered, chest up, gentle closed-mouth smile with lips together and no teeth visible. She wears an elegant ivory blazer over a white shirt, no scarf, no ribbon. Plain very light warm grey wall, soft daylight. Real photograph, natural skin texture, razor sharp.",
+  "5:4"
+ ],
+ [
+  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is speaking, in the middle of saying 'ah': mouth naturally open, a little of the upper teeth visible.",
+  "5:4"
+ ],
+ [
+  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is speaking, in the middle of a word: lips slightly parted with a small gap between them.",
+  "5:4"
  ]
 ];
 async function scene(n, ref, key) {

@@ -7,24 +7,16 @@ const MODELS = ['gemini-3.1-flash-lite-image', 'gemini-3.1-flash-image'];
 // 첫 화면 배경 시안 (정해 둔 장면만)
 const SCENES = [
  [
-  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is speaking, in the middle of saying 'ah': mouth naturally open, a little of the upper teeth visible.",
-  "5:4"
- ],
- [
-  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is speaking, in the middle of a word: lips slightly parted with a small gap between them.",
-  "5:4"
- ],
- [
-  "Wide panoramic view of a large modern international airport on a bright clear morning, seen from a distance across the runway. The horizon is at about 62 percent of the picture height. Above it only open vivid sky-blue sky with a few small soft white clouds. Along the horizon a long elegant modern glass and white terminal and one slim control tower at the far right, in the distance. In front: clean runway and neat green grass. No airplanes in the air, no people, no wood, no flowers. A real photograph, full-frame camera, razor sharp, believable materials and light, airline advertisement quality. Not a toy, not a 3D render, no cartoon look. No text, no letters, no logos.",
+  "A breathtaking modern airport on the edge of a calm turquoise sea, seen from a low aerial angle: a long sculptural white terminal with one sweeping curved roof, and a clean pale runway running beside clear shallow water. Horizon in the middle of the picture, soft morning light. Real photograph in the style of a luxury travel magazine cover and high-end architecture photography, medium format camera, razor sharp, refined restrained color, lots of calm empty space. The upper half is open clear sky-blue sky. No people, no wood, no text, no letters, no logos, no flowers, no airplane in the sky, not a 3D render, not a generic stock photo.",
   "16:9"
  ],
  [
-  "One white passenger airliner with a vivid mint turquoise tail fin and mint turquoise engines, in flight, perfectly exact side view, nose pointing LEFT, tail on the right, landing gear up, whole airplane visible from nose to tail filling 90 percent of the picture width, lit by bright morning sun from above. The background is one completely flat uniform pure magenta color (#FF00FF), no gradient, no shadow, no clouds. A real photograph, full-frame camera, razor sharp, believable materials and light, airline advertisement quality. Not a toy, not a 3D render, no cartoon look. No text, no letters, no logos.",
+  "A sculptural white airport terminal with sweeping fluid curves and tall glass, its full reflection perfectly mirrored in a still shallow reflecting pool that fills the lower third of the picture. Seen straight from the front in the distance, symmetrical, serene, soft warm light inside the glass, clear blue sky. Real photograph in the style of a luxury travel magazine cover and high-end architecture photography, medium format camera, razor sharp, refined restrained color, lots of calm empty space. The upper half is open clear sky-blue sky. No people, no wood, no text, no letters, no logos, no flowers, no airplane in the sky, not a 3D render, not a generic stock photo.",
   "16:9"
  ],
  [
-  "Edit only the mouth. Keep everything else identical: same head position, same size, same crop, same eyes, hair, clothes, lighting and background. She is listening with a gentle closed-mouth smile: lips together, no teeth visible.",
-  "5:4"
+  "View from a private first class airport lounge terrace: pale travertine stone floor, two slender white columns at the far left and far right edges framing the view, a low glass balustrade, and beyond it far away a clean airport runway, a low elegant white terminal and a line of blue sea. Bright gentle sunlight and long soft shadows. Real photograph in the style of a luxury travel magazine cover and high-end architecture photography, medium format camera, razor sharp, refined restrained color, lots of calm empty space. The upper half is open clear sky-blue sky. No people, no wood, no text, no letters, no logos, no flowers, no airplane in the sky, not a 3D render, not a generic stock photo.",
+  "16:9"
  ]
 ];
 async function scene(n, ref, key) {
